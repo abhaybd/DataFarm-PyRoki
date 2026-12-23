@@ -134,3 +134,21 @@ def test_paired_bootstrap(study):
     assert bootstrap(groups, draws=100) == (0.5, 0.5, 0.5)
     with pytest.raises(ValueError, match="Unmatched"):
         bootstrap([[(a, {1: 1})]])
+
+
+def test_reference_trials_are_matched(study, tmp_path):
+    import json
+
+    from paired import outcomes
+
+    rows = [dict(seed=study.EVAL_START + i, success=i < 2) for i in range(20)]
+    trials = tmp_path / "block.json"
+    trials.write_text(json.dumps(rows[::-1]))
+    probe = dict(task="block", episode=0, shard=3, prompt="test", nll=[0.5] * 16)
+    (tmp_path / "task-human.json").write_text(json.dumps([probe]))
+    data = outcomes(tmp_path, "block")
+    assert sum(data["success"].values()) == 2
+    assert data["human_after"] == {(3, 0, "test"): 0.5}
+    trials.write_text(json.dumps([rows[1], *rows[1:]]))
+    with pytest.raises(ValueError, match="Unexpected evaluation seeds"):
+        outcomes(tmp_path, "block")

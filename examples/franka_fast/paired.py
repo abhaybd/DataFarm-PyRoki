@@ -7,14 +7,15 @@ from pathlib import Path
 
 import numpy as np
 from report import human_scores, read, report
-from study import BUDGETS, GRID, METHODS, PROMPTS, Run, initialization
+from study import BUDGETS, EVAL_START, GRID, METHODS, PROMPTS, Run, initialization
 
 SCOPES = ("single", "all")
 
 
-def outcomes(root, run, task):
-    folder = root / "rollouts" / run.name
+def outcomes(folder, task):
     trials = read(folder / f"{task}.json")
+    if sorted(t["seed"] for t in trials) != list(range(EVAL_START, EVAL_START + 20)):
+        raise ValueError(f"Unexpected evaluation seeds in {folder} for {task}")
     scores = human_scores(folder / "task-human.json", task)
     return {
         "success": {trial["seed"]: int(trial["success"]) for trial in trials},
@@ -54,11 +55,16 @@ def bootstrap(groups, draws=10000):
 def comparisons(base, droid):
     results = {}
     for root in (base, droid):
+        init = initialization(root)
+        for task in PROMPTS:
+            reference = outcomes(root / "rollouts/base", task)
+            for scope, budget in product(SCOPES, BUDGETS):
+                results[init, "untuned", scope, budget, task] = reference
         for run in GRID:
             for task in run.tasks:
                 scope = "all" if run.task == "all" else "single"
-                key = initialization(root), run.method, scope, run.budget, task
-                results[key] = outcomes(root, run, task)
+                key = init, run.method, scope, run.budget, task
+                results[key] = outcomes(root / "rollouts" / run.name, task)
 
     start, end = initialization(base), initialization(droid)
     contrasts = [
@@ -67,6 +73,9 @@ def comparisons(base, droid):
         for other in ("ocbench", "tamp")
     ]
     contrasts.extend(((end, method), (start, method)) for method in METHODS)
+    contrasts.extend(
+        ((init, method), (init, "untuned")) for init, method in product((start, end), METHODS)
+    )
     for left, right in contrasts:
         for scope, budget in [*product(SCOPES, BUDGETS), ("both", "all")]:
             settings = list(product(SCOPES, BUDGETS)) if scope == "both" else [(scope, budget)]
