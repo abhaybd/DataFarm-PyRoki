@@ -115,17 +115,23 @@ def report(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("run", "report"))
+    parser.add_argument("action", choices=("run", "report", "video"))
     parser.add_argument("--output", type=Path, default=Path("work/franka"))
     parser.add_argument("--asset-cache", type=Path, default=Path("work/assets"))
     parser.add_argument("--tasks", nargs="+", choices=TASKS, default=TASKS)
-    parser.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
+    parser.add_argument("--methods", nargs="+", choices=METHODS, default=None)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--trials", type=int, default=20)
     args = parser.parse_args()
     if args.trials <= 0 or args.start < 0:
         parser.error("Expected positive trials and nonnegative seed")
-    if args.action == "run":
+    if args.methods is None:
+        args.methods = METHODS[:2] if args.action == "video" else METHODS
+    if args.action == "video":
+        from _franka_video import render
+
+        render(args)
+    elif args.action == "run":
         evaluate(args)
     else:
         report(args)
