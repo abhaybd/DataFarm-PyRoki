@@ -10,6 +10,10 @@ DT = 0.02
 MAX_SPEED = np.array([2.175] * 4 + [2.61] * 3)
 
 
+class RejectedRollout(RuntimeError):
+    """The feedback controller or physical simulation could not finish."""
+
+
 def tool(data):
     site = data.site("rq_pinch")
     return Pose(site.xpos.copy(), Rotation.from_matrix(site.xmat.reshape(3, 3)))
@@ -96,7 +100,7 @@ class Episode:
                 self.limit_error, np.max(lo - d.qpos[:7]), np.max(d.qpos[:7] - hi)
             )
         if not np.isfinite(d.qpos).all():
-            raise RuntimeError("Unstable physics")
+            raise RejectedRollout("Unstable physics")
         self.max_tracking = max(self.max_tracking, np.max(np.abs(d.qpos[:7] - action[:7])))
         self.states.append(d.qpos.copy())
         self.actions.append(action.copy())
@@ -148,7 +152,7 @@ class Episode:
                         break
                     self.gate_ticks += 1
                 else:
-                    raise RuntimeError("Tracking gate timed out")
+                    raise RejectedRollout("Tracking gate timed out")
                 if i == lift and d.body("object").xpos[2] - z < 0.025 and retry < 2:
                     self.retries.append(len(self.actions))
                     break
