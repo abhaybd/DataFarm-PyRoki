@@ -43,6 +43,41 @@ def values(rows, field):
     return result
 
 
+def read_intervals(root, *, difference=False):
+    name = "paired.csv" if difference else "intervals.csv"
+    points = {}
+    with (root / name).open() as f:
+        for r in csv.DictReader(f):
+            if difference:
+                if (r["init_a"], r["init_b"]) != ("pi0_fast_droid", "pi0_fast_base"):
+                    continue
+                if r["method_a"] != r["method_b"] or r["training"] == "both":
+                    continue
+                method, task, field = r["method_a"], "pooled", "a_minus_b"
+            else:
+                if r["initialization"] != initialization(root):
+                    raise ValueError("Intervals and initialization do not match")
+                method, task, field = r["method"], r["task"], "estimate"
+            key = r["metric"], task, r["training"], method, int(r["budget"])
+            point = np.array([float(r[k]) for k in (field, "lo95", "hi95")])
+            if key in points or not np.isfinite(point).all() or point[1] > point[2]:
+                raise ValueError(f"Invalid interval for {key}")
+            points[key] = point
+
+    def series(metric, expected, task="pooled"):
+        result = np.array(
+            [
+                [[points[metric, task, scope, m, b] for b in BUDGETS] for m in METHODS]
+                for scope in ("single", "all")
+            ]
+        )
+        if not np.allclose(result[..., 0], expected, atol=1e-10, rtol=0):
+            raise ValueError(f"Stale intervals for {metric}, {task}. Rerun paired.py.")
+        return result
+
+    return series
+
+
 def heading(fig, title, subtitle):
     fig.text(0.055, 0.935, title, size=21, weight="bold")
     fig.text(0.055, 0.88, subtitle, size=12, color=MUTED)
@@ -61,11 +96,11 @@ def heading(fig, title, subtitle):
     )
 
 
-def lines(metrics, title, subtitle, footer):
+def lines(metrics, title, subtitle, footer, ci="Task-stratified bootstrap"):
     fig, axes = plt.subplots(len(metrics), 2, figsize=(14, 9))
     heading(fig, title, subtitle)
     fig.subplots_adjust(left=0.075, right=0.955, bottom=0.14, top=0.78, hspace=0.52, wspace=0.19)
-    for i, (label, data, percent) in enumerate(metrics):
+    for i, (label, points, percent) in enumerate(metrics):
         for j in range(2):
             ax = axes[i, j]
             ax.set_title(f"{LABELS[j]}   /   {label}", fontsize=13, pad=11)
@@ -75,23 +110,35 @@ def lines(metrics, title, subtitle, footer):
                 ax.set_ylim(-4, 104)
                 ax.set_yticks([0, 25, 50, 75, 100], [f"{x}%" for x in (0, 25, 50, 75, 100)])
             else:
-                diff = max(0.1, np.ptp(data) * 0.18)
-                ax.set_ylim(np.min(data) - diff, np.max(data) + diff)
+                diff = max(0.1, np.ptp(points) * 0.10)
+                ax.set_ylim(np.min(points) - diff, np.max(points) + diff)
             ax.spines[:].set_visible(False)
             ax.grid(axis="y", color="#dce4e9", linewidth=0.8)
             ax.tick_params(length=0, pad=6, labelsize=11)
-            for m, ys in enumerate(data[j]):
-                ax.plot(
-                    np.arange(4) + (m - 1) * 0.035,
+            for m, series in enumerate(points[j]):
+                ys, lo, hi = series.T
+                ax.errorbar(
+                    np.arange(4) + (m - 1) * 0.09,
                     ys,
+                    yerr=np.maximum(0, [ys - lo, hi - ys]),
+                    capsize=3.6,
+                    elinewidth=1.25,
+                    capthick=1.25,
                     marker=MARKERS[m],
                     color=COLORS[m],
                     linewidth=2.2,
-                    markersize=7,
+                    markersize=4.5,
                 )
             if i == len(metrics) - 1:
                 ax.set_xlabel("Demonstrations per task", labelpad=9)
-    fig.text(0.055, 0.036, footer, fontsize=10.5, color=MUTED)
+    fig.text(0.055, 0.044, footer, fontsize=10.5, color=MUTED)
+    fig.text(
+        0.055,
+        0.018,
+        f"Pointwise 95% CIs   /   {ci}   /   One training seed",
+        fontsize=10.5,
+        color=MUTED,
+    )
     return fig
 
 
@@ -108,6 +155,7 @@ def load(root):
 
 def make(root):
     rows = load(root)
+    series = read_intervals(root)
     init = initialization(root).split("_")[-1].upper()
     directory = root / "figures"
     directory.mkdir(exist_ok=True)
@@ -120,7 +168,7 @@ def make(root):
         "Higher success and lower human loss are better. Loss is in nats per target token. "
         "Markers are offset to show ties."
     )
-    sim = 100 * values(rows, "success")
+    sim = values(rows, "success")
     loss = values(rows, "human_after")
     before = values(rows, "human_before")
     if not np.allclose(before, before[0, 0, :, 0, None]):
@@ -128,8 +176,8 @@ def make(root):
     figures = {
         "overview": lines(
             [
-                ("Task success", sim.mean(axis=2), True),
-                ("DROID action loss", loss.mean(axis=2), False),
+                ("Task success", 100 * series("success", sim.mean(axis=2)), True),
+                ("DROID action loss", series("human_after", loss.mean(axis=2)), False),
             ],
             f"Five-task average   /   {init}",
             "π₀-FAST   /   72 full fine-tunes   /   2,400 trials   /   "
@@ -140,18 +188,23 @@ def make(root):
     for i, (task, label) in enumerate(zip(PROMPTS, TASKS, strict=True)):
         figures[task] = lines(
             [
-                ("Task success", sim[:, :, i], True),
-                ("DROID action loss", loss[:, :, i], False),
+                ("Task success", 100 * series("success", sim[:, :, i], task), True),
+                ("DROID action loss", series("human_after", loss[:, :, i], task), False),
             ],
             f"{label}   /   {init}",
             f"20 matched simulation trials per point   /   {n[i]} related DROID episodes"
             f"   /   Untuned loss {before[0, 0, i, 0]:.2f}",
             footer,
+            "Wilson for success, episode bootstrap for loss",
         )
     figures["decoding"] = lines(
         [
-            ("Trials exhausting retries", 5 * pooled("exhausted"), True),
-            ("Goal reached", 100 * pooled("goal"), True),
+            (
+                "Trials exhausting retries",
+                100 * series("exhausted", pooled("exhausted") / 20),
+                True,
+            ),
+            ("Goal reached", 100 * series("goal", pooled("goal")), True),
         ],
         f"Decoding and task goals   /   {init}",
         "Up to three resamples after a malformed chunk. Each point covers 100 trials.",
@@ -159,14 +212,15 @@ def make(root):
     )
     figures["transfer"] = lines(
         [
-            ("DROID Toys loss", pooled("toys_after"), False),
-            ("Resamples per trial", pooled("resamples") / 20, False),
+            ("DROID Toys loss", series("toys_after", pooled("toys_after")), False),
+            ("Resamples per trial", series("resamples", pooled("resamples") / 20), False),
         ],
         f"Transfer and resampling   /   {init}",
         "31 DROID Toys episodes   /   16 windows per episode   /   "
         f"Untuned loss {pooled('toys_before').mean():.2f} nats per token",
         "All models use the same picking and bowl probe. Single-task results average "
         "the five independently trained policies.",
+        "Bootstrap by shared Toys episode or by trial within task",
     )
     with PdfPages(directory / "franka-fast.pdf") as pdf:
         for name, fig in figures.items():
@@ -185,8 +239,10 @@ def compare(root, other):
         if base[key]["human_episodes"] != droid[key]["human_episodes"]:
             raise ValueError("Human probes do not match")
 
+    series = read_intervals(root, difference=True)
+
     def change(metric):
-        return (values(droid, metric) - values(base, metric)).mean(axis=2)
+        return series(metric, (values(droid, metric) - values(base, metric)).mean(axis=2))
 
     fig = lines(
         [
@@ -197,12 +253,12 @@ def compare(root, other):
         "Each difference compares identical demonstration sets and evaluation episodes.",
         "Positive success differences and negative loss differences favor DROID initialization. "
         "Loss is in nats per target token.",
+        "Paired bootstrap within task",
     )
-    for row in (fig.axes[:2], fig.axes[2:]):
-        span = max(0.01, max(abs(b) for ax in row for b in ax.get_ylim()))
-        for ax in row:
-            ax.set_ylim(-span, span)
-            ax.axhline(0, color=INK, alpha=0.6, zorder=0, linewidth=1)
+    for ax in fig.axes:
+        lo, hi = ax.get_ylim()
+        ax.set_ylim(min(0, lo), max(0, hi))
+        ax.axhline(0, color=INK, alpha=0.6, zorder=0, linewidth=1)
     fig.savefig(root / "figures/initialization.png", dpi=160)
     plt.close(fig)
     return fig
