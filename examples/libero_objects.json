@@ -1,0 +1,16 @@
+{
+  "microwave.xml": "14a1522a333c54e6bc74c779fcbfba2ac79e1a0f",
+  "short_cabinet.xml": "c7d37911571ae698978f58efce9a32d14551641c",
+  "meshes/microwave/micro.stl": "6ed68021611282d23877e12e459b069f1b870fb7",
+  "meshes/microwave/microdoor.stl": "fa8c5485aae408445e6cbe8b9d74d8296330f3b5",
+  "meshes/microwave/microbutton.stl": "2d7f1e331fa0bebfb4d63bf9112544a494d726bc",
+  "meshes/microwave/microfeet.stl": "a5162995d483bb128115dc373b47474288adc03d",
+  "meshes/microwave/microhandle.stl": "ed31a707e48a7c97ab45ee06277372be436c4a6c",
+  "meshes/microwave/microwindow.stl": "07d3c85b182f6b25099a4303d23800859daac303",
+  "textures/metal1.png": "f16a3140ad0ea856b1813ad8b7810d736bcd1bd4",
+  "short_cabinet/base/dark-wood.png": "69e773595dd8f66229da7c3cc5b2a9dae9afff9a",
+  "short_cabinet/base/visual/base_vis_vis.msh": "4026619bd9a5c6ba825b47030380aa69d4743c94",
+  "short_cabinet/drawer_middle/visual/drawer_middle_vis.msh": "a29ce98059517fb2445dcb91990a16de124620f6",
+  "short_cabinet/drawer_high/visual/drawer_high_vis.msh": "9667e62c74a9273da82918ecd956768112603944",
+  "short_cabinet/drawer_low/visual/drawer_low_vis.msh": "15bcca84598be81e4214c942578e0f716e714b6c"
+}
