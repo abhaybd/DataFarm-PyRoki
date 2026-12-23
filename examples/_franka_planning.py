@@ -26,9 +26,16 @@ class TaskPlanner(Planner):
         make_urdf(model, data, path)
         super().__init__(model, path, datafarm=learned)
 
-    def plan(self, task, model, data):
+    def plan(self, task, model, data, *, retime=True, shared=None):
+        # Only a single task/seed pair shares this geometric solution.
+        if shared is None:
+            shared = {}
+        if "rejection" in shared:
+            raise RejectedRollout(shared["rejection"])
         try:
-            return self._plan(task, model, data)
+            if "steps" not in shared:
+                shared["steps"] = self._plan(task, model, data)
+            return self._commands(shared["steps"], retime)
         except (
             RejectedMotion,
             NoFeasibleIKSolutions,
@@ -36,6 +43,8 @@ class TaskPlanner(Planner):
             RetimingError,
             TrajectoryValidationError,
         ) as exc:
+            if "steps" not in shared:
+                shared["rejection"] = str(exc)
             raise RejectedRollout(str(exc)) from exc
 
     def _plan(self, task, model, data):
@@ -81,7 +90,10 @@ class TaskPlanner(Planner):
         steps.append(GripperEvent("open", gripper="robotiq", dwell_seconds=0.55))
         move("retreat", raised(goal))
         steps.append(MotionLeg(self.leg(q, HOME, "home"), SOURCE_DT, "home"))
-        args = SimpleNamespace(retime=True, retime_starts=3, retime_iterations=50)
+        return steps
+
+    def _commands(self, steps, retime):
+        args = SimpleNamespace(retime=retime, retime_starts=3, retime_iterations=50)
         path, times, events, records, _ = make_timeline(self, steps, args)
         grid = np.arange(0, times[-1] + 0.02, 0.02)
         arm = np.stack([np.interp(grid, times, col) for col in path.T], axis=1)
