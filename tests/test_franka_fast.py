@@ -183,3 +183,25 @@ def test_timing_conditions(study):
         assert timed.tasks == fixed.tasks
         assert timed.budget == fixed.budget == study.BUDGETS[k // 12]
         assert (timed.task == "all") == (k % 12 == 10)
+
+
+def test_timing_splits_reject_different_training_scenes(study, tmp_path):
+    import json
+
+    from paired import check_splits
+
+    base, droid = tmp_path / "base", tmp_path / "droid"
+    runs = study.TIMING_GRID[-2:]
+    seeds = {t: list(range(100)) for t in study.PROMPTS}
+    for folder in (base, droid):
+        for run in runs:
+            path = folder / "runs" / run.name
+            path.mkdir(parents=True)
+            manifest = dict(seeds=seeds, seed=42, batch=8, steps=15000)
+            (path / "manifest.json").write_text(json.dumps(manifest))
+    check_splits(base, droid, runs)
+    seeds["mug"][-1] = 123
+    for folder in (base, droid):
+        (folder / "runs" / runs[1].name / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="Unmatched timing"):
+        check_splits(base, droid, runs)

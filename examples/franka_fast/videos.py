@@ -12,7 +12,7 @@ from _franka_video import COLORS, FPS, LABELS, TITLES, camera
 from _pick_place_scene import fetch_assets
 from _pick_place_simulation import _font
 from PIL import Image, ImageDraw
-from study import BUDGETS, EVAL_START, METHODS, PROMPTS, Run, initialization
+from study import BUDGETS, EVAL_START, METHODS, PROMPTS, TIMING_METHODS, Run, initialization
 
 WIDTH, HEIGHT = 512, 384
 BG = "#101c28"
@@ -33,10 +33,10 @@ def record(root, run, task, seed):
     return row
 
 
-def chapter(root, task, scope, budget, seed, speed):
+def chapter(root, task, scope, budget, seed, speed, methods=METHODS):
     rows = [
         record(root, Run(budget, task if scope == "single" else "all", method), task, seed)
-        for method in METHODS
+        for method in methods
     ]
     for row in rows:
         np.testing.assert_array_equal(row["states"][0], rows[0]["states"][0])
@@ -116,7 +116,9 @@ if __name__ == "__main__":
     p.add_argument("--budget", type=int, choices=BUDGETS, required=True)
     p.add_argument("--scope", choices=("single", "all"), required=True)
     p.add_argument("--speed", type=int, choices=(1, 2, 4), default=4)
+    p.add_argument("--timing-pairs", action="store_true")
     args = p.parse_args()
+    methods = TIMING_METHODS if args.timing_pairs else METHODS
     folder = args.root / "videos"
     folder.mkdir(exist_ok=True, parents=True)
     prefix = f"{args.scope}-{args.budget}-{args.seed}-{args.speed}x"
@@ -124,6 +126,8 @@ if __name__ == "__main__":
     with iio.imopen(out, "w", plugin="pyav") as writer:
         writer.init_video_stream("libx264", fps=FPS, pixel_format="yuv420p")
         for name in args.tasks:
-            for image in chapter(args.root, name, args.scope, args.budget, args.seed, args.speed):
+            for image in chapter(
+                args.root, name, args.scope, args.budget, args.seed, args.speed, methods
+            ):
                 writer.write_frame(image)
     print(out)

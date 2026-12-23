@@ -8,11 +8,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.lines import Line2D
-from study import BUDGETS, METHODS, PROMPTS, initialization
+from study import BUDGETS, METHODS, PROMPTS, TIMING_METHODS, initialization
 
-NAMES = ("OCBench-style", "DATAFARM", "Raw TAMP")
-COLORS = ("#b95319", "#00796e", "#5156b9")
-MARKERS = ("o", "s", "^")
+STYLES = {
+    "ocbench": ("OCBench-style", "#b95319", "o"),
+    "datafarm": ("DATAFARM", "#00796e", "s"),
+    "tamp": ("Raw TAMP", "#5156b9", "^"),
+    "datafarm_fixed": ("Fixed clock", "#ad3976", "o"),
+}
 TASKS = ("Block on disc", "Brick in bowl", "Open drawer", "Open microwave", "Hang mug")
 INK = "#192e40"
 MUTED = "#485e6c"
@@ -31,10 +34,15 @@ plt.rcParams.update(
 )
 
 
+def methods_for(rows):
+    return TIMING_METHODS if any(key[0] == "datafarm_fixed" for key in rows) else METHODS
+
+
 def values(rows, field):
-    result = np.empty((2, 3, 5, 4))
+    methods = methods_for(rows)
+    result = np.empty((2, len(methods), 5, 4))
     for i, scope in enumerate(("single", "all")):
-        for j, method in enumerate(METHODS):
+        for j, method in enumerate(methods):
             for k, task in enumerate(PROMPTS):
                 for b, budget in enumerate(BUDGETS):
                     result[i, j, k, b] = float(
@@ -43,7 +51,7 @@ def values(rows, field):
     return result
 
 
-def read_intervals(root, *, difference=False):
+def read_intervals(root, methods, *, difference=False):
     name = "paired.csv" if difference else "intervals.csv"
     points = {}
     with (root / name).open() as f:
@@ -67,7 +75,7 @@ def read_intervals(root, *, difference=False):
     def series(metric, expected, task="pooled"):
         result = np.array(
             [
-                [[points[metric, task, scope, m, b] for b in BUDGETS] for m in METHODS]
+                [[points[metric, task, scope, m, b] for b in BUDGETS] for m in methods]
                 for scope in ("single", "all")
             ]
         )
@@ -78,16 +86,16 @@ def read_intervals(root, *, difference=False):
     return series
 
 
-def heading(fig, title, subtitle):
+def heading(fig, title, subtitle, styles):
     fig.text(0.055, 0.935, title, size=21, weight="bold")
     fig.text(0.055, 0.88, subtitle, size=12, color=MUTED)
     handles = [
         Line2D([0], [0], label=name, marker=marker, linewidth=2, markersize=7, color=color)
-        for name, marker, color in zip(NAMES, MARKERS, COLORS, strict=True)
+        for name, color, marker in styles
     ]
     fig.legend(
         handles=handles,
-        ncol=3,
+        ncol=len(styles),
         loc="upper right",
         bbox_to_anchor=(0.965, 0.975),
         fontsize=11,
@@ -98,7 +106,13 @@ def heading(fig, title, subtitle):
 
 def lines(metrics, title, subtitle, footer, ci="Task-stratified bootstrap"):
     fig, axes = plt.subplots(len(metrics), 2, figsize=(14, 9))
-    heading(fig, title, subtitle)
+    n = metrics[0][1].shape[1]
+    if n == len(TIMING_METHODS):
+        styles = [("Retimed", *STYLES["datafarm"][1:]), STYLES["datafarm_fixed"]]
+        subtitle = "DATAFARM   /   " + subtitle
+    else:
+        styles = [STYLES[m] for m in METHODS]
+    heading(fig, title, subtitle, styles)
     fig.subplots_adjust(left=0.075, right=0.955, bottom=0.14, top=0.78, hspace=0.52, wspace=0.19)
     for i, (label, points, percent) in enumerate(metrics):
         for j in range(2):
@@ -118,14 +132,14 @@ def lines(metrics, title, subtitle, footer, ci="Task-stratified bootstrap"):
             for m, series in enumerate(points[j]):
                 ys, lo, hi = series.T
                 ax.errorbar(
-                    np.arange(4) + (m - 1) * 0.09,
+                    np.arange(4) + (m - (n - 1) / 2) * 0.09,
                     ys,
                     yerr=np.maximum(0, [ys - lo, hi - ys]),
                     capsize=3.6,
                     elinewidth=1.25,
                     capthick=1.25,
-                    marker=MARKERS[m],
-                    color=COLORS[m],
+                    marker=styles[m][2],
+                    color=styles[m][1],
                     linewidth=2.2,
                     markersize=4.5,
                 )
@@ -146,8 +160,9 @@ def load(root):
     with (root / "policy.csv").open() as f:
         records = list(csv.DictReader(f))
     rows = {(r["method"], r["training"], r["task"], int(r["budget"])): r for r in records}
-    if len(rows) != 120 or len(records) != 120:
-        raise ValueError("Run report.py on all 120 cells before plotting")
+    expected = len(methods_for(rows)) * len(PROMPTS) * len(BUDGETS) * 2
+    if len(rows) != expected or len(records) != expected:
+        raise ValueError(f"Run report.py on all {expected} cells before plotting")
     if {r["initialization"] for r in records} != {initialization(root)}:
         raise ValueError("Expected one initialization per result folder")
     return rows
@@ -155,7 +170,8 @@ def load(root):
 
 def make(root):
     rows = load(root)
-    series = read_intervals(root)
+    methods = methods_for(rows)
+    series = read_intervals(root, methods)
     init = initialization(root).split("_")[-1].upper()
     directory = root / "figures"
     directory.mkdir(exist_ok=True)
@@ -163,7 +179,7 @@ def make(root):
     def pooled(field):
         return values(rows, field).mean(axis=2)
 
-    n = [int(rows["ocbench", t, t, 10]["human_episodes"]) for t in PROMPTS]
+    n = [int(rows[methods[0], t, t, 10]["human_episodes"]) for t in PROMPTS]
     footer = (
         "Higher success and lower human loss are better. Loss is in nats per target token. "
         "Markers are offset to show ties."
@@ -180,7 +196,7 @@ def make(root):
                 ("DROID action loss", series("human_after", loss.mean(axis=2)), False),
             ],
             f"Five-task average   /   {init}",
-            "π₀-FAST   /   72 full fine-tunes   /   2,400 trials   /   "
+            f"π₀-FAST   /   {len(methods) * 24} fine-tunes   /   {len(rows) * 20:,} trials   /   "
             f"{sum(n)} related DROID episodes   /   Untuned loss {before.mean():.2f}",
             footer,
         )
@@ -239,7 +255,7 @@ def compare(root, other):
         if base[key]["human_episodes"] != droid[key]["human_episodes"]:
             raise ValueError("Human probes do not match")
 
-    series = read_intervals(root, difference=True)
+    series = read_intervals(root, methods_for(base), difference=True)
 
     def change(metric):
         return series(metric, (values(droid, metric) - values(base, metric)).mean(axis=2))
