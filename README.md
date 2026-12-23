@@ -353,8 +353,9 @@ metrics. See [docs/pick_place.md](docs/pick_place.md) for setup, controls and sc
 The [seven-task benchmark](docs/franka_benchmark.md) compares seeded
 OCBench-style Cartesian primitives, raw PyRoki TAMP and DATAFARM on matched
 MuJoCo scenes. It includes block placement, a brick in a bowl, drawer and
-microwave opening and closing, and mug hanging. The runner records joint
-commands, physical outcomes, retries and side-by-side videos.
+microwave opening and closing, and mug hanging. The runner downloads the bowl,
+mug and mug tree from ABC Sim and the cabinet and microwave from LIBERO.
+It records joint commands, physical outcomes, retries and side-by-side videos.
 
 ## Checkpoint provenance and reproduction
 
