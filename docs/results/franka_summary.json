@@ -1,0 +1,258 @@
+{
+  "block": {
+    "ocbench": {
+      "successes": 17,
+      "trials": 20,
+      "rate": 0.85,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 2,
+      "retries": 2,
+      "recovered": 0
+    },
+    "datafarm": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "tamp": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "bowl": {
+    "ocbench": {
+      "successes": 19,
+      "trials": 20,
+      "rate": 0.95,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 1,
+      "retries": 1,
+      "recovered": 0
+    },
+    "datafarm": {
+      "successes": 19,
+      "trials": 20,
+      "rate": 0.95,
+      "reached": 19,
+      "object_goal": 19,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "tamp": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "open_drawer": {
+    "ocbench": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "datafarm": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "tamp": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "close_drawer": {
+    "ocbench": {
+      "successes": 17,
+      "trials": 20,
+      "rate": 0.85,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "datafarm": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "tamp": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "open_microwave": {
+    "ocbench": {
+      "successes": 11,
+      "trials": 20,
+      "rate": 0.55,
+      "reached": 13,
+      "object_goal": 13,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "datafarm": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "tamp": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "close_microwave": {
+    "ocbench": {
+      "successes": 18,
+      "trials": 20,
+      "rate": 0.9,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "datafarm": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "tamp": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "mug": {
+    "ocbench": {
+      "successes": 8,
+      "trials": 20,
+      "rate": 0.4,
+      "reached": 8,
+      "object_goal": 15,
+      "retried": 1,
+      "retries": 1,
+      "recovered": 0
+    },
+    "datafarm": {
+      "successes": 16,
+      "trials": 20,
+      "rate": 0.8,
+      "reached": 16,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "tamp": {
+      "successes": 20,
+      "trials": 20,
+      "rate": 1.0,
+      "reached": 20,
+      "object_goal": 20,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "pooled": {
+    "ocbench": {
+      "successes": 110,
+      "trials": 140,
+      "rate": 0.7857142857142857,
+      "reached": 121,
+      "object_goal": 128,
+      "retried": 4,
+      "retries": 4,
+      "recovered": 0
+    },
+    "datafarm": {
+      "successes": 135,
+      "trials": 140,
+      "rate": 0.9642857142857143,
+      "reached": 135,
+      "object_goal": 139,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    },
+    "tamp": {
+      "successes": 140,
+      "trials": 140,
+      "rate": 1.0,
+      "reached": 140,
+      "object_goal": 140,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  }
+}
