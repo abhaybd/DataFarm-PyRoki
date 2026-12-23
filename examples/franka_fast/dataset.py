@@ -1,0 +1,132 @@
+"""Identical observation, normalization and FAST targets for all three generators."""
+
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
+from openpi.models.model import Observation
+from openpi.models.tokenizer import FASTTokenizer
+from study import HORIZON, HZ, OBS_STRIDE, PROMPTS, chunk
+
+BASE = Path("cache/checkpoints/pi0_fast_base")
+HUMAN = Path("../../shared/datasets/droid-toys")
+LENGTH = 180
+BATCH = 8
+
+
+class Codec:
+    def __init__(self):
+        self.tokenizer = FASTTokenizer(LENGTH, "cache/fast")
+        stats = json.loads((BASE / "assets/droid/norm_stats.json").read_text())["norm_stats"]
+        self.bounds = {
+            key: np.array([v["q01"][:8], v["q99"][:8]], dtype=np.float32)
+            for key, v in stats.items()
+        }
+
+    def normalize(self, value, key):
+        lo, hi = self.bounds[key]
+        return 2 * (value - lo) / (hi - lo + 1e-6) - 1
+
+    def decode(self, tokens):
+        actions = self.tokenizer.extract_actions(tokens.astype(np.int32), HORIZON, 8)
+        lo, hi = self.bounds["actions"]
+        return lo + (actions + 1) * (hi - lo + 1e-6) / 2
+
+    def example(self, prompt, images, state, actions=None):
+        state = self.normalize(state, "state")
+        if actions is not None:
+            actions = self.normalize(actions, "actions")
+        ids, mask, ar, loss = self.tokenizer.tokenize(prompt, state, actions)
+        if mask[-1]:
+            raise ValueError(f"Check FAST token capacity for {prompt}")
+        return (*images, state, ids.astype("i"), mask, ar.astype("i"), loss)
+
+
+def batch(examples):
+    base, wrist, s, tokens, mask, ar, loss = map(np.stack, zip(*examples, strict=True))
+    images = dict(base_0_rgb=base, wrist_0_rgb=wrist)
+    return Observation.from_dict(
+        dict(
+            image=images,
+            image_mask={k: np.ones(len(s), bool) for k in images},
+            state=s,
+            tokenized_prompt=tokens,
+            tokenized_prompt_mask=mask,
+            token_ar_mask=ar,
+            token_loss_mask=loss,
+        )
+    )
+
+
+class Demonstrations:
+    def __init__(self, run, codec):
+        self.codec = codec
+        self.rng = np.random.default_rng(42)
+        self.episodes = []
+        self.seeds = {}
+        for path in run.episodes():
+            task = path.parent.name
+            with np.load(path) as f:
+                self.seeds.setdefault(task, []).append(int(f["seed"]))
+                self.episodes.append(
+                    (PROMPTS[task], f["states"], f["actions"], f["ends"], f["frames"])
+                )
+        if any(len(set(v)) != run.budget for v in self.seeds.values()):
+            raise ValueError("Duplicate trajectory")
+
+    def sample(self):
+        # Uniform over tasks, then demonstrations, then observation times.
+        prompt, states, actions, ends, frames = self.episodes[self.rng.integers(len(self.episodes))]
+        i = self.rng.integers(len(ends) - 1)
+        rgb = cv2.imdecode(frames[ends[i] : ends[i + 1]], cv2.IMREAD_COLOR)[:, :, ::-1]
+        index = i * OBS_STRIDE
+        return self.codec.example(
+            prompt, (rgb[:, :224], rgb[:, 224:]), states[index], chunk(actions, index)
+        )
+
+    def next_batch(self):
+        return batch(self.sample() for _ in range(BATCH))
+
+
+def human_batches(codec, *, quick=False):
+    """Equal episode weight, 16 evenly spaced windows per DROID episode."""
+    import pyarrow.parquet as pq
+
+    rows = pq.read_table(HUMAN / "data").to_pydict()
+    prompts = pq.read_table(HUMAN / "meta/tasks.parquet").to_pydict()
+    names = dict(zip(prompts["task_index"], prompts["__index_level_0__"], strict=True))
+    cameras = [
+        np.memmap(
+            HUMAN / "frame_cache_224" / f"observation.images.{cam}.u8",
+            mode="r",
+            dtype=np.uint8,
+            shape=(len(rows["index"]), 224, 224, 3),
+        )
+        for cam in ("exterior_1_left", "wrist_left")
+    ]
+    states = np.asarray(rows["observation.state"], np.float32)
+    grip = np.asarray(rows["action"], np.float32)[:, -1]
+    episodes = np.asarray(rows["episode_index"])
+    for episode in np.unique(episodes):
+        ix = np.flatnonzero(episodes == episode)
+        ix = ix[np.argsort(np.asarray(rows["frame_index"])[ix])]
+        assert len(ix) > HORIZON and np.all(np.diff(np.asarray(rows["frame_index"])[ix]) == 1)
+        # Use measured inter-frame velocities on both sides of the domain shift.
+        actions = np.column_stack((np.diff(states[ix, :7], axis=0) * HZ, grip[ix[:-1]]))
+        name = names[rows["task_index"][ix[0]]]
+        for group in np.linspace(0, len(actions) - HORIZON, 16, dtype=int).reshape(-1, BATCH):
+            examples = []
+            for i in group:
+                frame = rows["index"][ix[i]]
+                examples.append(
+                    codec.example(
+                        name,
+                        (c[frame] for c in cameras),
+                        states[ix[i]],
+                        actions[i : i + HORIZON],
+                    )
+                )
+            yield int(episode), name, batch(examples)
+            if quick:
+                return

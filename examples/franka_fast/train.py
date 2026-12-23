@@ -1,0 +1,112 @@
+"""Full π0-FAST fine-tuning and paired human action likelihood evaluation."""
+
+import argparse
+import json
+import time
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from pathlib import Path
+
+import jax
+import jax.numpy as jnp
+import numpy as np
+import optax
+import orbax.checkpoint as ocp
+from dataset import BASE, BATCH, LENGTH, Codec, Demonstrations, human_batches
+from flax import nnx
+from openpi.models import model, pi0_fast
+from study import GRID, HORIZON
+
+
+def initialize():
+    config = pi0_fast.Pi0FASTConfig(action_dim=8, action_horizon=HORIZON, max_token_len=LENGTH)
+    weights = model.restore_params(BASE / "params", dtype=jnp.float32)
+    net = config.load(weights, remove_extra_params=False)
+    graph, params = nnx.split(net)
+    count = sum(x.size for x in jax.tree.leaves(params))
+    print("Trainable parameters", count, flush=True)
+    if count < 2_500_000_000:
+        raise ValueError("Incomplete π0-FAST model")
+    return graph, params
+
+
+def train(run, smoke):
+    if jax.default_backend() != "gpu" or len(jax.devices()) != 1:
+        raise RuntimeError(f"Expected one GPU, got {jax.devices()}")
+    print(run, jax.devices(), flush=True)
+    directory = Path("smoke" if smoke else "runs") / run.name
+    directory.mkdir(exist_ok=False, parents=True)
+    codec = Codec()
+    data = Demonstrations(run, codec)
+    steps = 3 if smoke else 3000 * len(run.tasks)
+    manifest = dict(run=run.name, seeds=data.seeds, steps=steps, batch=BATCH, seed=42)
+    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    graph, params = initialize()
+    # FP32 master weights. All SigLIP, projector and language weights receive gradients.
+    lr = optax.warmup_cosine_decay_schedule(1e-7, 1e-5, min(150, steps // 3), steps, 1e-6)
+    optim = optax.chain(
+        optax.clip_by_global_norm(1.0),
+        optax.adamw(lr, b2=0.95, weight_decay=1e-10, mu_dtype=jnp.bfloat16),
+    )
+
+    def loss(p, obs, key, training):
+        net = nnx.merge(graph, p)
+        action_shape = (obs.state.shape[0], HORIZON, 8)
+        # OpenPI FAST takes the labels from tokenized_prompt and token_loss_mask.
+        return net.compute_loss(key, obs, jnp.zeros(action_shape), train=training)
+
+    @partial(jax.jit, donate_argnums=(0, 1))
+    def update(p, opt, obs, key):
+        value, grads = jax.value_and_grad(lambda w: loss(w, obs, key, True).mean())(p)
+        delta, opt = optim.update(grads, opt, p)
+        return optax.apply_updates(p, delta), opt, value
+
+    @jax.jit
+    def predict(p, obs):
+        return loss(p, obs, jax.random.key(0), False)
+
+    def evaluate(p, label):
+        rows = []
+        for episode, prompt, obs in human_batches(codec, quick=smoke):
+            values = np.asarray(predict(p, obs))
+            if not np.isfinite(values).all():
+                raise ValueError("Nonfinite human loss")
+            rows.append(dict(episode=episode, prompt=prompt, nll=values.tolist()))
+        (directory / f"{label}.json").write_text(json.dumps(rows))
+        print(label, "human NLL", np.mean([r["nll"] for r in rows]), flush=True)
+
+    evaluate(params, "before")
+    opt = jax.jit(optim.init)(params)
+    rng = jax.random.key(42)
+    start = time.monotonic()
+    with ThreadPoolExecutor(1) as pool, (directory / "loss.jsonl").open("w") as metrics:
+        batch = pool.submit(data.next_batch)
+        for i in range(1, steps + 1):
+            obs = batch.result()
+            batch = pool.submit(data.next_batch)
+            params, opt, value = update(params, opt, obs, jax.random.fold_in(rng, i))
+            if i <= 3 or i % 50 == 0:
+                value = float(value)
+                if not np.isfinite(value):
+                    raise ValueError(f"Nonfinite loss on step {i}")
+                line = json.dumps(dict(step=i, loss=value, elapsed=time.monotonic() - start))
+                print(line, flush=True)
+                print(line, file=metrics, flush=True)
+    del opt
+    if not smoke:
+        # Store a standard standalone OpenPI parameter tree. Score the same
+        # bfloat16 snapshot that will be used by the rollout evaluator.
+        params = jax.tree.map(lambda v: v.astype(jnp.bfloat16), params)
+        with ocp.PyTreeCheckpointer() as checkpointer:
+            checkpointer.save((directory / "params").resolve(), {"params": params.to_pure_dict()})
+        params = jax.tree.map(lambda v: v.astype(jnp.float32), params)
+    evaluate(params, "after")
+    (directory / "complete").touch()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("index", type=int)
+    parser.add_argument("--smoke", action="store_true")
+    args = parser.parse_args()
+    train(GRID[args.index], args.smoke)
