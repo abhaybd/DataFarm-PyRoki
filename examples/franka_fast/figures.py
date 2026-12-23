@@ -51,17 +51,27 @@ def values(rows, field):
     return result
 
 
-def read_intervals(root, methods, *, difference=False):
+def read_intervals(root, methods, *, difference=None):
     name = "paired.csv" if difference else "intervals.csv"
     points = {}
     with (root / name).open() as f:
         for r in csv.DictReader(f):
             if difference:
-                if (r["init_a"], r["init_b"]) != ("pi0_fast_droid", "pi0_fast_base"):
+                if r["training"] == "both":
                     continue
-                if r["method_a"] != r["method_b"] or r["training"] == "both":
-                    continue
-                method, task, field = r["method_a"], "pooled", "a_minus_b"
+                task, field = "pooled", "a_minus_b"
+                if difference == "timing":
+                    if (r["method_a"], r["method_b"]) != TIMING_METHODS or r["init_a"] != r[
+                        "init_b"
+                    ]:
+                        continue
+                    method = r["init_a"]
+                else:
+                    if (r["init_a"], r["init_b"]) != ("pi0_fast_droid", "pi0_fast_base"):
+                        continue
+                    if r["method_a"] != r["method_b"]:
+                        continue
+                    method = r["method_a"]
             else:
                 if r["initialization"] != initialization(root):
                     raise ValueError("Intervals and initialization do not match")
@@ -104,13 +114,13 @@ def heading(fig, title, subtitle, styles):
     )
 
 
-def lines(metrics, title, subtitle, footer, ci="Task-stratified bootstrap"):
+def lines(metrics, title, subtitle, footer, ci="Task-stratified bootstrap", *, styles=None):
     fig, axes = plt.subplots(len(metrics), 2, figsize=(14, 9))
     n = metrics[0][1].shape[1]
-    if n == len(TIMING_METHODS):
+    if styles is None and n == len(TIMING_METHODS):
         styles = [("Modified", *STYLES["datafarm"][1:]), STYLES["datafarm_tiptop"]]
         subtitle = "DATAFARM   /   " + subtitle
-    else:
+    elif styles is None:
         styles = [STYLES[m] for m in METHODS]
     heading(fig, title, subtitle, styles)
     fig.subplots_adjust(left=0.075, right=0.955, bottom=0.14, top=0.78, hspace=0.52, wspace=0.19)
@@ -246,6 +256,44 @@ def make(root):
     return figures
 
 
+def save_difference(fig, path):
+    for ax in fig.axes:
+        lo, hi = ax.get_ylim()
+        ax.set_ylim(min(0, lo), max(0, hi))
+        ax.axhline(0, color=INK, alpha=0.6, zorder=0, linewidth=1)
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+    return fig
+
+
+def compare_timing(root, other):
+    """Plot modified minus upstream on identical evaluation seeds and human episodes."""
+    tables = [load(root), load(other)]
+    series = read_intervals(
+        root, [initialization(root), initialization(other)], difference="timing"
+    )
+
+    def change(metric):
+        deltas = []
+        for table in tables:
+            scores = values(table, metric).mean(axis=2)
+            deltas.append(scores[:, 0] - scores[:, 1])
+        return series(metric, np.stack(deltas, axis=1))
+
+    fig = lines(
+        [
+            ("DROID action loss change", change("human_after"), False),
+            ("Success change, pp", 100 * change("success"), False),
+        ],
+        "Modified minus TiPToP retiming",
+        "DATAFARM   /   Five-task average   /   97 human episodes and 100 simulation scenes",
+        "Lower loss (nats per token) and higher success (percentage points) favor our changes.",
+        "Paired bootstrap within task",
+        styles=[("Base init", "#5156b9", "s"), ("DROID init", "#b95319", "o")],
+    )
+    return save_difference(fig, root / "figures/timing.png")
+
+
 def compare(root, other):
     """Plot the matched initialization effect for each budget and scope."""
     base, droid = load(root), load(other)
@@ -255,7 +303,7 @@ def compare(root, other):
         if base[key]["human_episodes"] != droid[key]["human_episodes"]:
             raise ValueError("Human probes do not match")
 
-    series = read_intervals(root, methods_for(base), difference=True)
+    series = read_intervals(root, methods_for(base), difference="initialization")
 
     def change(metric):
         return series(metric, (values(droid, metric) - values(base, metric)).mean(axis=2))
@@ -271,13 +319,7 @@ def compare(root, other):
         "Loss is in nats per target token.",
         "Paired bootstrap within task",
     )
-    for ax in fig.axes:
-        lo, hi = ax.get_ylim()
-        ax.set_ylim(min(0, lo), max(0, hi))
-        ax.axhline(0, color=INK, alpha=0.6, zorder=0, linewidth=1)
-    fig.savefig(root / "figures/initialization.png", dpi=160)
-    plt.close(fig)
-    return fig
+    return save_difference(fig, root / "figures/initialization.png")
 
 
 if __name__ == "__main__":
@@ -290,6 +332,8 @@ if __name__ == "__main__":
         droid = make(args.droid)
         effect = compare(args.root, args.droid)
         with PdfPages(args.root / "figures/franka-fast-comparison.pdf") as pdf:
+            if methods_for(load(args.root)) == TIMING_METHODS:
+                pdf.savefig(compare_timing(args.root, args.droid))
             for name in base:
                 pdf.savefig(base[name])
                 pdf.savefig(droid[name])
