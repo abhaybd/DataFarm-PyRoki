@@ -360,7 +360,10 @@ It records joint commands, physical outcomes, retries and side-by-side videos.
 The [π₀-FAST follow-up](docs/franka_fast.md) compares full fine-tunes on
 10, 25, 50 and 100 successful demonstrations per task. It covers the five
 tasks other than closing, with single-task and joint training, paired
-human action scores and fresh closed-loop evaluations.
+human action scores and fresh closed-loop evaluations. The
+[results](docs/franka_fast.md#results) and
+[per-task line plots](docs/results/franka_fast/franka-fast-comparison.pdf)
+cover both base and DROID initialization across 144 models and 4,800 trials.
 
 ## Checkpoint provenance and reproduction
 
