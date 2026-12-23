@@ -13,7 +13,7 @@ from study import BUDGETS, METHODS, PROMPTS
 NAMES = ("OCBench-style", "DATAFARM", "Raw TAMP")
 COLORS = ("#b95319", "#00796e", "#5156b9")
 MARKERS = ("o", "s", "^")
-TASKS = ("Pooled", "Block on disc", "Brick in bowl", "Open drawer", "Open microwave", "Hang mug")
+TASKS = ("Block on disc", "Brick in bowl", "Open drawer", "Open microwave", "Hang mug")
 INK = "#192e40"
 MUTED = "#485e6c"
 LABELS = ("Single task", "Multitask")
@@ -95,57 +95,6 @@ def lines(metrics, title, subtitle, footer):
     return fig
 
 
-def heatmaps(data, title, subtitle, footer, percent):
-    fig, axes = plt.subplots(1, 2, figsize=(14, 10))
-    heading(fig, title, subtitle)
-    fig.subplots_adjust(left=0.221, bottom=0.12, top=0.78, right=0.97, wspace=0.26)
-    minval, maxval = (0, 100) if percent else (data.min(), data.max())
-    palette = plt.get_cmap("Blues" if percent else "Purples_r")
-    for i, ax in enumerate(axes):
-        ax.set_title(LABELS[i], fontsize=14, pad=17)
-        ax.set_xlim(-0.55, 3.55)
-        ax.set_ylim(17.55, -0.5)
-        ax.set_xticks(range(4), BUDGETS)
-        ax.xaxis.tick_top()
-        ax.tick_params(length=0, labelsize=11, pad=5)
-        ax.set_yticks([])
-        ax.spines[:].set_visible(False)
-        for t, task in enumerate(TASKS):
-            if i == 0:
-                ax.text(-1.59, t * 3 + 1, task, va="center", ha="right", fontsize=11, weight="bold")
-            for m in range(3):
-                y = t * 3 + m
-                ax.text(
-                    -0.58,
-                    y,
-                    ("OCBench", "DATAFARM", "TAMP")[m],
-                    va="center",
-                    ha="right",
-                    fontsize=10,
-                    color=COLORS[m],
-                    weight="bold",
-                )
-                for b in range(4):
-                    value = data[i, m, t, b]
-                    norm = (value - minval) / max(1e-9, maxval - minval)
-                    rgba = palette(0.05 + norm * 0.9)
-                    ax.add_patch(plt.Rectangle((b - 0.495, y - 0.47), 0.99, 0.94, color=rgba, lw=0))
-                    color = INK if np.dot(rgba[:3], [0.213, 0.715, 0.072]) > 0.56 else "white"
-                    ax.text(
-                        b,
-                        y,
-                        f"{value:.0f}%" if percent else f"{value:.2f}",
-                        va="center",
-                        ha="center",
-                        color=color,
-                        fontsize=11,
-                        weight="bold" if t == 0 else "normal",
-                    )
-            ax.axhline(t * 3 + 2.5, color="white", linewidth=5)
-    fig.text(0.055, 0.047, footer, fontsize=10.5, color=MUTED)
-    return fig
-
-
 def make(root):
     with (root / "policy.csv").open() as f:
         records = list(csv.DictReader(f))
@@ -158,50 +107,56 @@ def make(root):
     def pooled(field):
         return values(rows, field).mean(axis=2)
 
-    def with_mean(field):
-        data = values(rows, field)
-        return np.concatenate((data.mean(axis=2, keepdims=True), data), axis=2)
-
-    budgets = "Columns show 10, 25, 50 and 100 demonstrations per task."
     n = [int(rows["ocbench", t, t, 10]["human_episodes"]) for t in PROMPTS]
-    base = pooled("toys_before").mean()
+    footer = (
+        "Higher success and lower human loss are better. Loss is in nats per target token. "
+        "Markers are offset to show ties."
+    )
+    sim = 100 * values(rows, "success")
+    loss = values(rows, "human_after")
     figures = {
         "overview": lines(
             [
-                ("Task success", 100 * pooled("success"), True),
-                ("DROID Toys loss", pooled("toys_after"), False),
+                ("Task success", sim.mean(axis=2), True),
+                ("DROID action loss", loss.mean(axis=2), False),
             ],
-            "Franka policy performance",
-            "π₀-FAST   /   72 full fine-tunes   /   2,400 simulated trials   /   31 human episodes",
-            "Higher success and lower human loss are better. Loss is in nats per target token. "
-            f"Base loss was {base:.2f}. Markers are offset for visibility.",
-        ),
-        "success": heatmaps(
-            100 * with_mean("success"),
-            "Closed-loop success",
-            f"{budgets} Darker cells indicate more successes.",
-            "20 trials per task, 100 pooled. The same 20 seeds are used across policies. "
-            "Each configuration uses one training seed.",
-            True,
-        ),
-        "human": heatmaps(
-            with_mean("human_after"),
-            "Human action prediction",
-            f"{budgets} Darker cells indicate lower DROID loss.",
-            "Nats per token. Equal task weights. Human episodes in row order  ·  "
-            + "  /  ".join(map(str, n)),
-            False,
-        ),
-        "decoding": lines(
-            [
-                ("Trials exhausting retries", 5 * pooled("exhausted"), True),
-                ("Goal reached", 100 * pooled("goal"), True),
-            ],
-            "FAST decoding and task goals",
-            "Up to three resamples after a malformed chunk. Each point covers 100 trials.",
-            "Goal rate uses object state alone. Success also requires valid decoding and motion.",
-        ),
+            "Five-task average",
+            "π₀-FAST   /   72 full fine-tunes   /   2,400 trials   /   "
+            f"{sum(n)} related DROID episodes   /   Equal task weights",
+            footer,
+        )
     }
+    for i, (task, label) in enumerate(zip(PROMPTS, TASKS, strict=True)):
+        figures[task] = lines(
+            [
+                ("Task success", sim[:, :, i], True),
+                ("DROID action loss", loss[:, :, i], False),
+            ],
+            label,
+            f"20 matched simulation trials per point   /   {n[i]} related DROID episodes"
+            "   /   One training seed per policy",
+            footer,
+        )
+    figures["decoding"] = lines(
+        [
+            ("Trials exhausting retries", 5 * pooled("exhausted"), True),
+            ("Goal reached", 100 * pooled("goal"), True),
+        ],
+        "Decoding and task goals",
+        "Up to three resamples after a malformed chunk. Each point covers 100 trials.",
+        "Goal rate uses object state alone. Success also requires valid decoding and motion.",
+    )
+    figures["transfer"] = lines(
+        [
+            ("DROID Toys loss", pooled("toys_after"), False),
+            ("Resamples per trial", pooled("resamples") / 20, False),
+        ],
+        "Transfer and resampling",
+        "31 DROID Toys episodes   /   16 windows per episode   /   "
+        f"Untuned base loss {pooled('toys_before').mean():.2f} nats per token",
+        "All models use the same picking and bowl probe. Single-task results average "
+        "the five independently trained policies.",
+    )
     with PdfPages(directory / "franka-fast.pdf") as pdf:
         for name, fig in figures.items():
             fig.savefig(directory / f"{name}.png", dpi=160)
