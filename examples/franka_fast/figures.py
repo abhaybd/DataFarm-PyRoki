@@ -14,7 +14,7 @@ STYLES = {
     "ocbench": ("OCBench-style", "#b95319", "o"),
     "datafarm": ("DATAFARM", "#00796e", "s"),
     "tamp": ("Raw TAMP", "#5156b9", "^"),
-    "datafarm_fixed": ("Fixed clock", "#ad3976", "o"),
+    "datafarm_tiptop": ("TiPToP", "#ad3976", "o"),
 }
 TASKS = ("Block on disc", "Brick in bowl", "Open drawer", "Open microwave", "Hang mug")
 INK = "#192e40"
@@ -35,7 +35,7 @@ plt.rcParams.update(
 
 
 def methods_for(rows):
-    return TIMING_METHODS if any(key[0] == "datafarm_fixed" for key in rows) else METHODS
+    return TIMING_METHODS if any(key[0] == "datafarm_tiptop" for key in rows) else METHODS
 
 
 def values(rows, field):
@@ -108,7 +108,7 @@ def lines(metrics, title, subtitle, footer, ci="Task-stratified bootstrap"):
     fig, axes = plt.subplots(len(metrics), 2, figsize=(14, 9))
     n = metrics[0][1].shape[1]
     if n == len(TIMING_METHODS):
-        styles = [("Retimed", *STYLES["datafarm"][1:]), STYLES["datafarm_fixed"]]
+        styles = [("Modified", *STYLES["datafarm"][1:]), STYLES["datafarm_tiptop"]]
         subtitle = "DATAFARM   /   " + subtitle
     else:
         styles = [STYLES[m] for m in METHODS]

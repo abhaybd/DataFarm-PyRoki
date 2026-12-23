@@ -98,7 +98,7 @@ def prepare(root, method, name, first, stop, *, timing_pairs=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=(*METHODS, "datafarm_fixed"))
+    parser.add_argument("method", choices=(*METHODS, "datafarm_tiptop"))
     parser.add_argument("task", choices=PROMPTS)
     parser.add_argument("first", type=int)
     parser.add_argument("stop", type=int)

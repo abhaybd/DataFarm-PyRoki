@@ -136,7 +136,7 @@ def test_motion_cost_uses_physical_derivatives_all_joints_and_ignores_padding():
 
 
 def test_timing_cost_and_duration_profile_gradients_match_torch(encoder, torch_encoder):
-    from test_encoder import torch_masked_encode
+    from reference.torch_runtime import torch_masked_encode
 
     with jax.enable_x64(True):
         precise = jax.tree.map(lambda x: x.astype(jnp.float64), encoder)

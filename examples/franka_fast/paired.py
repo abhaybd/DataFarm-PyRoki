@@ -41,7 +41,7 @@ def check_splits(base, droid, grid=GRID):
         for field in ("seeds", "seed", "steps", "batch"):
             if first[field] != second[field]:
                 raise ValueError(f"{run.name} differs in {field}")
-        if run.method == "datafarm_fixed":
+        if run.method == "datafarm_tiptop":
             counterpart = Run(run.budget, run.task, "datafarm")
             timed = read(base / "runs" / counterpart.name / "manifest.json")
             if any(first[k] != timed[k] for k in ("seeds", "seed", "steps", "batch")):

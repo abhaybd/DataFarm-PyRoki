@@ -26,7 +26,7 @@ class TaskPlanner(Planner):
         make_urdf(model, data, path)
         super().__init__(model, path, datafarm=learned)
 
-    def plan(self, task, model, data, *, retime=True, shared=None):
+    def plan(self, task, model, data, *, tiptop=False, shared=None):
         # Only a single task/seed pair shares this geometric solution.
         if shared is None:
             shared = {}
@@ -35,7 +35,7 @@ class TaskPlanner(Planner):
         try:
             if "steps" not in shared:
                 shared["steps"] = self._plan(task, model, data)
-            return self._commands(shared["steps"], retime)
+            return self._commands(shared["steps"], tiptop)
         except (
             RejectedMotion,
             NoFeasibleIKSolutions,
@@ -92,9 +92,14 @@ class TaskPlanner(Planner):
         steps.append(MotionLeg(self.leg(q, HOME, "home"), SOURCE_DT, "home"))
         return steps
 
-    def _commands(self, steps, retime):
-        args = SimpleNamespace(retime=retime, retime_starts=3, retime_iterations=50)
-        path, times, events, records, _ = make_timeline(self, steps, args)
+    def _commands(self, steps, tiptop):
+        if tiptop:
+            from _franka_tiptop import timeline
+
+            path, times, events, records, _ = timeline(steps)
+        else:
+            args = SimpleNamespace(retime=True, retime_starts=3, retime_iterations=50)
+            path, times, events, records, _ = make_timeline(self, steps, args)
         grid = np.arange(0, times[-1] + 0.02, 0.02)
         arm = np.stack([np.interp(grid, times, col) for col in path.T], axis=1)
         grip = (grid >= events[0]["time"]) & (grid < events[1]["time"])

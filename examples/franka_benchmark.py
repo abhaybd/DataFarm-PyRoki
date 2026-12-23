@@ -12,7 +12,7 @@ from _franka_tasks import TASKS, Task
 from _pick_place_scene import fetch_assets
 
 METHODS = ("ocbench", "datafarm", "tamp")
-FIXED = "datafarm_fixed"
+TIPTOP = "datafarm_tiptop"
 
 
 def run_trial(output, task, seed, method, model, planners, *, shared=None):
@@ -25,7 +25,7 @@ def run_trial(output, task, seed, method, model, planners, *, shared=None):
     episode = Episode(task, model)
     rejection = None
     info = {}
-    key = "datafarm" if method == FIXED else method
+    key = "datafarm" if method == TIPTOP else method
     if method != "ocbench" and key not in planners:
         from _franka_planning import TaskPlanner
 
@@ -37,7 +37,7 @@ def run_trial(output, task, seed, method, model, planners, *, shared=None):
         else:
             planner = planners[key]
             commands, timing = planner.plan(
-                task, model, episode.data, retime=method != FIXED, shared=shared
+                task, model, episode.data, tiptop=method == TIPTOP, shared=shared
             )
             info = dict(ik=planner.ik_records, legs=planner.leg_records, timing=timing)
             for action in commands:
@@ -71,7 +71,7 @@ def run_trial(output, task, seed, method, model, planners, *, shared=None):
 
 
 def run_scene(output, task, seed, methods, model, planners):
-    shared = {} if FIXED in methods and "datafarm" in methods else None
+    shared = {} if TIPTOP in methods and "datafarm" in methods else None
     rows = {}
     for method in methods:
         rows[method] = run_trial(
@@ -81,7 +81,7 @@ def run_scene(output, task, seed, methods, model, planners):
             method,
             model,
             planners,
-            shared=shared if method in (FIXED, "datafarm") else None,
+            shared=shared if method in (TIPTOP, "datafarm") else None,
         )
     if shared is not None and "steps" in shared:
         np.savez_compressed(
@@ -119,8 +119,8 @@ def demos(args):
     planners = {}
     manifest = []
     groups = [(method,) for method in args.methods]
-    if "datafarm" in args.methods and FIXED in args.methods:
-        groups = [(FIXED, "datafarm"), *(g for g in groups if g[0] not in (FIXED, "datafarm"))]
+    if "datafarm" in args.methods and TIPTOP in args.methods:
+        groups = [(TIPTOP, "datafarm"), *(g for g in groups if g[0] not in (TIPTOP, "datafarm"))]
     for name in args.tasks:
         for group in groups:
             successes = 0
@@ -238,7 +238,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("work/franka-assets"))
     parser.add_argument("--asset-cache", type=Path, default=Path("work/assets"))
     parser.add_argument("--tasks", nargs="+", choices=TASKS, default=TASKS)
-    parser.add_argument("--methods", nargs="+", choices=(*METHODS, FIXED), default=None)
+    parser.add_argument("--methods", nargs="+", choices=(*METHODS, TIPTOP), default=None)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--trials", type=int, default=20)
     parser.add_argument(
