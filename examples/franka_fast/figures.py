@@ -122,6 +122,9 @@ def make(root):
     )
     sim = 100 * values(rows, "success")
     loss = values(rows, "human_after")
+    before = values(rows, "human_before")
+    if not np.allclose(before, before[0, 0, :, 0, None]):
+        raise ValueError("Untuned loss varies across policies")
     figures = {
         "overview": lines(
             [
@@ -130,7 +133,7 @@ def make(root):
             ],
             f"Five-task average   /   {init}",
             "π₀-FAST   /   72 full fine-tunes   /   2,400 trials   /   "
-            f"{sum(n)} related DROID episodes   /   Equal task weights",
+            f"{sum(n)} related DROID episodes   /   Untuned loss {before.mean():.2f}",
             footer,
         )
     }
@@ -142,7 +145,7 @@ def make(root):
             ],
             f"{label}   /   {init}",
             f"20 matched simulation trials per point   /   {n[i]} related DROID episodes"
-            "   /   One training seed per policy",
+            f"   /   Untuned loss {before[0, 0, i, 0]:.2f}",
             footer,
         )
     figures["decoding"] = lines(
@@ -161,7 +164,7 @@ def make(root):
         ],
         f"Transfer and resampling   /   {init}",
         "31 DROID Toys episodes   /   16 windows per episode   /   "
-        f"Untuned base loss {pooled('toys_before').mean():.2f} nats per token",
+        f"Untuned loss {pooled('toys_before').mean():.2f} nats per token",
         "All models use the same picking and bowl probe. Single-task results average "
         "the five independently trained policies.",
     )
@@ -170,6 +173,7 @@ def make(root):
             fig.savefig(directory / f"{name}.png", dpi=160)
             pdf.savefig(fig)
             plt.close(fig)
+    return figures
 
 
 def compare(root, other):
@@ -201,6 +205,7 @@ def compare(root, other):
             ax.axhline(0, color=INK, alpha=0.6, zorder=0, linewidth=1)
     fig.savefig(root / "figures/initialization.png", dpi=160)
     plt.close(fig)
+    return fig
 
 
 if __name__ == "__main__":
@@ -208,7 +213,13 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=Path("work/policies"))
     p.add_argument("--droid", type=Path)
     args = p.parse_args()
-    make(args.root)
+    base = make(args.root)
     if args.droid:
-        make(args.droid)
-        compare(args.root, args.droid)
+        droid = make(args.droid)
+        effect = compare(args.root, args.droid)
+        with PdfPages(args.root / "figures/franka-fast-comparison.pdf") as pdf:
+            for name in base:
+                pdf.savefig(base[name])
+                pdf.savefig(droid[name])
+                if name == "overview":
+                    pdf.savefig(effect)

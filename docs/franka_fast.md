@@ -54,7 +54,7 @@ parameter tree and scores that snapshot.
   episodes with the original human prompt, both before and after fine-tuning.
   These are pick and bowl tasks. The metric is mean teacher-forced negative
   log likelihood per masked token in nats, averaged over windows and episodes.
-  Lower is better. The change is final minus base. Negative values indicate
+  Lower is better. The change is final minus the corresponding untuned loss. Negative values indicate
   better predictions of recorded actions. The human arm targets use the same
   measured-velocity convention at 15 Hz. A second probe uses related tasks
   selected by instruction from DROID 1.0.1. Missing categories are left blank.
@@ -152,13 +152,24 @@ probe scores. Simulated trials and task-related human scores live under
 `rollouts/`. The report writes `policy.csv` and `pooled.csv`. Use
 `--partial` for an interim report. Missing trials never count as failures.
 
-## Figures and evaluation videos
+## Paired comparisons, figures and evaluation videos
 
-Copy the Della `rollouts/` directory and both CSVs from each experiment
+Copy the Della `rollouts/` and `runs/` directories (excluding `params/`) from each experiment
 into `work/policies/` and `work/policies-droid/` respectively. Include
-`initialization.txt` for DROID. Install Matplotlib into the local
+`initialization.txt` for DROID. The [paired comparison](../examples/franka_fast/paired.py)
+regenerates the reports, checks training splits and writes `paired.csv`.
+Each difference is A minus B. Success differences use fractions and loss
+differences use nats per token. The 95% percentile intervals use 10,000
+paired bootstrap draws. We resample simulation seeds or human episodes
+within each task and weight tasks equally. For the overall comparison we
+average each seed or episode across budgets and training settings before
+resampling. These intervals describe evaluation sampling for the fitted
+models. They do not cover training randomness or task selection.
+
+Install Matplotlib into the local
 plotting environment. The [figure script](../examples/franka_fast/figures.py)
-renders line plots as an eight-page PDF and individual PNGs. Each task
+renders line plots as separate PDFs and PNGs, plus one combined
+`figures/franka-fast-comparison.pdf` with the two initializations on consecutive pages. Each task
 has a page comparing single-task and multitask training across budgets. The
 [replay script](../examples/franka_fast/videos.py) needs the same assets and
 simulation environment as demonstration generation. It renders all three
@@ -167,6 +178,7 @@ first evaluation scene. Each panel lists the full 20-trial result and the
 outcome of the selected trial. A stopped episode holds its last state.
 
 ```sh
+python examples/franka_fast/paired.py
 python examples/franka_fast/figures.py --droid work/policies-droid
 for scope in single all
 do
