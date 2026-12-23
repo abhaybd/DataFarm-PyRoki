@@ -1,0 +1,135 @@
+# Full π₀-FAST fine-tuning on Franka demonstrations
+
+The [grid](../examples/franka_fast/study.py) crosses three demonstration
+generators, four nested budgets and six training settings. Every policy
+starts independently from the same [OpenPI](https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479)
+`pi0_fast_base` weights. We update all 2,923,335,408 parameters including
+the visual encoder. One training seed per cell limits the conclusions
+we can draw about small differences.
+
+| Demonstrations per task | Per single-task model | Per multitask model | Number of models |
+| ---: | ---: | ---: | ---: |
+| 10 | 10 | 50 | 18 |
+| 25 | 25 | 125 | 18 |
+| 50 | 50 | 250 | 18 |
+| 100 | 100 | 500 | 18 |
+
+For each generator (OCBench-style, DATAFARM and raw TAMP), each single-task
+model learns one of block placement, brick into bowl, top drawer opening,
+microwave opening and mug hanging. Each multitask model learns all five
+from one generator. We select the first 100 [accepted episodes](franka_benchmark.md)
+in seed order per generator and task. Smaller budgets take prefixes. This
+matches successful demonstration counts across generators. The training
+seeds can differ across generators due to rejection. All policies are
+evaluated on the same fresh seeds 10000–10019.
+
+## Training and observations
+
+The simulator produces 50 Hz traces. We sample measured positions on the
+nearest simulation ticks at 15 Hz and divide joint displacement by the actual
+time interval. Each target contains 10 steps of seven joint velocities and
+the absolute gripper command. The state contains seven angles and the
+mean of the two gripper driver angles divided by 0.8. Each training input
+uses the task instruction and two 224×224 RGB images, one fixed view and
+one attached to the hand. We render a possible starting observation every
+third action. Windows ending past the trace repeat the last action.
+We use the base model's DROID quantiles for normalization and the
+[FAST tokenizer](https://huggingface.co/physical-intelligence/fast/tree/ec4d7aa71691cac0b8bed6942be45684db2110f4)
+for action labels.
+
+The sampler draws a task, episode and observation uniformly in sequence.
+Training uses OpenPI's image augmentations and masked autoregressive loss,
+batch size 8, seed 42, AdamW (β₁ 0.9, β₂ 0.95, weight decay 1e-10), gradient
+norm clipping at 1 and 150 warmup steps to 1e-5 followed by cosine decay
+to 1e-6. We use 3,000 steps for single-task models and 15,000 for multitask
+models to keep expected draws per task fixed. This varies the number of
+passes over the demonstrations with budget. Training uses float32 master
+weights and bfloat16 first moments. Each run saves a standalone bfloat16
+parameter tree and scores that snapshot.
+
+## Evaluation
+
+- **Human action prediction.** We score 16 evenly spaced windows from
+  each of 31 [DROID Toys](https://huggingface.co/datasets/shrg7/droid-toys)
+  episodes with the original human prompt, both before and after fine-tuning.
+  These are pick and bowl tasks. The metric is mean teacher-forced negative
+  log likelihood per masked token in nats, averaged over windows and episodes.
+  Lower is better. The change is final minus base. Negative values indicate
+  better predictions of recorded actions. The human arm targets use the same
+  measured-velocity convention at 15 Hz. A second probe uses related tasks
+  selected by instruction from DROID 1.0.1. Missing categories are left blank.
+  These episodes are excluded from fine-tuning. Overlap with base pretraining
+  is unknown. Task and camera differences limit comparisons with simulation.
+- **Closed-loop success.** A policy receives only images, proprioception
+  and text. It executes nine actions (0.6 s) per prediction for 30 s,
+  integrating bounded velocities into position commands at 50 Hz. The
+  [physical outcome and motion checks](franka_benchmark.md#success-criteria)
+  are applied after settling. A separate goal rate ignores motion checks.
+  We score 20 trials per task per policy, or 2,400 trials across the sweep.
+- **Decoding.** The initial decode is greedy. A malformed FAST action payload
+  gets up to three independent stochastic resamples at temperature 0.4 on the
+  same observation. Only pending predictions are resampled. Physics stays
+  paused. Four unsuccessful draws end the trial as a failure. Results record
+  the number of retried chunks, resamples, recoveries and exhausted trials.
+
+## Reproduction on Della
+
+The experiment root on Della is `/scratch/gpfs/SHAHD/ad4217/franka-fast`.
+Keep the generation and training environments separate. The JAX version
+used by the planners differs from the OpenPI training environment.
+
+1. Use the [generation environment](franka_benchmark.md#reproduce-the-comparison)
+   to run the following from the checkout. The larger attempt cap allows
+   generators to continue past rejected demonstrations.
+
+   ```sh
+   python examples/franka_benchmark.py demos --trials 100 --max-attempts 350 \
+     --tasks block bowl open_drawer open_microwave mug
+   ```
+
+2. Stage `examples/`, `work/assets/`, and the five task directories from
+   `work/franka-assets/` at the experiment root. The [runtime](../examples/franka_fast/runtime.sh)
+   defaults to the existing Della OpenPI environment at
+   `../pi0-molmobot/bootstrap/.venv/bin/python` (Python 3.11, OpenPI
+   215abfb2, JAX 0.5.3, Flax 0.10.2, Optax 0.2.4, Orbax 0.11.13).
+   Override `PY` to select another compatible installation. The DROID
+   datasets are under `../../shared/datasets/`. The Toys cache has
+   contiguous uint8 HWC frames in dataset index order for the two cameras.
+   Keep downloaded weights and human data outside Git.
+
+   ```sh
+   mkdir -p logs cache
+   source examples/franka_fast/runtime.sh
+   uv pip install --target cache/physics --no-deps --python "$PY" mujoco==3.17.0
+   "$PY" examples/franka_fast/download.py
+   export OPENPI_DATA_HOME=$PWD/cache/openpi
+   sbatch --array=0-14 examples/franka_fast/render.sh 0 100
+   ```
+
+3. Run the DROID scan and extraction on a CPU compute node. Use an empty
+   output folder for a new selection. Wait for the render array before
+   training. For a quick GPU test, use
+   `sbatch --time=00:45:00 examples/franka_fast/train.sh --smoke`.
+
+   ```sh
+   "$PY" examples/franka_fast/droid.py scan
+   "$PY" examples/franka_fast/droid.py extract
+   bash examples/franka_fast/sweep.sh train
+   ```
+
+4. After preparing the human probe, submit the base reference and pair each
+   training array with an evaluation array using the same index list.
+   Slurm releases each evaluation when its corresponding model succeeds.
+   The report checks for every expected evaluation before pooling.
+
+   ```sh
+   sbatch examples/franka_fast/evaluate.sh --base
+   bash examples/franka_fast/sweep.sh eval "$training_job" "$indices"
+   "$PY" examples/franka_fast/report.py
+   ```
+
+Each policy has a directory `runs/<method>-<task or all>-<budget>/` with
+the exact training seed manifest, loss log, model parameters and human
+probe scores. Simulated trials and task-related human scores live under
+`rollouts/`. The report writes `policy.csv` and `pooled.csv`. Use
+`--partial` for an interim report. Missing trials never count as failures.
