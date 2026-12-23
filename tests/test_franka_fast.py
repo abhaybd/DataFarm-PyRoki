@@ -75,3 +75,26 @@ def test_read_droid_features_without_decoding_unused_images(study):
     stream = io.BytesIO(record * 2)
     prompts = [text(stream, r[key]) for r in records(stream)]
     assert prompts == ["open drawer"] * 2
+
+
+def test_resample_bad_chunks_only(study):
+    calls = []
+
+    def predict(indices, attempt, temperature):
+        calls.append((list(indices), temperature))
+        return [(i, attempt) for i in indices]
+
+    def decode(ids):
+        i, attempt = ids
+        if i == 3 and attempt < 2:
+            raise ValueError("invalid DCT")
+        if i == 6:
+            return np.full((10, 8), np.nan)
+        return np.full((10, 8), i + attempt)
+
+    got = study.sample_chunks([1, 3, 6], predict, decode)
+    assert calls == [([1, 3, 6], 0.0), ([3, 6], 0.4), ([3, 6], 0.4), ([6], 0.4)]
+    assert got[1][1] == 0 and np.all(got[1][0] == 1)
+    assert got[3][1] == 2 and np.all(got[3][0] == 5)
+    assert got[6] == (None, 3)
+    assert study.sample_chunks([], predict, decode) == {}

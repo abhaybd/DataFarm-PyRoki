@@ -16,7 +16,7 @@ from dataset import BASE, BATCH, LENGTH, Codec, batch
 from flax import nnx
 from openpi.models import model, pi0_fast
 from prepare import views
-from study import EVAL_START, GRID, HORIZON, HZ, PROMPTS, state
+from study import EVAL_START, GRID, HORIZON, HZ, PROMPTS, sample_chunks, state
 
 EXECUTE = 9
 PERIOD = round(EXECUTE / HZ / DT)
@@ -75,8 +75,10 @@ def simulate(net, codec, directory, tasks, smoke):
     graph, params = nnx.split(net)
 
     @jax.jit
-    def predict(p, obs):
-        return nnx.merge(graph, p).sample_actions(jax.random.key(0), obs, max_decoding_steps=100)
+    def predict(p, obs, key, temperature):
+        return nnx.merge(graph, p).sample_actions(
+            key, obs, max_decoding_steps=100, temperature=temperature
+        )
 
     assets = fetch_assets(Path("work/assets"))
     for task in tasks:
@@ -90,6 +92,7 @@ def simulate(net, codec, directory, tasks, smoke):
                 renderer = stack.enter_context(mj.Renderer(m, height=224, width=224))
                 episodes.append((Episode(t, m), renderer))
             errors = [None] * len(episodes)
+            retries = [[] for _ in episodes]
             for step in range(2 if smoke else DECISIONS):
                 samples = []
                 for ep, r in episodes:
@@ -99,20 +102,27 @@ def simulate(net, codec, directory, tasks, smoke):
                             PROMPTS[task], (rgb[:, :224], rgb[:, 224:]), state(ep.data.qpos)
                         )
                     )
-                tokens = np.asarray(predict(params, batch(samples)))
-                for i, ((ep, _), ids) in enumerate(zip(episodes, tokens, strict=True)):
-                    if errors[i]:
+
+                def draw(indices, attempt, temperature):
+                    # One compiled shape for the initial pass and each retry.
+                    # Padding only ever duplicates pending observations.
+                    obs = batch(samples[indices[i % len(indices)]] for i in range(len(samples)))
+                    key = jax.random.fold_in(jax.random.key(step), attempt)
+                    return np.asarray(predict(params, obs, key, temperature))[: len(indices)]
+
+                active = [i for i, reason in enumerate(errors) if reason is None]
+                chunks = sample_chunks(active, draw, codec.decode)
+                for i, (actions, attempts) in chunks.items():
+                    if attempts:
+                        retries[i].append(
+                            dict(step=step, resamples=attempts, recovered=actions is not None)
+                        )
+                    if actions is None:
+                        errors[i] = "FAST retries exhausted"
                         continue
                     try:
-                        actions = codec.decode(ids)
-                        # The upstream FAST decoder returns all-zero normalized
-                        # actions on a malformed sequence. Treat this as a failure.
-                        midpoint = codec.bounds["actions"].mean(axis=0)
-                        if not np.isfinite(actions).all() or np.allclose(actions, midpoint):
-                            errors[i] = "invalid FAST chunk"
-                        else:
-                            track(ep, actions)
-                    except (RejectedRollout, ValueError, IndexError) as exc:
+                        track(episodes[i][0], actions)
+                    except RejectedRollout as exc:
                         errors[i] = str(exc)
                 if step % 10 == 0:
                     print(task, step, "active", errors.count(None), flush=True)
@@ -120,7 +130,9 @@ def simulate(net, codec, directory, tasks, smoke):
                     break
             for i, (ep, _) in enumerate(episodes):
                 result = ep.finish(directory / f"{task}-{EVAL_START + i}.npz", errors[i])
-                results.append(dict(seed=EVAL_START + i, task=task, **result))
+                results.append(
+                    dict(seed=EVAL_START + i, task=task, decode_retries=retries[i], **result)
+                )
         (directory / f"{task}.json").write_text(json.dumps(results, allow_nan=False))
         print(task, "success", sum(r["success"] for r in results), flush=True)
 
