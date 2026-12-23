@@ -62,6 +62,25 @@ negative log likelihood in nats per token over 16 windows per episode
 on 97 related DROID episodes. Lower loss means better human action
 prediction. Real-world success and human preferences are unmeasured.
 
+## Demonstrations
+
+Both versions passed the **same 485 of 500** [initial attempts](results/franka_timing/trials.csv).
+The [training set](results/franka_timing/demos.csv) continues through seed
+116 for the drawer and 100 for the microwave to obtain 100 pairs per task.
+For all 500 pairs we checked the saved IK and leg records, starting states,
+gripper schedules and three timing records per side. The [recorded durations](results/franka_timing/durations.csv)
+include settling. Our changes lengthened 465 of the 500 demonstrations,
+by 2.60 s on average across all pairs (paired 95% bootstrap CI 2.45–2.75 s).
+
+| Task | Accepted by both, first 100 | Modified mean duration | TiPToP mean duration |
+| --- | ---: | ---: | ---: |
+| Block on disc | 100 | 21.35 s | 19.05 s |
+| Brick in bowl | 100 | 21.70 s | 18.07 s |
+| Open drawer | 86 | 21.21 s | 19.91 s |
+| Open microwave | 99 | 24.04 s | 21.47 s |
+| Hang mug | 100 | 20.01 s | 16.80 s |
+| **Pooled** | **485/500** | **21.66 s** | **19.06 s** |
+
 ## Reproduction
 
 Use the [benchmark environment](franka_benchmark.md#reproduce-the-comparison)
