@@ -24,6 +24,8 @@ TITLES = {
 }
 LABELS = {"ocbench": "OCBench-style", "datafarm": "DATAFARM", "tamp": "Raw TAMP"}
 COLORS = {"ocbench": "#ffbc68", "datafarm": "#53dfcd", "tamp": "#a9bbef"}
+LABELS["datafarm_fixed"] = "DATAFARM fixed"
+COLORS["datafarm_fixed"] = "#f3a6cd"
 
 
 def camera(task, time):
