@@ -142,3 +142,27 @@ the exact training seed manifest, loss log, model parameters and human
 probe scores. Simulated trials and task-related human scores live under
 `rollouts/`. The report writes `policy.csv` and `pooled.csv`. Use
 `--partial` for an interim report. Missing trials never count as failures.
+
+## Figures and evaluation videos
+
+Copy the Della `rollouts/` directory and both report CSV files into
+`work/policies/` in the local checkout. Install Matplotlib into the local
+plotting environment. The [figure script](../examples/franka_fast/figures.py)
+renders a four-page PDF and individual PNGs. The
+[replay script](../examples/franka_fast/videos.py) needs the same assets and
+simulation environment as demonstration generation. It renders all three
+learned policies against one shared clock. The default seed is 10000, the
+first evaluation scene. Each panel lists the full 20-trial result and the
+outcome of the selected trial. A stopped episode holds its last state.
+
+```sh
+python examples/franka_fast/figures.py
+for scope in single all
+do
+  for budget in 10 25 50 100
+  do
+    PYTHONPATH=examples MUJOCO_GL=egl python examples/franka_fast/videos.py \
+      --scope "$scope" --budget "$budget" --speed 4
+  done
+done
+```
