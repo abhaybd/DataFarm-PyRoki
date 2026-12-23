@@ -12,7 +12,7 @@ import numpy as np
 from _franka_rollout import DT, MAX_SPEED, Episode, RejectedRollout
 from _franka_tasks import Task
 from _pick_place_scene import fetch_assets
-from dataset import BASE, BATCH, LENGTH, Codec, batch
+from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, batch
 from flax import nnx
 from openpi.models import model, pi0_fast
 from prepare import views
@@ -148,6 +148,10 @@ if __name__ == "__main__":
     directory = Path("rollouts") / ("smoke" if args.smoke else "base" if args.base else run.name)
     if source != BASE and not (source / "complete").exists():
         raise ValueError("Training incomplete")
+    if source != BASE:
+        manifest = json.loads((source / "manifest.json").read_text())
+        if manifest.get("initialization", "pi0_fast_base") != INITIALIZATION:
+            raise ValueError("Evaluation root and checkpoint initialization do not match")
     directory.mkdir(parents=True, exist_ok=True)
     config = pi0_fast.Pi0FASTConfig(action_dim=8, action_horizon=HORIZON, max_token_len=LENGTH)
     net = config.load(

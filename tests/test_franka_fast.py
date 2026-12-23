@@ -111,3 +111,13 @@ def test_human_prompt_filter(study):
     assert category("remove the cup from the dish rack") is None
     assert category("put the cube in a bowl") == "bowl"
     assert category("place the red block on the tray") == "block"
+
+
+def test_controlled_initialization(study, tmp_path):
+    assert study.initialization(tmp_path) == "pi0_fast_base"
+    path = tmp_path / "initialization.txt"
+    path.write_text("pi0_fast_droid\n")
+    assert study.initialization(tmp_path) == "pi0_fast_droid"
+    path.write_text("unknown")
+    with pytest.raises(ValueError):
+        study.initialization(tmp_path)

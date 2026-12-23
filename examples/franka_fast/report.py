@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from study import EVAL_START, GRID
+from study import EVAL_START, GRID, initialization
 
 
 def read(path):
@@ -42,6 +42,7 @@ def collect(root, run):
     manifest = read(trained / "manifest.json")
     if (
         manifest["run"] != run.name
+        or manifest.get("initialization", "pi0_fast_base") != initialization(root)
         or set(manifest["seeds"]) != set(run.tasks)
         or any(
             len(set(seeds)) != run.budget or max(seeds) >= EVAL_START
@@ -55,6 +56,7 @@ def collect(root, run):
     done = (evaluated / "complete").exists()
     for task in run.tasks:
         row = dict(
+            initialization=initialization(root),
             method=run.method,
             budget=run.budget,
             training=run.task,
@@ -112,7 +114,22 @@ def report(root, partial):
     with (root / "pooled.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
-            ["method", "budget", "training", "wins", "trials", "success", "goal", "toys_delta"]
+            [
+                "initialization",
+                "method",
+                "budget",
+                "training",
+                "wins",
+                "trials",
+                "success",
+                "goal",
+                "toys_delta",
+                "human_before",
+                "human_after",
+                "retried_chunks",
+                "recovered_chunks",
+                "exhausted",
+            ]
         )
         groups = {}
         for row in done:
@@ -123,12 +140,23 @@ def report(root, partial):
                 wins = sum(r["wins"] for r in group)
                 w.writerow(
                     [
+                        initialization(root),
                         *key,
                         wins,
                         100,
                         wins / 100,
                         np.mean([r["goal"] for r in group]),
                         np.mean([r["toys_delta"] for r in group]),
+                        *[
+                            np.mean([r[k] for r in group])
+                            if all(r[k] is not None for r in group)
+                            else None
+                            for k in ("human_before", "human_after")
+                        ],
+                        *[
+                            sum(r[k] for r in group)
+                            for k in ("retried_chunks", "recovered_chunks", "exhausted")
+                        ],
                     ]
                 )
 

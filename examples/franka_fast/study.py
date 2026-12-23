@@ -45,6 +45,14 @@ class Run:
 GRID = tuple(Run(*key) for key in product(BUDGETS, (*PROMPTS, "all"), METHODS))
 
 
+def initialization(root):
+    path = root / "initialization.txt"
+    value = path.read_text().strip() if path.exists() else "pi0_fast_base"
+    if value not in ("pi0_fast_base", "pi0_fast_droid"):
+        raise ValueError(f"Unknown π0-FAST initialization {value}")
+    return value
+
+
 def state(q):
     # Robotiq 2F-85 driver angle, averaged over the mimic pair. Closed = 1.
     grip = np.clip((q[..., 7] + q[..., 11]) / 1.6, 0, 1)

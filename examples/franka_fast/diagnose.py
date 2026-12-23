@@ -40,7 +40,7 @@ def test():
             jax.random.key(0), inputs, max_decoding_steps=256
         )
 
-    for path in (BASE, BASE.with_name("pi0_fast_droid")):
+    for path in (BASE.with_name("pi0_fast_base"), BASE.with_name("pi0_fast_droid")):
         weights = model.restore_params(path / "params", dtype=jnp.float32)
         graph, params = nnx.split(config.load(weights, remove_extra_params=False))
         for padding in [False, True]:

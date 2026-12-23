@@ -1,13 +1,13 @@
 # Full π₀-FAST fine-tuning on Franka demonstrations
 
 The [grid](../examples/franka_fast/study.py) crosses three demonstration
-generators, four nested budgets and six training settings. Every policy
-starts independently from the same [OpenPI](https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479)
-`pi0_fast_base` weights. We update all 2,923,335,408 parameters including
+generators, four nested budgets and six training settings. We run the full grid twice with [OpenPI](https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479)
+`pi0_fast_base` and `pi0_fast_droid` as independent initializations.
+This gives 144 models and 4,800 closed-loop trials. We update all 2,923,335,408 parameters including
 the visual encoder. One training seed per cell limits the conclusions
 we can draw about small differences.
 
-| Demonstrations per task | Per single-task model | Per multitask model | Number of models |
+| Demonstrations per task | Per single-task model | Per multitask model | Models per initialization |
 | ---: | ---: | ---: | ---: |
 | 10 | 10 | 50 | 18 |
 | 25 | 25 | 125 | 18 |
@@ -65,7 +65,7 @@ parameter tree and scores that snapshot.
   integrating bounded velocities into position commands at 50 Hz. The
   [physical outcome and motion checks](franka_benchmark.md#success-criteria)
   are applied after settling. A separate goal rate ignores motion checks.
-  We score 20 trials per task per policy, or 2,400 trials across the sweep.
+  We score 20 trials per task per policy, or 2,400 trials per initialization.
 - **Decoding.** The initial decode is greedy. A malformed FAST action payload
   gets up to three independent stochastic resamples at temperature 0.4 on the
   same observation. Only pending predictions are resampled. Physics stays
@@ -74,7 +74,16 @@ parameter tree and scores that snapshot.
 
 ## Reproduction on Della
 
-The experiment root on Della is `/scratch/gpfs/SHAHD/ad4217/franka-fast`.
+Della uses two isolated result directories,
+`/scratch/gpfs/SHAHD/ad4217/franka-fast` and its sibling `franka-fast-droid`.
+The default initialization is `pi0_fast_base`. In the second directory,
+write `pi0_fast_droid` to `initialization.txt` before submitting any jobs.
+Use the same data and cached weights in both roots. We keep the DROID
+quantiles distributed with the base model for both initializations, so
+each demonstration has identical tokens across comparisons. The action
+bounds distributed with the DROID checkpoint differ slightly. Both use
+two actual views, omitting the blank exterior image in the default
+OpenPI DROID adapter.
 Keep the generation and training environments separate. The JAX version
 used by the planners differs from the OpenPI training environment.
 
@@ -101,7 +110,7 @@ used by the planners differs from the OpenPI training environment.
    mkdir -p logs cache
    source examples/franka_fast/runtime.sh
    uv pip install --target cache/physics --no-deps --python "$PY" mujoco==3.17.0
-   "$PY" examples/franka_fast/download.py
+   "$PY" examples/franka_fast/download.py --droid-probe
    export OPENPI_DATA_HOME=$PWD/cache/openpi
    sbatch --array=0-14 examples/franka_fast/render.sh 0 100
    ```
@@ -145,8 +154,9 @@ probe scores. Simulated trials and task-related human scores live under
 
 ## Figures and evaluation videos
 
-Copy the Della `rollouts/` directory and both report CSV files into
-`work/policies/` in the local checkout. Install Matplotlib into the local
+Copy the Della `rollouts/` directory and both CSVs from each experiment
+into `work/policies/` and `work/policies-droid/` respectively. Include
+`initialization.txt` for DROID. Install Matplotlib into the local
 plotting environment. The [figure script](../examples/franka_fast/figures.py)
 renders line plots as an eight-page PDF and individual PNGs. Each task
 has a page comparing single-task and multitask training across budgets. The
@@ -157,7 +167,7 @@ first evaluation scene. Each panel lists the full 20-trial result and the
 outcome of the selected trial. A stopped episode holds its last state.
 
 ```sh
-python examples/franka_fast/figures.py
+python examples/franka_fast/figures.py --droid work/policies-droid
 for scope in single all
 do
   for budget in 10 25 50 100
@@ -167,3 +177,7 @@ do
   done
 done
 ```
+
+The comparison figure plots DROID minus base. Positive success differences
+and negative loss differences favor DROID. Use `--root work/policies-droid`
+with `videos.py` for the second set of replays.
