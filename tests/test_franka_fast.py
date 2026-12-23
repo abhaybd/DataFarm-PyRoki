@@ -121,3 +121,16 @@ def test_controlled_initialization(study, tmp_path):
     path.write_text("unknown")
     with pytest.raises(ValueError):
         study.initialization(tmp_path)
+
+
+def test_paired_bootstrap(study):
+    from paired import bootstrap
+
+    a = {1: 0, 2: 2, 3: 1}
+    b = {3: 2, 2: 0, 1: 1}
+    # Opposite differences cancel for every episode before resampling.
+    # The second task has one episode but receives equal task weight.
+    groups = [[(a, b), (b, a)], [({1: 1}, {1: 0}), ({1: 1}, {1: 0})]]
+    assert bootstrap(groups, draws=100) == (0.5, 0.5, 0.5)
+    with pytest.raises(ValueError, match="Unmatched"):
+        bootstrap([[(a, {1: 1})]])
