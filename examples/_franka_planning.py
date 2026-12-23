@@ -4,12 +4,20 @@ from types import SimpleNamespace
 
 import mujoco
 import numpy as np
+from _franka_rollout import RejectedRollout
 from _ocbench import Pose
-from _pick_place_planning import SOURCE_DT, Planner
+from _pick_place_planning import SOURCE_DT, Planner, RejectedMotion
 from _pick_place_scene import HOME, make_urdf
 from _pick_place_timing import make_timeline
 
-from datafarm_pyroki import GripperEvent, MotionLeg
+from datafarm_pyroki import (
+    GripperEvent,
+    MotionLeg,
+    NoFeasibleIKSolutions,
+    RetimingError,
+    TrajectoryValidationError,
+)
+from datafarm_pyroki.integration import InfeasibleTrajectoryError
 
 
 class TaskPlanner(Planner):
@@ -19,6 +27,18 @@ class TaskPlanner(Planner):
         super().__init__(model, path, datafarm=learned)
 
     def plan(self, task, model, data):
+        try:
+            return self._plan(task, model, data)
+        except (
+            RejectedMotion,
+            NoFeasibleIKSolutions,
+            InfeasibleTrajectoryError,
+            RetimingError,
+            TrajectoryValidationError,
+        ) as exc:
+            raise RejectedRollout(str(exc)) from exc
+
+    def _plan(self, task, model, data):
         # The robot is identical for every seed. Reuse the compiled solvers.
         self.model = model
         self.scratch = mujoco.MjData(model)

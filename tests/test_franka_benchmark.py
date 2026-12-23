@@ -15,14 +15,29 @@ def test_pooled_counts_keep_rejections_and_retries():
     from franka_benchmark import summarize
 
     rows = [
-        dict(task="block", method="ocbench", success=True, retry_steps=[1, 2]),
-        dict(task="block", method="ocbench", success=True, retry_steps=[]),
-        dict(task="mug", method="ocbench", success=False, retry_steps=[3]),
+        dict(task="block", method="ocbench", success=True, reached=True, retry_steps=[1, 2]),
+        dict(task="block", method="ocbench", success=True, reached=True, retry_steps=[]),
+        dict(
+            task="mug",
+            method="ocbench",
+            success=False,
+            reached=False,
+            retry_steps=[3],
+            supported=True,
+            threaded=True,
+        ),
     ]
     result = summarize(rows)
     assert result["block"]["ocbench"]["rate"] == 1
     assert result["pooled"]["ocbench"] == dict(
-        successes=2, trials=3, rate=2 / 3, retried=2, retries=3, recovered=1
+        successes=2,
+        trials=3,
+        rate=2 / 3,
+        reached=2,
+        object_goal=3,
+        retried=2,
+        retries=3,
+        recovered=1,
     )
 
 
@@ -50,3 +65,39 @@ def test_feedback_retries_and_records_failed_attempts(monkeypatch, tmp_path):
     with np.load(tmp_path / "trajectory.npz") as record:
         assert 0 < first < second < len(record["ctrl"])
         assert len(record["qpos"]) == len(record["ctrl"]) + 1
+
+
+def test_manifest_excludes_rejections_and_report_excludes_extra_seeds(tmp_path):
+    import csv
+    import json
+    from argparse import Namespace
+
+    from _franka_tasks import Task
+    from franka_benchmark import demos, report
+
+    args = Namespace(
+        tasks=["block"], methods=["ocbench"], start=0, trials=2, max_attempts=3, output=tmp_path
+    )
+    for seed in range(3):
+        task = Task.sample("block", seed)
+        path = tmp_path / "block" / str(seed) / "ocbench"
+        path.mkdir(parents=True)
+        row = dict(
+            task=task.name,
+            seed=seed,
+            method="ocbench",
+            success=seed != 0,
+            retry_steps=[],
+            reached=seed != 0,
+            start=task.start.tolist(),
+            goal=task.goal.tolist(),
+            yaw=task.yaw,
+        )
+        (path / "result.json").write_text(json.dumps(row))
+        (path / "trajectory.npz").touch()
+    demos(args)
+    report(args)
+    with (tmp_path / "demos.csv").open() as f:
+        assert [r["seed"] for r in csv.DictReader(f)] == ["1", "2"]
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    assert summary["pooled"]["ocbench"]["rate"] == 0.5

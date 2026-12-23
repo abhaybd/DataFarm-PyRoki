@@ -19,6 +19,10 @@ from datafarm_pyroki import JointMap, load_encoder, load_joint_prior, select_ik_
 from datafarm_pyroki.integration import make_ik_solver, make_leg_solver
 
 
+class RejectedMotion(RuntimeError):
+    """No feasible IK endpoint or motion leg for the requested target."""
+
+
 class Planner:
     def __init__(self, model, urdf_path, *, datafarm, seed=7, encoder_weight=0.3):
         self.model = model
@@ -153,7 +157,7 @@ class Planner:
         candidates, feasible = result.positions, result.feasible
         position_error = result.position_errors
         if not feasible.any():
-            raise RuntimeError(
+            raise RejectedMotion(
                 f"No feasible IK for {xyz}; best position error {position_error.min():.4g}"
             )
         nll = np.asarray(self.prior.nll(jnp.asarray(candidates)))
@@ -218,7 +222,7 @@ class Planner:
             or not valid_limits
             or not all(self.valid_configuration(row, allowed_cube) for row in dense)
         ):
-            raise RuntimeError(
+            raise RejectedMotion(
                 f"Rejected {label}: tracking error {max_error:.4g}, motion limit or collision"
             )
         record = {
