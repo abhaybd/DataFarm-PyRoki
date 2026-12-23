@@ -22,6 +22,7 @@ def record(root, run, task, seed):
     folder = root / "rollouts" / run.name
     results = json.loads((folder / f"{task}.json").read_text())
     row = next(r for r in results if r["seed"] == seed)
+    row["method"] = run.method
     with np.load(folder / f"{task}-{seed}.npz") as f:
         row["states"] = f["qpos"]
         row["dt"] = float(f["dt"])
