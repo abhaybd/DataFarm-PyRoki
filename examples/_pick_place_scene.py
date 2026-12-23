@@ -70,7 +70,7 @@ def _absolute_meshes(root, folder):
         mesh.set("file", str((folder / "assets" / mesh.get("file")).resolve()))
 
 
-def build_scene(asset_root: Path, output: Path):
+def robot_scene(asset_root: Path):
     panda = ET.parse(asset_root / "franka_emika_panda/panda_nohand.xml").getroot()
     gripper = ET.parse(asset_root / "robotiq_2f85/2f85.xml").getroot()
     _absolute_meshes(panda, asset_root / "franka_emika_panda")
@@ -193,6 +193,23 @@ def build_scene(asset_root: Path, output: Path):
         size="3 3 0.01",
         rgba="0.06 0.08 0.11 1",
     )
+    arm = copy.deepcopy(panda.find("worldbody/body"))
+    attachment = arm.find(".//body[@name='attachment']")
+    attachment.append(copy.deepcopy(gripper.find("worldbody/body")))
+    for body in arm.iter("body"):
+        body.set("gravcomp", "1")
+    world.append(arm)
+    for tag in ("actuator", "contact", "tendon", "equality"):
+        parent = ET.SubElement(scene, tag)
+        for source in (panda, gripper):
+            if source.find(tag) is not None:
+                parent.extend(copy.deepcopy(list(source.find(tag))))
+    return scene
+
+
+def build_scene(asset_root: Path, output: Path):
+    scene = robot_scene(asset_root)
+    world = scene.find("worldbody")
     ET.SubElement(
         world,
         "geom",
@@ -212,12 +229,6 @@ def build_scene(asset_root: Path, output: Path):
             size="0.028 0.0002",
             rgba="0.45 0.55 0.6 0.35",
         )
-    arm = copy.deepcopy(panda.find("worldbody/body"))
-    attachment = arm.find(".//body[@name='attachment']")
-    attachment.append(copy.deepcopy(gripper.find("worldbody/body")))
-    for body in arm.iter("body"):
-        body.set("gravcomp", "1")
-    world.append(arm)
     for i, (position, color) in enumerate(zip(STARTS, COLORS, strict=True)):
         body = ET.SubElement(world, "body", name=f"cube{i}", pos=" ".join(map(str, position)))
         ET.SubElement(body, "freejoint", name=f"cube{i}_free")
@@ -232,11 +243,6 @@ def build_scene(asset_root: Path, output: Path):
             friction="1.2 0.02 0.002",
             condim="4",
         )
-    for tag in ("actuator", "contact", "tendon", "equality"):
-        parent = ET.SubElement(scene, tag)
-        for source in (panda, gripper):
-            if source.find(tag) is not None:
-                parent.extend(copy.deepcopy(list(source.find(tag))))
     output.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(scene)
     ET.ElementTree(scene).write(output, encoding="unicode")
