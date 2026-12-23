@@ -15,11 +15,11 @@ from study import HORIZON, HZ
 
 SOURCE = Path("../../shared/datasets/droid/1.0.1")
 MATCH = {
-    "block": r"(?=.*\b(?:block|cube)s?\b)(?=.*\b(?:place|put|move|stack)\b)",
-    "bowl": r"(?=.*\b(?:into|in|inside)\b.*\bbowl\b)(?=.*\b(?:place|put|move|drop)\b)",
-    "open_drawer": r"(?=.*\bopen\b)(?=.*\bdrawer\b)(?!.*\bclose\b)",
-    "open_microwave": r"(?=.*\bopen\b)(?=.*\bmicrowave\b)(?!.*\bclose\b)",
-    "mug": r"(?=.*\b(?:mug|cup)s?\b)(?=.*\b(?:hang|hook|rack|mug tree)\b)",
+    "block": r"(?=.*\b(?:block|cube)\b)(?=.*\b(?:place|put)\b.*\bon\b)(?!.*\bbowl\b)",
+    "bowl": r"(?=.*\b(?:place|put|drop)\b.*\b(?:in|into|inside)\b[^.]*\bbowl\b)",
+    "open_drawer": r"^open\b(?=.*\bdrawer\b)(?!.*\b(?:close|and|then|put|place)\b)",
+    "open_microwave": r"^open\b(?=.*\bmicrowave\b)(?!.*\b(?:cabinet|and|then|put|place|close)\b)",
+    "mug": r"(?=.*\b(?:hang|hook)\b)(?=.*\b(?:mug|cup)\b)(?!.*\b(?:unhook|remove)\b)",
 }
 CAMS = ("exterior_image_1_left", "wrist_image_left")
 
@@ -92,6 +92,10 @@ def images(f, offset, indices):
     return result
 
 
+def category(prompt):
+    return next((key for key, pattern in MATCH.items() if re.match(pattern, prompt)), None)
+
+
 def scan(start, stop, out):
     rows = []
     for shard in range(start, stop):
@@ -101,14 +105,10 @@ def scan(start, stop, out):
                 prompt = text(f, offsets["steps/language_instruction"])
                 if len(prompt) > 100:
                     continue
-                for name, pattern in MATCH.items():
-                    if re.match(pattern, prompt):
-                        rows.append(
-                            dict(
-                                task=name, shard=shard, episode=record, prompt=prompt, keys=offsets
-                            )
-                        )
-                        break
+                if name := category(prompt):
+                    rows.append(
+                        dict(task=name, shard=shard, episode=record, prompt=prompt, keys=offsets)
+                    )
     out.write_text(json.dumps(rows))
     print(len(rows), flush=True)
 
@@ -118,7 +118,7 @@ def extract(rows, out, limit):
     for task in MATCH:
         count = 0
         for row in rows:
-            if row["task"] != task:
+            if category(row["prompt"]) != task:
                 continue
             path = SOURCE / f"droid_101-train.tfrecord-{row['shard']:05}-of-02048"
             keys = row["keys"]
@@ -166,4 +166,4 @@ if __name__ == "__main__":
             for path in sorted(args.root.glob("index-*.json"))
             for r in json.loads(path.read_text())
         ]
-        extract(rows, args.root / "episodes", args.limit)
+        extract(rows, args.root / "matched", args.limit)

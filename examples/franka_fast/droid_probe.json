@@ -1,0 +1,74 @@
+{
+  "checkpoints/pi0_fast_droid/params/_CHECKPOINT_METADATA": [
+    "1748456808208520",
+    "zQlVRCgb47QXF9foC+cbCg=="
+  ],
+  "checkpoints/pi0_fast_droid/params/_METADATA": [
+    "1748456809568702",
+    "xqRKP37q75N6p75nvgMztg=="
+  ],
+  "checkpoints/pi0_fast_droid/params/_sharding": [
+    "1748456805548531",
+    "euqPPVJ3x30JMBuQMH+VEA=="
+  ],
+  "checkpoints/pi0_fast_droid/params/d/09f58dc991ac3a5a6369e0ca8dc68dcf": [
+    "1748456807484830",
+    "+nx2GxNVvGLOFQr5yE41xw=="
+  ],
+  "checkpoints/pi0_fast_droid/params/manifest.ocdbt": [
+    "1748456808489080",
+    "Y7rEZi5YZ7I4go41DozXZQ=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/0cd4ec22f7785c431af05e898a7a9f16": [
+    "1748456805822567",
+    "cB1WEqWNLYwq1MyAuBdpzw=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/177bb6105e54298e4a3b511f6de54e6e": [
+    "1748456874392695",
+    "LsSbKS9fRznaAimllpO/DQ=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/21bb9f3eae6e29ecc5ac79942cb831a1": [
+    "1748456808459872",
+    "DaFH5xBxiTlPPloMtnBdyQ=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/603b896b2e39d77f34bace3738090417": [
+    "1748456808985790",
+    "NtJWthUikHHrV7eP2zOnEg=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/617ca3068d74e554151a448e5127ea5f": [
+    "1748456822714877",
+    "Cg/P4h53OR8IiRsl5xQhFg=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/8c0245fa126e0f2d1ab72a9668b6bfd0": [
+    "1748456868056092",
+    "J9IWRbCygeTmkwRZxM1XSA=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/8c0f01989ce510288c6d1ece98882e5f": [
+    "1748456866256458",
+    "jlU/Gia3V2SwuY1ka35xrg=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/add13bf361ff8af053bab8cb07f81805": [
+    "1748456810237816",
+    "jpo1i/0Evrqq4UQatjA/Xw=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/c070b1f08beb5b409752260a70b45cdf": [
+    "1748456809428663",
+    "+ENDNd4ICBXZWnahoLLY+A=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/c9d0c1ed42052704a98ffe3235dd2e72": [
+    "1748456858416417",
+    "pytcrr40DOqAjgnJ0qVopA=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/e3b018bd60606640bb52ea9cf4fe5034": [
+    "1748456848454691",
+    "anwJ/ogAqBfdIGbyRaC1mg=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/d/f7342189943abb99cb4817e8de3d8fe9": [
+    "1748456806058164",
+    "f9rbcVjWsKkiYN6z35chzA=="
+  ],
+  "checkpoints/pi0_fast_droid/params/ocdbt.process_0/manifest.ocdbt": [
+    "1748456809815748",
+    "82Esvw8ludnTDuOCtEP9Rw=="
+  ]
+}
