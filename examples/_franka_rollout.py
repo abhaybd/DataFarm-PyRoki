@@ -69,7 +69,7 @@ class Episode:
         self.worst_pair = None
         self.max_tcp_error = 0.0
         self.limit_error = 0.0
-        self.object_id = model.body("object").id
+        self.arm = model.body_rootid == model.body("link0").id
         self.names = [model.body(i).name for i in range(model.nbody)]
 
     def check_contacts(self):
@@ -77,14 +77,15 @@ class Episode:
             if c.dist >= -max(0.001, self.collision):
                 continue
             a, b = self.model.geom_bodyid[c.geom]
-            # The scene builder adds the arm first, then the manipulated body.
-            if not (0 < a < self.object_id or 0 < b < self.object_id):
+            if not (self.arm[a] or self.arm[b]):
                 continue
             names = self.names[a], self.names[b]
             if set(names) == {"world", "link0"} or all(n.startswith("rq_") for n in names):
                 continue
             if "object" in names and any(n.startswith("rq_") for n in names):
-                if not self.task.articulated or self.model.geom("handle").id in c.geom:
+                if not self.task.articulated or any(
+                    self.model.geom(int(g)).name.startswith(("handle", "support_")) for g in c.geom
+                ):
                     continue
             self.collision = -c.dist
             self.worst_pair = names
@@ -160,9 +161,14 @@ class Episode:
                 return
 
     def finish(self, path, rejection=None):
+        support_ticks = 0
         if rejection is None:
-            for _ in range(round(1.2 / DT)):
+            for remaining in reversed(range(round(1.2 / DT))):
                 self.step(self.actions[-1])
+                if self.task.name == "mug" and remaining < round(0.5 / DT):
+                    # Intermittent contacts are normal while the mug swings.
+                    _, metrics = self.task.outcome(self.model, self.data)
+                    support_ticks += int(metrics["supported"] and metrics["threaded"])
         states = np.asarray(self.states)
         actions = np.asarray(self.actions)
         np.savez_compressed(path, qpos=states, ctrl=actions, dt=DT)
@@ -171,7 +177,11 @@ class Episode:
             self.limit_error = max(
                 self.limit_error, np.max(lo - actions[:, :7]), np.max(actions[:, :7] - hi)
             )
-        reached, details = self.task.outcome(self.model, self.data)
+        reached, details = self.task.outcome(
+            self.model, self.data, recent_support=support_ticks >= 5
+        )
+        if self.task.name == "mug":
+            details["support_ticks"] = support_ticks
         if rejection is None:
             if self.collision:
                 rejection = "collision"

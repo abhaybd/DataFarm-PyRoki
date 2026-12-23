@@ -148,7 +148,9 @@ class Planner:
                 return False
         return True
 
-    def endpoint(self, xyz, current, *, allowed_cube=None, wxyz=(0.0, 1.0, 0.0, 0.0)):
+    def endpoint(
+        self, xyz, current, *, allowed_cube=None, wxyz=(0.0, 1.0, 0.0, 0.0), joint_margin=0.0
+    ):
         target = np.r_[np.asarray(wxyz), xyz].astype(np.float32)
         seeds = np.clip(HOME + self.seed_offsets, self.lower + 0.02, self.upper - 0.02)
         seeds[0] = current
@@ -158,6 +160,13 @@ class Planner:
         )
         candidates, feasible = result.positions, result.feasible
         position_error = result.position_errors
+        if joint_margin:
+            # Preserve room for the C2 interpolation at a tight endpoint.
+            feasible = feasible & np.all(
+                (candidates >= self.lower + joint_margin)
+                & (candidates <= self.upper - joint_margin),
+                axis=1,
+            )
         if not feasible.any():
             raise RejectedMotion(
                 f"No feasible IK for {xyz}; best position error {position_error.min():.4g}"

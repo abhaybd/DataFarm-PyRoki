@@ -4,7 +4,7 @@ See licenses/OCBench.txt. Poses use the Robotiq pinch site. The local +Z axis
 points into the work surface. Gripper targets run from 0 (open) to 1 (closed).
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 from scipy.interpolate import CubicHermiteSpline
@@ -169,8 +169,13 @@ def articulate(rng, initial, final, handle, *, hinge=False):
     tilt = rand(-0.06, 0.06, 2)
     move_tilt = 0.7 * tilt + rand(-0.04, 0.04, 2)
     turn = rand(-0.04, 0.04)
-    grasp = pose(start.xyz, start.yaw + offset, tilt)
-    move = pose(goal.xyz, goal.yaw + offset + turn, move_tilt)
+
+    def perturbed(p, yaw, tilt):
+        # Perturb the asset-specific grasp in its own frame.
+        return p.rotation * Rotation.from_euler("xyz", [*tilt, -yaw])
+
+    grasp = Pose(start.xyz, perturbed(start, offset, tilt))
+    move = Pose(goal.xyz, perturbed(goal, offset + turn, move_tilt))
     delta = (goal.xyz - start.xyz)[:2]
     direction = delta / np.linalg.norm(delta)
     side = np.array([-direction[1], direction[0]])
@@ -178,7 +183,9 @@ def articulate(rng, initial, final, handle, *, hinge=False):
 
     def above(p):
         xy = sign * rand(0.015, 0.04) * side + rand(-0.015, 0.015) * direction
-        return Pose(p.xyz + np.r_[xy, rand(0.09, 0.14)], p.rotation)
+        return Pose(
+            p.xyz + np.r_[xy, 0] - rand(0.09, 0.14) * p.rotation.as_matrix()[:, 2], p.rotation
+        )
 
     frames = [
         Frame("initial", 0, initial),
@@ -190,18 +197,26 @@ def articulate(rng, initial, final, handle, *, hinge=False):
     fractions = np.linspace(0, 1, n + 2)[1:-1] + rand(-0.08, 0.08, n)
     for i, u in enumerate(np.clip(fractions, 0.2, 0.8)):
         p = handle(u)
-        mid = pose(
+        mid = Pose(
             p.xyz + np.r_[side * rand(-0.005, 0.005), rand(-0.003, 0.006)],
-            p.yaw + offset + u * turn + rand(-0.04, 0.04),
-            (1 - u) * tilt + u * move_tilt + rand(-0.02, 0.02, 2),
+            perturbed(
+                p,
+                offset + u * turn + rand(-0.04, 0.04),
+                (1 - u) * tilt + u * move_tilt + rand(-0.02, 0.02, 2),
+            ),
         )
-        frames.append(Frame(f"move_{i}", 0.5, mid, 1))
+        frames.append(Frame(f"move_{i}", 1.15 if hinge else 0.5, mid, 1))
     frames.extend(
         [
-            Frame("move", 0.5, move, 1, stop=True),
+            Frame("move", 1.15 if hinge else 0.5, move, 1, stop=True),
             Frame("release", rand(0.3, 0.7), move, stop=True),
             Frame("clearance", 0.5, above(move)),
             Frame("final", 1, final),
         ]
     )
+    # Side grasps can rotate the wrist by half a turn even on short approaches.
+    # Allow 1.1 rad/s peak rotation for the quintic entry and exit.
+    for i in (1, len(frames) - 1):
+        turn = frames[i - 1].target.rotation.inv() * frames[i].target.rotation
+        frames[i] = replace(frames[i], dt=max(1, 1.875 * turn.magnitude() / 1.1))
     return Plan(frames, rng, jitter=0.1)
