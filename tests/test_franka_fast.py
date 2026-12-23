@@ -40,3 +40,38 @@ def test_sample_clock(study):
     np.testing.assert_array_equal(last, np.repeat(actions[-1:], 10, axis=0))
     with pytest.raises(ValueError):
         study.controls(q, u, 0.03)
+
+
+def test_probe_pairing_and_missing_runs(study, tmp_path):
+    import json
+
+    import report
+
+    path = tmp_path / "window.json"
+    path.write_text(json.dumps([dict(episode=0, prompt="test", nll=[0.2] * 8)]))
+    with pytest.raises(ValueError, match="Incomplete"):
+        report.human_scores(path)
+    with pytest.raises(ValueError, match="do not match"):
+        report.paired({1: [1.0]}, {2: [1.0]})
+    assert report.paired({1: [1.0, 2.0]}, {1: [1.5, 0.5]}) == (1, 1.5, 1.0, -0.5)
+    with pytest.raises(ValueError, match="Missing evaluations"):
+        report.report(tmp_path, False)
+
+
+def test_read_droid_features_without_decoding_unused_images(study):
+    import io
+    import struct
+
+    from droid import records, text
+
+    # Minimal protobuf Example with two fields wrapped in a TFRecord.
+    def field(value, kind=10):
+        return bytes((kind, len(value))) + value
+
+    key = "steps/language_instruction"
+    entry = field(field(key.encode()) + field(field(field(b"open drawer")), 18))
+    body = field(entry + field(field(b"unused") + field(b"pixels", 18)))
+    record = struct.pack("<QI", len(body), 0) + body + bytes(4)
+    stream = io.BytesIO(record * 2)
+    prompts = [text(stream, r[key]) for r in records(stream)]
+    assert prompts == ["open drawer"] * 2

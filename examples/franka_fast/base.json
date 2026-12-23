@@ -1,0 +1,110 @@
+{
+  "checkpoints/pi0_fast_base/assets/droid/norm_stats.json": [
+    "1748456808266940",
+    "vtA1GoI1Kn6n+ifKSItGSA=="
+  ],
+  "checkpoints/pi0_fast_base/params/_CHECKPOINT_METADATA": [
+    "1748456806384762",
+    "SPtXIhyBvK7AFpaZ9foulw=="
+  ],
+  "checkpoints/pi0_fast_base/params/_METADATA": [
+    "1748456807125738",
+    "xqRKP37q75N6p75nvgMztg=="
+  ],
+  "checkpoints/pi0_fast_base/params/_sharding": [
+    "1748456810596403",
+    "euqPPVJ3x30JMBuQMH+VEA=="
+  ],
+  "checkpoints/pi0_fast_base/params/d/900e9758c5a900a9363d9695ce317b05": [
+    "1748456806353696",
+    "URu7I2XnawR8RonScY8sOQ=="
+  ],
+  "checkpoints/pi0_fast_base/params/manifest.ocdbt": [
+    "1748456808932483",
+    "pHy28E3QAaDrtwdthyWrnw=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/188d9577d40fae6772f2a1e734d246a6": [
+    "1748456807210209",
+    "47z26tAMrsfBdJOh1IoRcQ=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/4c7cf62a0248853611e2514401b5d9a5": [
+    "1748456811530027",
+    "HlhcadGoOEyroMpN6ILUAA=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/7fdd13989583b8fc6a365ba50df3890c": [
+    "1748456815430529",
+    "RgQmtHmonycdK55KUJZtLQ=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/809ba92a4b1689560084903c80b83def": [
+    "1748456807262666",
+    "OklcJkDtdWK2m2x4kgsUnw=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/82430346fa8fc21f6c02b925d2071bbe": [
+    "1748456808285449",
+    "U8mLU4t6EBg4OdX36pFYdA=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/82a6e2531c2b053e7d43eaaebf376065": [
+    "1748456819486466",
+    "TcAnRt7R4n24dXhX2dDcwA=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/84d659bfa7e30b028b09ef166fefe387": [
+    "1748456815574194",
+    "CKP4VgsHko4hjBsoMLiKag=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/8c8f756cbcb196e0b8950de1511a1889": [
+    "1748456805674487",
+    "c0C3h88MM6jEX1HW31ibJg=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/9003783f6d0d25a0798c6b5df176f3c9": [
+    "1748456806796263",
+    "eVm+Wop5aNZiOV/UyH4tQg=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/a6b6feba09026e0d4b493f9187b66b66": [
+    "1748456821514772",
+    "oPLOA2wjghGdWhavPyZHhg=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/b2964d74cc10ac691574dd980b04ace0": [
+    "1748456839707158",
+    "j+C4KYDGgclV3nEu0WMfqg=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/c0125332e372918231585505ecbac6a0": [
+    "1748456806142505",
+    "c4rss3yiAcrDAMz5ifvX4w=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/c3d393b4c256f48b42f7229d985b12c8": [
+    "1748457109496090",
+    "rsD8PTAEHDX0VF9ExBDoXA=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/c5e505d0d51b7d95969112b522df7e81": [
+    "1748456869342928",
+    "r1gL1ztZCi4xT/f5BE7IKA=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/dfcfd53c0dabbb765dd01d0d2e425a0f": [
+    "1748456815186322",
+    "zofkIgaWVmFDf0lxilrUgg=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/e38ffced7888fac4d73fc835bc9d9b7c": [
+    "1748456837788133",
+    "HBJ3VYxf7Koi725gR+zb9w=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/ef164da2ec5d459406a2cb9a9dea3b5c": [
+    "1748456857180231",
+    "Mg7auuyPrXx+BPd2FbxfBQ=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/f55c8d160596d5002991decf8dc4edc6": [
+    "1748456806857971",
+    "rIqpoAbTo4o7YmOiqGZtHg=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/fa26edf71b6656334944a79eb32e78ea": [
+    "1748456814657640",
+    "Fx9raNmXPl/Nrxdw+C8DiQ=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/d/fbf426851e50f4721bba2e803e51535c": [
+    "1748456808743716",
+    "NtJWthUikHHrV7eP2zOnEg=="
+  ],
+  "checkpoints/pi0_fast_base/params/ocdbt.process_0/manifest.ocdbt": [
+    "1748456810607310",
+    "GmvV9DojKzph1VsWQNhMTw=="
+  ]
+}
