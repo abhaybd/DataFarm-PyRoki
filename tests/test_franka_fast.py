@@ -1,0 +1,42 @@
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+
+@pytest.fixture
+def study(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "examples/franka_fast"))
+    import study
+
+    return study
+
+
+def test_experiment_grid(study):
+    assert len(set(run.name for run in study.GRID)) == 72
+    assert len([run for run in study.GRID if run.task == "all"]) == 12
+    for run in study.GRID:
+        paths = set(run.episodes())
+        assert len(paths) == len(run.tasks) * run.budget
+        assert not any("close" in task for task in run.tasks)
+        larger = study.Run(100, run.task, run.method)
+        assert paths <= set(larger.episodes())
+        assert {p.parent.name for p in paths} == set(run.tasks)
+
+
+def test_sample_clock(study):
+    q = np.zeros((501, 15))
+    q[:, 0] = np.arange(501) * 0.02 * 0.37
+    q[:, 7] = q[:, 11] = 0.4
+    u = np.zeros((500, 8))
+    u[250:, 7] = 255
+    ticks, states, actions = study.controls(q, u, 0.02)
+    assert len(ticks) == 150 and set(np.diff(ticks)) == {3, 4}
+    np.testing.assert_allclose(actions[:, 0], 0.37)
+    np.testing.assert_allclose(states[:, 7], 0.5)
+    np.testing.assert_array_equal(actions[:, 7], np.arange(150) >= 75)
+    last = study.chunk(actions, 149)
+    assert last.shape == (10, 8)
+    np.testing.assert_array_equal(last, np.repeat(actions[-1:], 10, axis=0))
+    with pytest.raises(ValueError):
+        study.controls(q, u, 0.03)
