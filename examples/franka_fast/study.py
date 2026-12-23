@@ -64,3 +64,34 @@ def controls(q, ctrl, dt):
 
 def chunk(actions, start):
     return actions[np.minimum(start + np.arange(HORIZON), len(actions) - 1)]
+
+
+MAX_RESAMPLES = 3
+RETRY_TEMPERATURE = 0.4
+
+
+def sample_chunks(active, predict, decode):
+    """Freeze successes and retry only malformed FAST sequences at the same observation.
+
+    predict(indices, attempt, temperature) receives the original batch indices.
+    The result maps each active index to its chunk (None on exhaustion) and
+    number of additional draws. No simulator transitions occur in this loop.
+    """
+    pending = list(active)
+    result = {}
+    for attempt in range(MAX_RESAMPLES + 1):
+        if not pending:
+            break
+        tokens = predict(pending, attempt, RETRY_TEMPERATURE if attempt else 0.0)
+        failed = []
+        for index, ids in zip(pending, tokens, strict=True):
+            try:
+                actions = decode(ids)
+                if actions.shape != (HORIZON, 8) or not np.isfinite(actions).all():
+                    raise ValueError("Invalid action chunk")
+            except (ValueError, IndexError, OverflowError):
+                failed.append(index)
+                actions = None
+            result[index] = (actions, attempt)
+        pending = failed
+    return result

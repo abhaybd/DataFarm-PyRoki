@@ -77,7 +77,12 @@ def collect(root, run):
                 human_scores(evaluated / "task-human.json", task),
             )
             wins = sum(t["success"] for t in trials)
+            retries = [event for t in trials for event in t["decode_retries"]]
             row.update(
+                retried_chunks=len(retries),
+                resamples=sum(event["resamples"] for event in retries),
+                recovered_chunks=sum(event["recovered"] for event in retries),
+                exhausted=sum(t["reason"] == "FAST retries exhausted" for t in trials),
                 human_episodes=n,
                 human_before=pre,
                 human_after=post,

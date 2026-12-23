@@ -30,6 +30,11 @@ class Codec:
 
     def decode(self, tokens):
         actions = self.tokenizer.extract_actions(tokens.astype(np.int32), HORIZON, 8)
+        # OpenPI and the FAST processor use an all-zero normalized chunk
+        # as the sentinel for a missing action payload or invalid DCT shape.
+        # Detect it before de-normalization introduces offsets and epsilon.
+        if not np.any(actions):
+            raise ValueError("FAST decoder returned its failure sentinel")
         lo, hi = self.bounds["actions"]
         return lo + (actions + 1) * (hi - lo + 1e-6) / 2
 
