@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.lines import Line2D
-from study import BUDGETS, METHODS, PROMPTS
+from study import BUDGETS, METHODS, PROMPTS, initialization
 
 NAMES = ("OCBench-style", "DATAFARM", "Raw TAMP")
 COLORS = ("#b95319", "#00796e", "#5156b9")
@@ -95,12 +95,20 @@ def lines(metrics, title, subtitle, footer):
     return fig
 
 
-def make(root):
+def load(root):
     with (root / "policy.csv").open() as f:
         records = list(csv.DictReader(f))
     rows = {(r["method"], r["training"], r["task"], int(r["budget"])): r for r in records}
     if len(rows) != 120 or len(records) != 120:
         raise ValueError("Run report.py on all 120 cells before plotting")
+    if {r["initialization"] for r in records} != {initialization(root)}:
+        raise ValueError("Expected one initialization per result folder")
+    return rows
+
+
+def make(root):
+    rows = load(root)
+    init = initialization(root).split("_")[-1].upper()
     directory = root / "figures"
     directory.mkdir(exist_ok=True)
 
@@ -120,7 +128,7 @@ def make(root):
                 ("Task success", sim.mean(axis=2), True),
                 ("DROID action loss", loss.mean(axis=2), False),
             ],
-            "Five-task average",
+            f"Five-task average   /   {init}",
             "π₀-FAST   /   72 full fine-tunes   /   2,400 trials   /   "
             f"{sum(n)} related DROID episodes   /   Equal task weights",
             footer,
@@ -132,7 +140,7 @@ def make(root):
                 ("Task success", sim[:, :, i], True),
                 ("DROID action loss", loss[:, :, i], False),
             ],
-            label,
+            f"{label}   /   {init}",
             f"20 matched simulation trials per point   /   {n[i]} related DROID episodes"
             "   /   One training seed per policy",
             footer,
@@ -142,7 +150,7 @@ def make(root):
             ("Trials exhausting retries", 5 * pooled("exhausted"), True),
             ("Goal reached", 100 * pooled("goal"), True),
         ],
-        "Decoding and task goals",
+        f"Decoding and task goals   /   {init}",
         "Up to three resamples after a malformed chunk. Each point covers 100 trials.",
         "Goal rate uses object state alone. Success also requires valid decoding and motion.",
     )
@@ -151,7 +159,7 @@ def make(root):
             ("DROID Toys loss", pooled("toys_after"), False),
             ("Resamples per trial", pooled("resamples") / 20, False),
         ],
-        "Transfer and resampling",
+        f"Transfer and resampling   /   {init}",
         "31 DROID Toys episodes   /   16 windows per episode   /   "
         f"Untuned base loss {pooled('toys_before').mean():.2f} nats per token",
         "All models use the same picking and bowl probe. Single-task results average "
@@ -164,7 +172,43 @@ def make(root):
             plt.close(fig)
 
 
+def compare(root, other):
+    """Plot the matched initialization effect for each budget and scope."""
+    base, droid = load(root), load(other)
+    if (initialization(root), initialization(other)) != ("pi0_fast_base", "pi0_fast_droid"):
+        raise ValueError("Supply base then DROID")
+    for key in base:
+        if base[key]["human_episodes"] != droid[key]["human_episodes"]:
+            raise ValueError("Human probes do not match")
+
+    def change(metric):
+        return (values(droid, metric) - values(base, metric)).mean(axis=2)
+
+    fig = lines(
+        [
+            ("Success change, pp", 100 * change("success"), False),
+            ("Human loss change", change("human_after"), False),
+        ],
+        "DROID minus base initialization",
+        "Each difference compares identical demonstration sets and evaluation episodes.",
+        "Positive success differences and negative loss differences favor DROID initialization. "
+        "Loss is in nats per target token.",
+    )
+    for row in (fig.axes[:2], fig.axes[2:]):
+        span = max(0.01, max(abs(b) for ax in row for b in ax.get_ylim()))
+        for ax in row:
+            ax.set_ylim(-span, span)
+            ax.axhline(0, color=INK, alpha=0.6, zorder=0, linewidth=1)
+    fig.savefig(root / "figures/initialization.png", dpi=160)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=Path("work/policies"))
-    make(p.parse_args().root)
+    p.add_argument("--droid", type=Path)
+    args = p.parse_args()
+    make(args.root)
+    if args.droid:
+        make(args.droid)
+        compare(args.root, args.droid)

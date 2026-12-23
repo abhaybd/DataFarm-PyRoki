@@ -12,7 +12,7 @@ from _franka_video import COLORS, FPS, LABELS, TITLES, camera
 from _pick_place_scene import fetch_assets
 from _pick_place_simulation import _font
 from PIL import Image, ImageDraw
-from study import BUDGETS, EVAL_START, METHODS, PROMPTS, Run
+from study import BUDGETS, EVAL_START, METHODS, PROMPTS, Run, initialization
 
 WIDTH, HEIGHT = 512, 384
 BG = "#101c28"
@@ -49,7 +49,10 @@ def chapter(root, task, scope, budget, seed, speed):
     w = len(rows) * WIDTH
     length = max(row["seconds"] for row in rows)
     banner = "Single task" if scope == "single" else "Multitask"
-    details = f"π₀-FAST  /  {banner}  /  {budget} demos per task  /  Seed {seed}  /  {speed}×"
+    init = initialization(root).split("_")[-1].upper()
+    details = (
+        f"π₀-FAST {init}  /  {banner}  /  {budget} demos per task  /  Seed {seed}  /  {speed}×"
+    )
     with mujoco.Renderer(model, HEIGHT, WIDTH) as renderer:
         for k in range(int(np.ceil(length * FPS / speed)) + FPS * 2):
             t = min(length, k * speed / FPS)

@@ -12,7 +12,7 @@ import jax.numpy as jnp
 import numpy as np
 import optax
 import orbax.checkpoint as ocp
-from dataset import BASE, BATCH, LENGTH, Codec, Demonstrations, human_batches
+from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, Demonstrations, human_batches
 from flax import nnx
 from openpi.models import model, pi0_fast
 from study import GRID, HORIZON
@@ -39,7 +39,14 @@ def train(run, smoke):
     codec = Codec()
     data = Demonstrations(run, codec)
     steps = 3 if smoke else 3000 * len(run.tasks)
-    manifest = dict(run=run.name, seeds=data.seeds, steps=steps, batch=BATCH, seed=42)
+    manifest = dict(
+        run=run.name,
+        initialization=INITIALIZATION,
+        seeds=data.seeds,
+        steps=steps,
+        batch=BATCH,
+        seed=42,
+    )
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2))
     graph, params = initialize()
     # FP32 master weights. All SigLIP, projector and language weights receive gradients.

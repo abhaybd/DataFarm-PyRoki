@@ -7,9 +7,12 @@ import cv2
 import numpy as np
 from openpi.models.model import Observation
 from openpi.models.tokenizer import FASTTokenizer
-from study import HORIZON, HZ, OBS_STRIDE, PROMPTS, chunk
+from study import HORIZON, HZ, OBS_STRIDE, PROMPTS, chunk, initialization
 
-BASE = Path("cache/checkpoints/pi0_fast_base")
+# Separate experiment roots share the same token targets and normalization.
+INITIALIZATION = initialization(Path.cwd())
+BASE = Path("cache/checkpoints") / INITIALIZATION
+STATS = BASE.with_name("pi0_fast_base") / "assets/droid/norm_stats.json"
 HUMAN = Path("../../shared/datasets/droid-toys")
 LENGTH = 180
 BATCH = 8
@@ -18,7 +21,7 @@ BATCH = 8
 class Codec:
     def __init__(self):
         self.tokenizer = FASTTokenizer(LENGTH, "cache/fast")
-        stats = json.loads((BASE / "assets/droid/norm_stats.json").read_text())["norm_stats"]
+        stats = json.loads(STATS.read_text())["norm_stats"]
         self.bounds = {
             key: np.array([v["q01"][:8], v["q99"][:8]], dtype=np.float32)
             for key, v in stats.items()
