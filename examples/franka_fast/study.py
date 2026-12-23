@@ -43,6 +43,8 @@ class Run:
 
 
 GRID = tuple(Run(*key) for key in product(BUDGETS, (*PROMPTS, "all"), METHODS))
+TIMING_METHODS = ("datafarm", "datafarm_fixed")
+TIMING_GRID = tuple(Run(*key) for key in product(BUDGETS, (*PROMPTS, "all"), TIMING_METHODS))
 
 
 def initialization(root):

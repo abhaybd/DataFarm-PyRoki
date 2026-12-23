@@ -173,3 +173,13 @@ def test_interval_sampling_units(study):
     assert mean_interval([shared_probe([a, b])], draws=100) == (15, 15, 15)
     with pytest.raises(ValueError, match="Mismatched"):
         shared_probe([a, {**b, 31: [0] * 16}])
+
+
+def test_timing_conditions(study):
+    assert len(study.TIMING_GRID) == 48
+    for k in range(0, 48, 2):
+        timed, fixed = study.TIMING_GRID[k : k + 2]
+        assert timed.method == "datafarm" and fixed.method == "datafarm_fixed"
+        assert timed.tasks == fixed.tasks
+        assert timed.budget == fixed.budget == study.BUDGETS[k // 12]
+        assert (timed.task == "all") == (k % 12 == 10)

@@ -16,7 +16,7 @@ from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, batch
 from flax import nnx
 from openpi.models import model, pi0_fast
 from prepare import views
-from study import EVAL_START, GRID, HORIZON, HZ, PROMPTS, sample_chunks, state
+from study import EVAL_START, GRID, HORIZON, HZ, PROMPTS, TIMING_GRID, sample_chunks, state
 
 EXECUTE = 9
 PERIOD = round(EXECUTE / HZ / DT)
@@ -142,8 +142,11 @@ if __name__ == "__main__":
     parser.add_argument("index", type=int)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--base", action="store_true")
+    parser.add_argument(
+        "--timing-pairs", action="store_true", help="Index the paired DATAFARM timing sweep"
+    )
     args = parser.parse_args()
-    run = GRID[args.index]
+    run = (TIMING_GRID if args.timing_pairs else GRID)[args.index]
     source = BASE if args.smoke or args.base else Path("runs") / run.name
     directory = Path("rollouts") / ("smoke" if args.smoke else "base" if args.base else run.name)
     if source != BASE and not (source / "complete").exists():
