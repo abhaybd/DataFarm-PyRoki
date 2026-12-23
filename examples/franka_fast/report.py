@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from study import EVAL_START, GRID, initialization
+from study import EVAL_START, GRID, TIMING_GRID, initialization
 
 
 def read(path):
@@ -97,11 +97,12 @@ def collect(root, run):
         yield row
 
 
-def report(root, partial):
-    rows = [r for run in GRID for r in collect(root, run)]
+def report(root, partial, grid=GRID):
+    expected = sum(len(r.tasks) for r in grid)
+    rows = [r for run in grid for r in collect(root, run)]
     done = [r for r in rows if "success" in r]
-    print(f"{len(rows)}/120 trained task cells, {len(done)}/120 evaluated")
-    if len(done) != 120 and not partial:
+    print(f"{len(rows)}/{expected} trained task cells, {len(done)}/{expected} evaluated")
+    if len(done) != expected and not partial:
         raise ValueError("Missing evaluations. Use --partial for an interim report.")
     if not rows:
         return
@@ -165,5 +166,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--partial", action="store_true")
+    parser.add_argument("--timing-pairs", action="store_true")
     args = parser.parse_args()
-    report(args.root, args.partial)
+    report(args.root, args.partial, TIMING_GRID if args.timing_pairs else GRID)
