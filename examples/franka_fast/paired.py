@@ -4,6 +4,7 @@ import argparse
 import csv
 from itertools import product
 from pathlib import Path
+from statistics import NormalDist
 
 import numpy as np
 from report import human_scores, read, report
@@ -37,19 +38,75 @@ def check_splits(base, droid):
                 raise ValueError(f"Non-nested data for {run.name}, {task}")
 
 
-def bootstrap(groups, draws=10000):
-    """Resample pairs within each fixed task. Reuse each draw across training settings."""
+def mean_interval(groups, draws=10000):
+    """Bootstrap independent observations within each equally weighted task."""
     rng = np.random.default_rng(42)
     estimates, samples = [], []
+    for values in groups:
+        values = np.asarray(values, dtype=float)
+        if not values.size or values.ndim != 1 or not np.isfinite(values).all():
+            raise ValueError("Expected finite observations for each task")
+        estimates.append(values.mean())
+        samples.append(rng.choice(values, (draws, len(values))).mean(axis=1))
+    bounds = np.quantile(np.mean(samples, axis=0), [0.025, 0.975])
+    return np.mean(estimates), *bounds
+
+
+def bootstrap(groups, draws=10000):
+    """Resample pairs within each fixed task. Reuse each draw across training settings."""
+    differences = []
     for pairs in groups:
         keys = sorted(pairs[0][0])
         if not keys or any(sorted(side) != keys for pair in pairs for side in pair):
             raise ValueError("Unmatched or empty evaluation sets")
         delta = np.mean([[a[k] - b[k] for k in keys] for a, b in pairs], axis=0)
-        estimates.append(delta.mean())
-        samples.append(rng.choice(delta, (draws, len(delta))).mean(axis=1))
-    bounds = np.quantile(np.mean(samples, axis=0), [0.025, 0.975])
-    return np.mean(estimates), *bounds
+        differences.append(delta)
+    return mean_interval(differences, draws)
+
+
+def wilson(wins, n):
+    """Wilson score bounds remain informative even at zero or perfect success."""
+    z = NormalDist().inv_cdf(0.975)
+    p = wins / n
+    center = (wins + z**2 / 2) / (n + z**2)
+    half = z * np.sqrt(n * p * (1 - p) + z**2 / 4) / (n + z**2)
+    return p, max(0, center - half), min(1, center + half)
+
+
+def shared_probe(scores):
+    """Average policies on each common Toys episode before resampling episodes."""
+    keys = sorted(scores[0])
+    if len(keys) != 31 or any(sorted(s) != keys for s in scores):
+        raise ValueError("Mismatched Toys episodes")
+    return np.mean([[np.mean(s[k]) for k in keys] for s in scores], axis=0)
+
+
+def intervals(root):
+    for method, scope, budget in product(METHODS, SCOPES, BUDGETS):
+        key = initialization(root), method, scope, budget
+        groups = {m: [] for m in ("success", "human_after", "goal", "exhausted", "resamples")}
+        toys = []
+        for task in PROMPTS:
+            run = Run(budget, task if scope == "single" else "all", method)
+            folder = root / "rollouts" / run.name
+            trials = sorted(read(folder / f"{task}.json"), key=lambda t: t["seed"])
+            wins = [int(t["success"]) for t in trials]
+            scores = human_scores(folder / "task-human.json", task)
+            losses = [np.mean(scores[k]) for k in sorted(scores)]
+            yield *key, task, "success", "wilson", *wilson(sum(wins), len(wins))
+            yield *key, task, "human_after", "bootstrap", *mean_interval([losses])
+            groups["success"].append(wins)
+            groups["human_after"].append(losses)
+            groups["goal"].append([int(t["reached"]) for t in trials])
+            groups["exhausted"].append([t["reason"] == "FAST retries exhausted" for t in trials])
+            groups["resamples"].append(
+                [sum(e["resamples"] for e in t["decode_retries"]) for t in trials]
+            )
+            if scope == "single" or not toys:
+                toys.append(human_scores(root / "runs" / run.name / "after.json"))
+        groups["toys_after"] = [shared_probe(toys)]
+        for metric, observations in groups.items():
+            yield *key, "pooled", metric, "bootstrap", *mean_interval(observations)
 
 
 def comparisons(base, droid):
@@ -103,6 +160,15 @@ if __name__ == "__main__":
     for directory in (args.root, args.droid):
         report(directory, partial=False)
     check_splits(args.root, args.droid)
+    for directory in (args.root, args.droid):
+        estimates = list(intervals(directory))
+        with (directory / "intervals.csv").open("w", newline="") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(
+                "initialization method training budget task metric "
+                "ci_method estimate lo95 hi95".split()
+            )
+            writer.writerows(estimates)
     rows = list(comparisons(args.root, args.droid))
     with (args.root / "paired.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")

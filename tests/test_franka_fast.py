@@ -152,3 +152,24 @@ def test_reference_trials_are_matched(study, tmp_path):
     trials.write_text(json.dumps([rows[1], *rows[1:]]))
     with pytest.raises(ValueError, match="Unexpected evaluation seeds"):
         outcomes(tmp_path, "block")
+
+
+def test_success_intervals_at_boundaries(study):
+    from paired import wilson
+
+    np.testing.assert_allclose(wilson(0, 20), (0, 0, 0.161125), atol=1e-6)
+    np.testing.assert_allclose(wilson(20, 20), (1, 0.838875, 1), atol=1e-6)
+    np.testing.assert_allclose(wilson(15, 20), (0.75, 0.531299, 0.888138), atol=1e-6)
+
+
+def test_interval_sampling_units(study):
+    from paired import mean_interval, shared_probe
+
+    # Each task has equal weight even when episode counts differ.
+    assert mean_interval([[0] * 17, [1] * 20], draws=100) == (0.5, 0.5, 0.5)
+    # One shared probe of 31 episodes, with opposite deviations across policies.
+    a = {i: [i] * 16 for i in range(31)}
+    b = {i: [30 - i] * 16 for i in reversed(range(31))}
+    assert mean_interval([shared_probe([a, b])], draws=100) == (15, 15, 15)
+    with pytest.raises(ValueError, match="Mismatched"):
+        shared_probe([a, {**b, 31: [0] * 16}])
