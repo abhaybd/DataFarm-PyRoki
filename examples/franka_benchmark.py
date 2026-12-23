@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from _franka_assets import VERSION
 from _franka_rollout import Episode, RejectedRollout
 from _franka_tasks import TASKS, Task
 from _pick_place_scene import fetch_assets
@@ -42,6 +43,7 @@ def run_trial(output, task, seed, method, model, planners):
         print("Rejected", rejection, flush=True)
     result = episode.finish(directory / "trajectory.npz", rejection)
     result.update(
+        assets=VERSION,
         task=task_name,
         seed=seed,
         method=method,
@@ -79,7 +81,8 @@ def read_result(root, name, seed, method):
     row = json.loads((root / name / str(seed) / method / "result.json").read_text())
     task = Task.sample(name, seed)
     if (
-        (row["task"], row["seed"], row["method"]) != (name, seed, method)
+        row.get("assets") != VERSION
+        or (row["task"], row["seed"], row["method"]) != (name, seed, method)
         or row["start"] != task.start.tolist()
         or row["goal"] != task.goal.tolist()
         or row["yaw"] != task.yaw
@@ -200,7 +203,7 @@ def report(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("run", "report", "video", "demos"))
-    parser.add_argument("--output", type=Path, default=Path("work/franka"))
+    parser.add_argument("--output", type=Path, default=Path("work/franka-assets"))
     parser.add_argument("--asset-cache", type=Path, default=Path("work/assets"))
     parser.add_argument("--tasks", nargs="+", choices=TASKS, default=TASKS)
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=None)

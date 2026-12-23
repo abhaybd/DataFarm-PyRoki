@@ -73,7 +73,7 @@ def test_manifest_excludes_rejections_and_report_excludes_extra_seeds(tmp_path):
     from argparse import Namespace
 
     from _franka_tasks import Task
-    from franka_benchmark import demos, report
+    from franka_benchmark import VERSION, demos, report
 
     args = Namespace(
         tasks=["block"], methods=["ocbench"], start=0, trials=2, max_attempts=3, output=tmp_path
@@ -83,6 +83,7 @@ def test_manifest_excludes_rejections_and_report_excludes_extra_seeds(tmp_path):
         path = tmp_path / "block" / str(seed) / "ocbench"
         path.mkdir(parents=True)
         row = dict(
+            assets=VERSION,
             task=task.name,
             seed=seed,
             method="ocbench",
@@ -101,3 +102,7 @@ def test_manifest_excludes_rejections_and_report_excludes_extra_seeds(tmp_path):
         assert [r["seed"] for r in csv.DictReader(f)] == ["1", "2"]
     summary = json.loads((tmp_path / "summary.json").read_text())
     assert summary["pooled"]["ocbench"]["rate"] == 0.5
+    del row["assets"]
+    (path / "result.json").write_text(json.dumps(row))
+    with pytest.raises(ValueError, match="Mismatched"):
+        demos(args)

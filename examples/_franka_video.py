@@ -5,6 +5,7 @@ import json
 import imageio.v3 as iio
 import mujoco
 import numpy as np
+from _franka_assets import VERSION
 from _franka_tasks import Task
 from _pick_place_scene import fetch_assets
 from _pick_place_simulation import _font
@@ -31,13 +32,18 @@ def camera(task, time):
     azimuth = 148
     center = np.array([0.46, 0, 0.14])
     distance = 0.89
-    if task.articulated:
-        azimuth = -47 if task.hinge else 55
+    if task.hinge:
+        azimuth = 48
         center = (task.handle(0).xyz + task.handle(1).xyz) / 2 + [0.075, 0, 0.055]
-        distance = 0.79
+        distance = 0.89
+    elif task.articulated:
+        azimuth = 138
+        center = np.array([task.start[0], 0.115, 0.204])
+        distance = 0.98
     elif task.name == "mug":
-        azimuth = -46
-        center[2] = 0.16
+        azimuth = -38
+        center[2] = 0.18
+        distance = 1.01
     blend = np.clip((time - 0.4) / 2.2, 0, 1)
     blend = blend * blend * (3 - 2 * blend)
     cam.lookat[:] = (1 - blend) * np.array([0.23, 0, 0.35]) + blend * center
@@ -49,6 +55,8 @@ def camera(task, time):
 def status(row):
     if row["success"]:
         return "Passed"
+    if row.get("seconds") == 0:
+        return "Plan rejected"
     if row["reason"] == "task goal" and row.get("threaded") and row["supported"]:
         return "Below height threshold"
     return f"Failed · {row['reason']}"
@@ -65,6 +73,8 @@ def compare(root, assets, name, seed, methods):
     for method in methods:
         folder = root / name / str(seed) / method
         row = json.loads((folder / "result.json").read_text())
+        if row.get("assets") != VERSION:
+            raise ValueError("Replay requires episodes from the current object pack")
         with np.load(folder / "trajectory.npz") as record:
             row["states"] = record["qpos"]
             row["dt"] = float(record["dt"])
@@ -94,10 +104,14 @@ def compare(root, assets, name, seed, methods):
             for index, row in enumerate(rows):
                 t = min(time, row["seconds"])
                 states = row["states"]
-                if "image" not in row or time <= row["seconds"] + 1 / FPS:
+                if (
+                    "image" not in row
+                    or time <= row["seconds"] + 1 / FPS
+                    or (row["seconds"] == 0 and time < 2.7)
+                ):
                     data.qpos[:] = states[min(round(t / row["dt"]), len(states) - 1)]
                     mujoco.mj_forward(model, data)
-                    renderer.update_scene(data, camera(task, t))
+                    renderer.update_scene(data, camera(task, time if row["seconds"] == 0 else t))
                     row["image"] = Image.fromarray(renderer.render())
                 x = index * WIDTH
                 canvas.paste(row["image"], (x, 52))
