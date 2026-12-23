@@ -23,6 +23,80 @@ matches successful demonstration counts across generators. The training
 seeds can differ across generators due to rejection. All policies are
 evaluated on the same fresh seeds 10000–10019.
 
+## Results
+
+**DATAFARM showed the clearest advantage on human action prediction at
+larger budgets.** With DROID initialization and 100 demos per task, the five
+single-task DATAFARM models averaged 3.218 nats per target token on related
+human episodes. The untuned checkpoint scored 3.335. The paired difference
+was −0.117 with a 95% bootstrap interval of −0.159 to −0.076. The largest
+improvements were for mug hanging and block placement. The changes for
+opening the drawer and microwave were less than 0.005 nats each.
+On the separate DROID Toys probe the mean loss fell by 0.187 nats.
+
+This was the **only** combination of generator, budget and training setting
+that beat the untuned DROID checkpoint on the five-task average. Raw TAMP
+had the lowest DROID-initialized loss at 10 and 25 demos in both training
+settings. DATAFARM led at 50 and 100. The multitask DATAFARM model with 100
+demos per task scored 3.552, still 0.217 above untuned DROID.
+Both untuned checkpoints scored 0/100 in simulation. The original base model
+exhausted its FAST retries on every trial, while the original DROID model
+decoded actions but missed every goal.
+
+![Success and human action loss by budget with DROID initialization](results/franka_fast/droid_overview.png)
+
+**Simulation success depended on the task.** At 100 demos per task, the best
+multitask result was 73/100 for OCBench-style data. The difference from
+DATAFARM was 7 percentage points, with a paired interval of −5 to +19 points.
+For single-task models, DATAFARM passed the most mug trials and OCBench
+passed the most drawer trials. The following counts use DROID initialization
+and 100 demos per task. Each task has 20 trials.
+
+| Task | Single OCBench | Single DATAFARM | Single TAMP | Multi OCBench | Multi DATAFARM | Multi TAMP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Block on disc | 17 | 19 | 17 | 19 | 18 | 18 |
+| Brick in bowl | 17 | 19 | 17 | 20 | 18 | 19 |
+| Open drawer | 10 | 5 | 4 | 10 | 7 | 1 |
+| Open microwave | 15 | 12 | 13 | 15 | 14 | 13 |
+| Hang mug | 10 | 15 | 4 | 9 | 9 | 8 |
+| **Pooled** | **69%** | **70%** | **55%** | **73%** | **66%** | **59%** |
+| Human loss | 3.611 | 3.218 | 3.689 | 4.010 | 3.552 | 4.190 |
+
+**Initialization mattered most for DATAFARM in simulation.** Across the four
+budgets and two training settings, switching to DROID added 13.1 percentage
+points for DATAFARM, 6.6 for raw TAMP and 2.8 for OCBench. DROID improved
+the five-task human loss for every matched condition. Each row below pools
+800 rollouts. All rows reuse the same 100 evaluation scenes.
+
+| Initialization | Generator | Success | Human loss |
+| --- | --- | ---: | ---: |
+| Base | OCBench-style | 321/800 (40.1%) | 8.135 |
+| Base | DATAFARM | 247/800 (30.9%) | 7.543 |
+| Base | Raw TAMP | 296/800 (37.0%) | 8.622 |
+| DROID | OCBench-style | 343/800 (42.9%) | 4.773 |
+| DROID | DATAFARM | 352/800 (44.0%) | 4.298 |
+| DROID | Raw TAMP | 349/800 (43.6%) | 4.414 |
+
+![Success and human action loss by budget with base initialization](results/franka_fast/base_overview.png)
+
+**Decoding remained a major failure mode at small budgets.** Across the
+fine-tuned models, resampling recovered 3,411 of 4,948 malformed chunks.
+Of the 1,908 successful trials, 618 required at least one resample.
+Exhausted retries ended 627/1,200 trials at 10 demos and 114/1,200 at 100.
+The final trial records include all such failures.
+
+The [line plots](results/franka_fast/franka-fast-comparison.pdf) include
+each task separately, initialization differences, decoding and DROID Toys.
+The CSVs contain [base per-task](results/franka_fast/base_policy.csv),
+[base pooled](results/franka_fast/base_pooled.csv),
+[DROID per-task](results/franka_fast/droid_policy.csv),
+[DROID pooled](results/franka_fast/droid_pooled.csv) and
+[paired differences with intervals](results/franka_fast/paired.csv).
+Each pooled point averages the five tasks equally. The 97 human episodes
+cover related instructions with different scenes and cameras. Lower loss
+means better prediction of those recorded actions. Real-world performance
+and human judgments of motion quality remain unmeasured.
+
 ## Training and observations
 
 The simulator produces 50 Hz traces. We sample measured positions on the
@@ -49,16 +123,18 @@ parameter tree and scores that snapshot.
 
 ## Evaluation
 
-- **Human action prediction.** We score 16 evenly spaced windows from
-  each of 31 [DROID Toys](https://huggingface.co/datasets/shrg7/droid-toys)
-  episodes with the original human prompt, both before and after fine-tuning.
-  These are pick and bowl tasks. The metric is mean teacher-forced negative
-  log likelihood per masked token in nats, averaged over windows and episodes.
-  Lower is better. The change is final minus the corresponding untuned loss. Negative values indicate
-  better predictions of recorded actions. The human arm targets use the same
-  measured-velocity convention at 15 Hz. A second probe uses related tasks
-  selected by instruction from DROID 1.0.1. Missing categories are left blank.
-  These episodes are excluded from fine-tuning. Overlap with base pretraining
+- **Human action prediction.** We select 97 related episodes by instruction
+  from DROID 1.0.1, with 17 for hanging and 20 for each other task.
+  Categories include variations such as block stacking and hanging measuring
+  cups. A separate probe uses 31 picking and bowl episodes from
+  [DROID Toys](https://huggingface.co/datasets/shrg7/droid-toys).
+  We score 16 evenly spaced windows per episode with the original human
+  prompt before and after fine-tuning. The metric is mean teacher-forced
+  negative log likelihood per masked token in nats, averaged over windows
+  and episodes. Lower is better. Negative changes indicate improvements
+  over the corresponding untuned checkpoint. The human arm targets use the
+  same measured-velocity convention at 15 Hz. We exclude these episodes
+  from fine-tuning. Overlap with either checkpoint's previous training
   is unknown. Task and camera differences limit comparisons with simulation.
 - **Closed-loop success.** A policy receives only images, proprioception
   and text. It executes nine actions (0.6 s) per prediction for 30 s,
