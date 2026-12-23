@@ -13,3 +13,10 @@ work/
 *.pt
 *.pth
 *.safetensors
+
+# Della π0-FAST training artifacts
+/runs/
+/rollouts/
+/cache/
+/smoke/
+/logs/
