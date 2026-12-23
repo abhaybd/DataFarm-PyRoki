@@ -51,12 +51,16 @@ class TaskPlanner(Planner):
         def move(name, target, track=True):
             nonlocal q
             quat = target.rotation.as_quat()[[3, 0, 1, 2]]
-            end = self.endpoint(target.xyz, q, wxyz=quat)
+            end = self.endpoint(
+                target.xyz, q, wxyz=quat, joint_margin=0.04 if "drawer" in task.name else 0.0
+            )
             path = self.leg(q, end, name, track_pose=track)
             steps.append(MotionLeg(path, SOURCE_DT, name))
             q = end
 
         def raised(p):
+            if task.articulated:
+                return Pose(p.xyz - 0.11 * p.rotation.as_matrix()[:, 2], p.rotation)
             return Pose(np.r_[p.xyz[:2], max(0.22, p.xyz[2] + 0.11)], p.rotation)
 
         start = task.handle(0) if task.articulated else task.source(data)
