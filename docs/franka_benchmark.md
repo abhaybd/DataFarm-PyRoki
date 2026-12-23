@@ -16,45 +16,75 @@ The first table reports the fraction that met the object and motion criteria.
 | Task | OCBench-style | DATAFARM | Raw TAMP |
 | --- | ---: | ---: | ---: |
 | Block on disc | 17/20 (85%) | 20/20 (100%) | 20/20 (100%) |
-| Brick in bowl | 19/20 (95%) | 19/20 (95%) | 20/20 (100%) |
-| Open drawer | 20/20 (100%) | 20/20 (100%) | 20/20 (100%) |
-| Close drawer | 17/20 (85%) | 20/20 (100%) | 20/20 (100%) |
-| Open microwave | 11/20 (55%) | 20/20 (100%) | 20/20 (100%) |
-| Close microwave | 18/20 (90%) | 20/20 (100%) | 20/20 (100%) |
-| Hang mug | 8/20 (40%) | 16/20 (80%) | 20/20 (100%) |
-| **Pooled** | **110/140 (78.6%)** | **135/140 (96.4%)** | **140/140 (100%)** |
+| Brick in bowl | 19/20 (95%) | 20/20 (100%) | 20/20 (100%) |
+| Open drawer | 20/20 (100%) | 18/20 (90%) | 20/20 (100%) |
+| Close drawer | 17/20 (85%) | 18/20 (90%) | 20/20 (100%) |
+| Open microwave | 18/20 (90%) | 20/20 (100%) | 20/20 (100%) |
+| Close microwave | 20/20 (100%) | 20/20 (100%) | 20/20 (100%) |
+| Hang mug | 11/20 (55%) | 20/20 (100%) | 20/20 (100%) |
+| **Pooled** | **122/140 (87.1%)** | **136/140 (97.1%)** | **140/140 (100%)** |
 
-Raw TAMP saturated these simplified tasks. These runs provide no evidence
-of a direct success gain over raw TAMP. DATAFARM passed 25 more trials than
-OCBench-style, with the largest differences in opening the microwave and
-hanging the mug. Twenty trials per cell give limited precision.
+DATAFARM passed 14 more trials than the heuristic. Mug hanging accounts
+for nine of those additional passes. The heuristic had the higher rate on
+drawer opening. Raw TAMP passed every trial, so this experiment shows no
+direct success gain for DATAFARM over that reference. Each task has only
+20 paired scenes and a single object model per prop.
 
 | Diagnostic | OCBench-style | DATAFARM | Raw TAMP |
 | --- | ---: | ---: | ---: |
-| Reached final state including mug height | 121/140 | 135/140 | 140/140 |
-| Object goal only, ignoring mug height | 128/140 (91.4%) | 139/140 (99.3%) | 140/140 (100%) |
-| Mug supported and threaded | 15/20 | 20/20 | 20/20 |
-| Mean simulated time including settling, executed trials | 12.06 s | 20.20 s | 15.24 s |
+| Reached final state including mug height | 131/140 | 138/140 | 140/140 |
+| Object goal only, ignoring mug height | 131/140 | 138/140 | 140/140 |
+| Mug supported and threaded | 11/20 | 20/20 | 20/20 |
+| Mean simulated time including settling, executed trials | 14.56 s | 22.39 s | 15.24 s |
+| Attempts to collect 140 successful demonstrations | 162 | 145 | 140 |
 
-Eleven OCBench episodes reached the required final state but exceeded the
-arm tracking threshold. One other episode failed both checks. OCBench
-retried four of 60 lift tasks, once each, and none passed the primary
-criteria after retrying. Neither PyRoki method replanned. One DATAFARM bowl
-plan exceeded the solver's constraint tolerance and failed before execution.
-The other four DATAFARM failures were hanging mugs below the 70 mm cutoff.
-Seven OCBench mugs were also hanging below that cutoff. The final states of
-all 55 supported, threaded mugs were clear of the table.
+The heuristic reached the required final state on nine runs that exceeded
+the arm tracking threshold. One additional run failed both checks. All
+nine object failures were mug trials. On seeds 1, 12 and 15 the handle
+was threaded but the cup rested against the stem and a lower branch
+without support from the target branch. On the bowl task all 20 bricks
+settled inside, but the seed 14 trajectory had 0.183 rad peak arm error.
+The heuristic retried nine of 60 lift trials, making ten retries in total.
+Three of those trials passed after retrying. Neither PyRoki method replanned.
 
-The runs used the locked CPU environment with MuJoCo 3.17.0 and JAX
-0.12.0.1. Separate processes ran the methods with task subsets. Seeds fix
-scene inputs and heuristic draws. Solver trajectories can vary across runs.
-A repeat of the seed 0 drawer opening chose the same IK candidates and
-passed again, with a DATAFARM duration of 18.56 s versus 17.28 s originally.
+DATAFARM exceeded the tracking limit twice when opening the drawer and
+rejected two plans before execution when closing it (grasp on seed 0,
+retreat on seed 11). Rejections count as failures in the pooled rate.
+The demonstration collection extends the seed range only where a task
+needs more successes. Its extra attempts are excluded from the evaluation.
+
+The runs used MuJoCo 3.17.0 and JAX 0.12.0.1 on CPU. Separate processes
+ran disjoint subsets. Seeds fix scene inputs and heuristic draws.
+Solver trajectories can vary across runs.
+
+## Object assets
+
+The [downloader](../examples/_franka_assets.py) verifies each object pack
+before caching it under `work/assets`. This evaluation used asset version
+`c9d6e9fb830f8f24`. Reports and video replays reject older scene records.
+The [importer](../examples/_franka_objects.py) adapts the following models
+to the Franka workspace.
+
+- [ABC Sim](https://github.com/amazon-far/abc/blob/d0832d12651d1b260a652861a14648dc5f3660c7/abc_sim/models/assets_manifest.json)
+  supplies the textured bowl (`bowl_7`, 1.35× scale), mug (`mug_12`) and
+  wooden mug tree (0.85× scale). All three use the supplied convex collision
+  meshes. The bowl has 32 collision pieces so a brick can settle inside.
+- [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/libero/assets/articulated_objects)
+  supplies the short cabinet (1.65× scale) and microwave. Both use the
+  upstream visual meshes and joints, including the microwave handle STL.
+  Physics uses LIBERO's hidden box and capsule collision shapes. The top
+  drawer slides and the other two are fixed. We adapt joint ranges, damping
+  and friction, and reverse the hinge axis to make opening positive.
+
+The table, block, brick and target disc remain simple geometry. Scene
+placement, contact paths and goal checks changed with the models, so the
+earlier procedural-scene results are a separate experiment.
 
 ## Reproduce the comparison
 
 From the repository root, run the following commands with the locked environment.
-The first two commands need access to Hugging Face and GitHub on a cold cache.
+A cold cache requires network access for dependencies, Hugging Face,
+GitHub and `abc-data.timehorizons.org`.
 
 ```sh
 uv sync --frozen --extra planning --extra simulation
@@ -74,7 +104,7 @@ task or method subsets into one folder. Warm the asset cache first.
 JAX compiles the IK, trajectory and timing solvers on CPU. A persistent
 `JAX_COMPILATION_CACHE_DIR` can help across processes.
 
-- `run` writes each trial under `work/franka/<task>/<seed>/<method>/`.
+- `run` writes each trial under `work/franka-assets/<task>/<seed>/<method>/`.
   `trajectory.npz` includes simulator states (`qpos`, initial plus one per
   command), eight actuator targets (`ctrl`) and the 20 ms command interval
   (`dt`). `result.json` records the outcome, rejection, retry indices, gate
@@ -122,34 +152,42 @@ perturbations by 0.75 each time. Retries stay in the same trajectory.
 Franka adaptations include returning home, limiting the fingertip sweep near
 the table, and using four grasp orientations on the square block and two
 jaw-equivalent orientations for the brick and mug. The mug uses up to 5° of
-initial tilt and a horizontal insertion from 10.5 cm in front of the goal.
-The microwave uses three intermediate poses along the hinge arc. These are
-custom tabletop models and extensions of the primitives, so the rates are
-specific to this setup.
+initial tilt and approaches the sloped branch from 85 mm away and 33 mm
+above the goal. The drawer uses a side grasp. The microwave uses three
+intermediate poses along the hinge arc. The heuristic allows extra time for
+wrist rotation on entry and exit and for each 0.25 rad hinge segment.
 
 **Raw TAMP** uses the example's nearest feasible IK and fixed-clock PyRoki
 trajectory optimization. **DATAFARM** uses GMM ranking, a whole-leg encoder
 cost of weight 0.3, and learned retiming with 16 knots, three starts and
 50 optimizer iterations per segment to bound CPU cost. Both use 24 IK seeds,
 20 waypoints per leg at 0.1 s, and 0.7/0.55 s close/open dwells.
-Both follow the same [task sequence](../examples/_franka_planning.py).
+Both follow the same [task sequence](../examples/_franka_planning.py) and
+use a 0.04 rad joint limit margin when choosing drawer IK solutions.
 The comparison includes differences in motion timing, approach geometry and
 feedback. It does not isolate the causal effect of any individual component.
 
 ## Success criteria
 
 Scene parameters use NumPy seeds from the task index and trial number.
-Pilots used scene seed 913. The reported evaluation uses seeds 0–19.
+Geometry pilots used seeds 913–916. The reported evaluation uses seeds 0–19.
 Pick locations vary by ±4.5 cm in X and ±6 cm in Y. Block and brick yaw vary
-by ±0.25 rad. Cabinet placement varies by ±2.5 cm in X and up to ±10 cm in Y.
+by ±0.25 rad. The cabinet varies by ±3.5 cm in X and ±4 cm in Y. The
+microwave varies by ±2.5 cm in X and ±6 cm in Y.
 
 | Task | Required final state |
 | --- | --- |
 | Block on disc | Center within 47 mm of disc center in XY and within 8 mm of 36 mm height |
-| Brick in bowl | Center within 60 mm of bowl center in XY and between 20 and 50 mm high |
+| Brick in bowl | Bowl contact, center within 55 mm of bowl center in XY and between 20 and 75 mm high |
 | Open or close drawer | Within 14 mm of the requested end of the 140 mm slide |
 | Open or close microwave | Within 0.1 rad of the requested end of the 1 rad hinge |
-| Hang mug | Peg contact, peg axis crossing the handle opening and mug center above 70 mm |
+| Hang mug | Support from the upper left branch, branch axis crossing the handle opening and mug center above 70 mm |
+
+The hanging test intersects the finite branch axis with a window in the
+handle plane in mug coordinates. The mug must be threaded at the end.
+To allow for intermittent contact while swinging, support requires contact
+with that branch at the end or at least five ticks of threaded contact in
+the last 25 control ticks (0.5 s).
 
 `reached` records the final state criterion. The primary `success` also
 requires a completed plan, no unintended robot penetration over 1 mm, arm
@@ -158,6 +196,5 @@ control ticks at most 0.15 rad. Intended gripper contact with the manipulated
 item or handle is allowed. The checks apply to simulation only.
 
 The additional `object_goal` sensitivity analysis counts the final object
-state alone and drops the mug center-height check while retaining peg contact
-and threading. A freely swinging mug can hang below the height cutoff. This
-secondary measure was added after inspecting the first mug outcomes.
+state alone and drops the mug center-height check while retaining support
+and threading.
