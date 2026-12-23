@@ -92,10 +92,51 @@ The CSVs contain [base per-task](results/franka_fast/base_policy.csv),
 [DROID per-task](results/franka_fast/droid_policy.csv),
 [DROID pooled](results/franka_fast/droid_pooled.csv) and
 [paired differences with intervals](results/franka_fast/paired.csv).
+Pointwise 95% confidence intervals for the curves are available for
+[base](results/franka_fast/base_intervals.csv) and
+[DROID](results/franka_fast/droid_intervals.csv). Rates are fractions in
+these files. The initialization differences use paired intervals.
 Each pooled point averages the five tasks equally. The 97 human episodes
 cover related instructions with different scenes and cameras. Lower loss
 means better prediction of those recorded actions. Real-world performance
 and human judgments of motion quality remain unmeasured.
+
+## What the DATAFARM comparison measures
+
+The [Franka planner](../examples/_franka_planning.py) uses the frozen converted
+[DROID posture GMM](selection.md) and [motion encoder](model.md). The GMM
+ranks feasible IK branches. The encoder contributes a differentiable
+Mahalanobis cost during leg optimization and scores timing candidates.
+Several choices distinguish this PyRoki implementation from the
+[released toys-on-plate example](https://github.com/SamratSahoo/DATAFARM/blob/fd403ea6eb16163261a13439fe9bbc10a980f50d/data_collection/configs/place_toys_on_plate.yaml).
+
+- **Planning.** We supply simulator object poses and scripted task sequences.
+  DATAFARM and raw TAMP share the same PyRoki IK solver, 24 starting poses,
+  geometric constraints, gripper dwells and 20-waypoint leg solver.
+  DATAFARM selects the best feasible GMM score and uses an encoder weight
+  of 0.3. Raw TAMP selects the nearest feasible solution and uses weight
+  zero. The upstream example uses perception, cuTAMP and cuRobo with 12
+  posture seeds and an encoder weight of 25,000. The optimizers scale
+  their objectives differently, so the weights aren't directly comparable.
+- **Timing.** Both PyRoki methods interpolate joint paths. Raw TAMP keeps
+  the fixed clock. DATAFARM adds [retiming](retiming.md) with a quintic
+  clock and explicit penalties for profile variation, deviations from
+  uniform timing, duration, acceleration and jerk. We use zero boundary
+  speed and zero additional path smoothing. The upstream example specifies
+  0.07 and 0.0003 respectively. To limit CPU cost we use 16 knots, three
+  starts and 50 iterations per segment. The saved settings were identical
+  across all 1,500 retimed segments in the training set.
+- **Training.** The [upstream policy recipe](https://github.com/SamratSahoo/DATAFARM/blob/fd403ea6eb16163261a13439fe9bbc10a980f50d/vla/configs/place_toys_on_plate.yaml)
+  uses π₀.₅-DROID, non-idle filtering and a 50/50 mix with human DROID
+  data. All three generators here use the same π₀-FAST schedule and only
+  simulated demonstrations for fine-tuning. We retain full trajectories.
+
+Across 500 accepted episodes per generator, mean recorded durations including
+settling were 21.77 s for DATAFARM, 15.40 s for raw TAMP and 15.26 s for
+OCBench. Matching episode counts and training updates leaves more distinct
+observation times available in longer demonstrations. The comparisons
+measure the combined effects of posture choice, trajectory optimization
+and timing. They cannot isolate the contribution of the learned encoder.
 
 ## Training and observations
 
@@ -241,6 +282,14 @@ within each task and weight tasks equally. For the overall comparison we
 average each seed or episode across budgets and training settings before
 resampling. These intervals describe evaluation sampling for the fitted
 models. They do not cover training randomness or task selection.
+
+The script also writes `intervals.csv` in each experiment directory.
+Individual task success rates use 95% Wilson score intervals, including
+when all 20 trials pass or fail. For pooled rates, resample counts and
+human losses we use 10,000 percentile bootstrap draws within tasks.
+Each human episode contributes one mean over its 16 windows. On the shared
+Toys probe we average across single-task models for each episode before
+resampling the 31 episodes. All intervals are pointwise.
 
 Install Matplotlib into the local
 plotting environment. The [figure script](../examples/franka_fast/figures.py)
