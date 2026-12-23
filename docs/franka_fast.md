@@ -148,7 +148,8 @@ probe scores. Simulated trials and task-related human scores live under
 Copy the Della `rollouts/` directory and both report CSV files into
 `work/policies/` in the local checkout. Install Matplotlib into the local
 plotting environment. The [figure script](../examples/franka_fast/figures.py)
-renders a four-page PDF and individual PNGs. The
+renders line plots as an eight-page PDF and individual PNGs. Each task
+has a page comparing single-task and multitask training across budgets. The
 [replay script](../examples/franka_fast/videos.py) needs the same assets and
 simulation environment as demonstration generation. It renders all three
 learned policies against one shared clock. The default seed is 10000, the
