@@ -142,8 +142,8 @@ class Planner:
                 return False
         return True
 
-    def endpoint(self, xyz, current, *, allowed_cube=None):
-        target = np.r_[[0.0, 1.0, 0.0, 0.0], xyz].astype(np.float32)
+    def endpoint(self, xyz, current, *, allowed_cube=None, wxyz=(0.0, 1.0, 0.0, 0.0)):
+        target = np.r_[np.asarray(wxyz), xyz].astype(np.float32)
         seeds = np.clip(HOME + self.seed_offsets, self.lower + 0.02, self.upper - 0.02)
         seeds[0] = current
         seeds[1] = HOME
