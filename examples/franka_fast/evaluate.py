@@ -47,7 +47,7 @@ def human(net, codec, directory, tasks):
     graph, params = nnx.split(net)
     rows = []
     for task in tasks:
-        for path in sorted(Path("work/human/episodes").glob(f"{task}-*.npz")):
+        for path in sorted(Path("work/human/matched").glob(f"{task}-*.npz")):
             with np.load(path) as f:
                 images, states, actions = f["images"], f["states"], f["actions"]
                 name = str(f["prompt"])

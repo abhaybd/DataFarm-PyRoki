@@ -98,3 +98,16 @@ def test_resample_bad_chunks_only(study):
     assert got[3][1] == 2 and np.all(got[3][0] == 5)
     assert got[6] == (None, 3)
     assert study.sample_chunks([], predict, decode) == {}
+
+
+def test_human_prompt_filter(study):
+    from droid import category
+
+    assert category("open the top drawer") == "open_drawer"
+    assert category("take the cup from the open drawer") is None
+    assert category("open the cabinet above the microwave") is None
+    assert category("open the microwave door") == "open_microwave"
+    assert category("hang the cup on the wooden rack") == "mug"
+    assert category("remove the cup from the dish rack") is None
+    assert category("put the cube in a bowl") == "bowl"
+    assert category("place the red block on the tray") == "block"

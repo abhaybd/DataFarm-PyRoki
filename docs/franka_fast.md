@@ -112,7 +112,7 @@ used by the planners differs from the OpenPI training environment.
    `sbatch --time=00:45:00 examples/franka_fast/train.sh --smoke`.
 
    ```sh
-   "$PY" examples/franka_fast/droid.py scan
+   "$PY" examples/franka_fast/droid.py scan --stop 2048
    "$PY" examples/franka_fast/droid.py extract
    bash examples/franka_fast/sweep.sh train
    ```
@@ -127,6 +127,15 @@ used by the planners differs from the OpenPI training environment.
    bash examples/franka_fast/sweep.sh eval "$training_job" "$indices"
    "$PY" examples/franka_fast/report.py
    ```
+
+The optional diagnostic uses `download.py --droid-probe` and
+`diagnose.py` on a GPU node. It decodes training labels and compares the
+two original checkpoints on identical observations. It does not change
+the training initialization. All 480 synthetic targets in this test decoded.
+On eight block observations the original base weights produced eight
+wrong-length outputs. The original DROID weights produced eight valid ones.
+Adding a blank second exterior image gave the same valid counts. These
+counts measure format compatibility before fine-tuning.
 
 Each policy has a directory `runs/<method>-<task or all>-<budget>/` with
 the exact training seed manifest, loss log, model parameters and human

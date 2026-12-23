@@ -1,5 +1,6 @@
 """Stage the exact π0-FAST checkpoint and tokenizers before offline Slurm jobs."""
 
+import argparse
 import base64
 import hashlib
 import json
@@ -44,7 +45,12 @@ def fetch(item):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--droid-probe", action="store_true")
+    args = parser.parse_args()
     base = json.loads(Path(__file__).with_name("base.json").read_text())
+    if args.droid_probe:
+        base.update(json.loads(Path(__file__).with_name("droid_probe.json").read_text()))
     items = [
         (key, f"https://storage.googleapis.com/openpi-assets/{key}?generation={gen}", digest)
         for key, (gen, digest) in base.items()
