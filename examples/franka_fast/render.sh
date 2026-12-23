@@ -12,7 +12,7 @@ methods=(ocbench datafarm tamp)
 tasks=(block bowl open_drawer open_microwave mug)
 idx=$SLURM_ARRAY_TASK_ID
 if [[ ${3:-} == --timing-pairs ]]; then
-    methods=(datafarm datafarm_fixed)
+    methods=(datafarm datafarm_tiptop)
     exec "$PY" -u examples/franka_fast/prepare.py "${methods[idx%2]}" "${tasks[idx/2]}" "$1" "$2" --timing-pairs
 fi
 "$PY" -u examples/franka_fast/prepare.py "${methods[idx%3]}" "${tasks[idx/3]}" "$1" "$2"

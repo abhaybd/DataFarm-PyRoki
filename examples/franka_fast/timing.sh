@@ -20,7 +20,7 @@ fi
 # Render disjoint ranges of at most ten episodes per CPU worker.
 for ((i=first; i<$1; i+=10)); do
     end=$((i+10 < $1 ? i+10 : $1))
-    render=$(sbatch --parsable --array=0-9 --job-name=fix-render "$here/render.sh" "$i" "$end" --timing-pairs)
+    render=$(sbatch --parsable --array=0-9 --job-name=tmg-render "$here/render.sh" "$i" "$end" --timing-pairs)
     echo "render $i $end $render"
     deps+=("$render")
 done
@@ -37,10 +37,10 @@ for group in multi single; do
     for root in "$PWD" "$droid"; do
         (
             cd "$root"
-            train=$(sbatch --parsable --job-name="fix-$group" --time="$limit" \
+            train=$(sbatch --parsable --job-name="tmg-$group" --time="$limit" \
                 --dependency="afterok:$dependency" --array="$indices" "$here/train.sh" --timing-pairs)
             echo "$root $group train $train"
-            eval_job=$(sbatch --parsable --job-name=fix-eval --dependency="aftercorr:$train" \
+            eval_job=$(sbatch --parsable --job-name=tmg-eval --dependency="aftercorr:$train" \
                 --array="$indices" "$here/evaluate.sh" --timing-pairs)
             echo "$root $group eval $eval_job"
         )
