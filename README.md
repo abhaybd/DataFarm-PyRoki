@@ -47,7 +47,8 @@ leg = solve_leg(
     ranked_ik(start_pose),
     ranked_ik(goal_pose),
     joint_map=joint_map,
-    source_dt=0.1,
+    source_dt=0.15,
+    timesteps=32,
 )
 
 # 3. Retime the path with the learned motion cost and joint motion limits.
@@ -259,6 +260,8 @@ NVIDIA research/evaluation license, described below.
 For fixed-duration motion, `sample_plan(steps)` joins legs, applies boundary easing
 and preserves gripper events/dwells. `interpolate_plan` and `validate_trajectory`
 provide interpolation and explicit motion-limit checks without a simulator.
+For a conventional baseline, [`time_parameterize_plan`](docs/integration.md#sampling-and-validating-a-complete-plan)
+sets each segment's duration from its peak joint velocities and accelerations.
 
 ```python
 from datafarm_pyroki import retime_trajectory_segment
@@ -344,7 +347,7 @@ This simulates a DROID-style Franka/Robotiq picking three cubes onto a flat disc
 and renders normal-speed videos with DataFarm off/on. Use `--datafarm` or
 `--no-datafarm` for individual runs. The flag switches posture-prior IK selection
 and whole-leg encoder costs. DATAFARM also uses learned trajectory segment retiming by default;
-use `--no-retime` to compare both modes on the fixed trajectory segment clock. Manipulation
+use `--no-retime` to apply joint-limit timing to both modes. Manipulation
 uses MuJoCo contact physics; output includes grasp/placement checks, trajectories and comparison
 metrics. See [docs/pick_place.md](docs/pick_place.md) for setup, controls and scope.
 

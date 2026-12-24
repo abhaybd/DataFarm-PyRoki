@@ -8,7 +8,8 @@ from pathlib import Path
 
 import mujoco
 import numpy as np
-from _pick_place_planning import SOURCE_DT, Planner
+from _franka_planning_config import ACCELERATION_CAP, VELOCITY_CAP, baseline_clock, leg_grid
+from _pick_place_planning import Planner
 from _pick_place_simulation import simulate
 from _pick_place_timing import make_timeline
 
@@ -83,6 +84,10 @@ def run(args, enabled, model, robot_path, *, plan_task):
             )
         if retimed and metadata.get("retiming_settings") != asdict(config):
             raise ValueError("Different retimer settings. Rerun without --reuse-plan")
+        if any(metadata.get(key) != value for key, value in leg_grid().items()):
+            raise ValueError("Different planning grid. Rerun without --reuse-plan")
+        if not retimed and metadata.get("baseline_clock") != baseline_clock():
+            raise ValueError("Different baseline timing. Rerun without --reuse-plan")
         events = metadata["events"]
     else:
         planner = Planner(
@@ -105,15 +110,13 @@ def run(args, enabled, model, robot_path, *, plan_task):
             "encoder_weight": args.encoder_weight if enabled else 0.0,
             "planning_wall_seconds": time.monotonic() - before,
             "retiming_wall_seconds": retime_seconds,
-            "source_dt": SOURCE_DT,
+            **leg_grid(),
             "free_space_constraints": "joint endpoints, joint/velocity limits and table clearance",
             "source_events": source_events,
-            "baseline_clock": {"boundary_ramp_fraction": 0.1, "learned_timing": False}
-            if not retimed
-            else None,
+            "baseline_clock": baseline_clock() if not retimed else None,
             "retiming_settings": asdict(config) if retimed else None,
-            "velocity_cap_rad_s": 2.0,
-            "acceleration_cap_rad_s2": 20.0,
+            "velocity_cap_rad_s": VELOCITY_CAP,
+            "acceleration_cap_rad_s2": ACCELERATION_CAP,
             "mujoco_version": mujoco.__version__,
             "model_revisions": {
                 name: {"repo_id": spec.repo_id, "revision": spec.revision, "sha256": spec.sha256}
@@ -133,8 +136,8 @@ def run(args, enabled, model, robot_path, *, plan_task):
         times,
         lower_limits=ranges[:, 0],
         upper_limits=ranges[:, 1],
-        velocity_limits=np.full(7, 2.0),
-        acceleration_limits=np.full(7, 20.0),
+        velocity_limits=np.full(7, VELOCITY_CAP),
+        acceleration_limits=np.full(7, ACCELERATION_CAP),
         rest_endpoints=not retimed,
         position_tolerance=0.002,
     )

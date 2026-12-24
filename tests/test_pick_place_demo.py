@@ -43,6 +43,40 @@ def test_reuse_rejects_outdated_metadata_with_regeneration_hint(runner, scene, t
     args = SimpleNamespace(output=tmp_path, retime=False, reuse_plan=True)
     with pytest.raises(ValueError, match="rerun without --reuse-plan"):
         runner.run(args, False, None, tmp_path / "robot.urdf", plan_task=None)
+    metadata = dict(
+        free_space_constraints="table clearance",
+        trajectory_segments=[],
+        waypoints_per_leg=20,
+        source_dt=0.10,
+    )
+    (output / "planning.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="Different planning grid"):
+        runner.run(args, False, None, tmp_path / "robot.urdf", plan_task=None)
+
+    metadata.update(
+        waypoints_per_leg=32, source_dt=0.15, baseline_clock={"boundary_ramp_fraction": 0.1}
+    )
+    (output / "planning.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="Different baseline timing"):
+        runner.run(args, False, None, tmp_path / "robot.urdf", plan_task=None)
+
+
+@pytest.mark.parametrize("datafarm", [True, False])
+def test_unlearned_clock_uses_joint_limits_for_execution(scene, datafarm):
+    from types import SimpleNamespace
+
+    from _pick_place_timing import make_timeline
+
+    from datafarm_pyroki import MotionLeg
+
+    # A unit cubic over the full path takes 0.75 s at 2 rad/s, rounded to 0.76 s.
+    leg = MotionLeg(np.stack([scene.HOME, scene.HOME + 1.0]), 4.65)
+    q, times, events, records, _ = make_timeline(
+        SimpleNamespace(datafarm=datafarm), [leg], retime=not datafarm
+    )
+    assert times[-1] == pytest.approx(0.76)
+    np.testing.assert_array_equal(q[[0, -1]], leg.positions)
+    assert events == records == []
 
 
 def test_mujoco_pyroki_kinematics_and_free_cubes(scene, tmp_path):
@@ -75,6 +109,7 @@ def test_pick_place_sequence_preserves_contacts_and_gripper_events(scene):
     from types import SimpleNamespace
 
     import pick_place
+    from _franka_planning_config import N_WAYPOINTS
 
     from datafarm_pyroki import GripperEvent, MotionLeg
 
@@ -82,7 +117,7 @@ def test_pick_place_sequence_preserves_contacts_and_gripper_events(scene):
 
     def leg(start, goal, label, *, allowed_cube=None, track_pose=False):
         contacts.append(track_pose)
-        return np.stack([start, goal])
+        return np.linspace(start, goal, N_WAYPOINTS)
 
     planner = SimpleNamespace(
         endpoint=lambda xyz, current, **kwargs: np.r_[xyz, np.zeros(4)],
@@ -91,7 +126,9 @@ def test_pick_place_sequence_preserves_contacts_and_gripper_events(scene):
         scratch=SimpleNamespace(qpos=np.zeros(21)),
     )
     steps = pick_place.plan_task(planner)
-    assert sum(isinstance(step, MotionLeg) for step in steps) == 19
+    legs = [step for step in steps if isinstance(step, MotionLeg)]
+    assert len(legs) == 19
+    assert all(len(leg.positions) == 32 and leg.dt == 0.15 for leg in legs)
     assert contacts == [False, True, True, False, True, True] * 3 + [False]
     events = [step for step in steps if isinstance(step, GripperEvent)]
     assert [event.command for event in events] == [

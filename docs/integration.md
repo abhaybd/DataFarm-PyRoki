@@ -57,8 +57,8 @@ solve = make_leg_solver(
     robot,
     encoder,
     joint_map=joint_map,
-    source_dt=0.1,
-    timesteps=20,
+    source_dt=0.15,
+    timesteps=32,
     rest_endpoints=False,
 )
 first = solve(q_start, q_middle)

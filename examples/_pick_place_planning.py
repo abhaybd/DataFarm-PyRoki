@@ -12,13 +12,11 @@ import mujoco
 import numpy as np
 import pyroki as pk
 import yourdfpy
+from _franka_planning_config import N_WAYPOINTS, SOURCE_DT
 from _pick_place_scene import HOME
 
 from datafarm_pyroki import JointMap, load_encoder, load_joint_prior, select_ik_solution
 from datafarm_pyroki.integration import make_ik_solver, make_leg_solver
-
-N_WAYPOINTS = 20
-SOURCE_DT = 0.10
 
 
 class Planner:

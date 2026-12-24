@@ -7,8 +7,8 @@ Add --compare to also run the baseline and save a side-by-side video.
 import json
 
 import numpy as np
+from _franka_planning_config import SOURCE_DT
 from _pick_place_demo import parse_args, run, validate_results
-from _pick_place_planning import SOURCE_DT
 from _pick_place_scene import (
     HOME,
     STARTS,

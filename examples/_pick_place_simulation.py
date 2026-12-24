@@ -33,9 +33,9 @@ def annotate(frame, *, enabled, retimed, clock, duration, phase, placed, width, 
     )
     detail = (
         "Posture NLL + motion cost"
-        + (" + trajectory segment retiming" if retimed else " · fixed trajectory segment clock")
+        + (" + trajectory segment retiming" if retimed else " · joint-limit timing")
         if enabled
-        else "Nearest feasible IK + PyRoki fixed-clock trajopt"
+        else "Nearest feasible IK + PyRoki + joint-limit timing"
     )
     draw.text((46, 45), detail, font=_font(15), fill=(174, 190, 210))
     draw.rectangle((0, height - 66, width, height), fill=(10, 17, 29, 235))

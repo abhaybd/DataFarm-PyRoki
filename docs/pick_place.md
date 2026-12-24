@@ -12,8 +12,8 @@ modules contain the [planner](../examples/_pick_place_planning.py),
 [CLI and saved-plan handling](../examples/_pick_place_demo.py).
 The planner uses the package's reusable `make_ik_solver` and `make_leg_solver`;
 only this scene's collision policy and contact/table costs stay in the example.
-Interpolation, fixed-clock sampling and limit checking use `interpolate_plan`,
-`sample_plan` and `validate_trajectory`. See [integration](integration.md) for these
+Interpolation, timing and limit checks use `interpolate_plan`,
+`time_parameterize_plan` and `validate_trajectory`. See [integration](integration.md) for these
 APIs. The shared [playback helper](../examples/_simulation.py) accepts explicit
 joint/actuator/body mappings and callbacks for gripper events, observations and
 frame annotations. Cube contact rules and success checks remain in this demo.
@@ -29,8 +29,8 @@ Run a single mode with `--datafarm` or `--no-datafarm`. `--compare` runs both an
 writes a synchronized, normal-speed split-screen video. The shorter run holds its
 last frame after finishing; neither run is sped up to match the other.
 Learned retiming is enabled by default for DATAFARM (`--retime`). Use `--no-retime`
-to give both modes the same fixed trajectory segment clock and isolate posture selection and
-geometric trajectory optimization. The baseline always uses the fixed clock.
+to apply the baseline's joint-limit timing algorithm to both modes. Differences
+in their paths can still produce different durations.
 
 The default output folder is `work/pick-place-comparison/`:
 
@@ -41,7 +41,7 @@ The default output folder is `work/pick-place-comparison/`:
   commanded trajectory, selected IK branches, optimization/retiming diagnostics,
   actual joint and cube histories, and final placement results.
 - `source_plan.npz`: each mode's smooth source trajectory before final timing
-  (baseline boundary ramps or DATAFARM retiming);
+  (baseline time scaling or DATAFARM retiming);
   its gripper timestamps are recorded as `source_events` in `planning.json`.
 - `scene.xml` and `robot.urdf`: the generated simulation and planning models.
 
@@ -59,7 +59,7 @@ The learned models use the package's pinned Hugging Face downloads and cache.
 | --- | --- | --- |
 | IK | Nearest feasible solution to the current configuration | Minimum posture-GMM NLL among feasible solutions |
 | Trajectory optimization | Fixed joint endpoints, smoothness, acceleration, joint/velocity limits and table clearance; TCP tracking only for contact legs | The same terms plus one frozen encoder residual spanning each whole leg |
-| Timing | Fixed source durations, continuous motion through leg joins; rest at gripper events and plan ends | Learned trajectory segment retiming by default; fixed clock with `--no-retime` |
+| Timing | Joint-limit time scaling between gripper events | Learned retiming by default, joint-limit timing with `--no-retime` |
 | Gripper/physics | Identical opening/closing commands, dwell lengths and contact model | Identical opening/closing commands, dwell lengths and contact model |
 
 The baseline loads the released models only to report comparable NLL/style scores.
@@ -84,13 +84,12 @@ reference is diagnostic only; `max_tracking_error_m` is null.
 Intermediate leg endpoints are position constraints, with no duplicated rest
 samples or per-leg minimum-jerk clock. Both modes interpolate a common type of
 C2 cubic joint curve through the source waypoints, with zero endpoint velocity
-only at gripper events and the plan ends. The baseline preserves the original
-trajectory segment duration (the sum of 1.9 s source legs) and samples this curve at 20 ms.
-Its fixed clock uses smooth speed ramps over the first/last 10% of each trajectory segment,
-with uniform cruise between them. These ramps only occur at gripper/plan
-boundaries; intermediate legs do not receive individual easing or holds.
-Geometry between source
-waypoints changes slightly; the physics replay checks unintended contacts.
+only at gripper events and the plan ends. Both planners use the upstream
+grid of 32 waypoints per leg at 0.15 s intervals. For execution, the baseline
+[scales each segment](integration.md#sampling-and-validating-a-complete-plan)
+according to the peak joint velocities and accelerations of the cubic.
+It samples at 20 ms and preserves the gripper holds. The physics replay
+checks unintended contacts.
 
 With `--retime`, DATAFARM uses the [JAX TiPToP retimer](retiming.md)
 for all seven gripper-delimited segments.
@@ -131,9 +130,8 @@ uv run --extra planning --extra simulation python examples/pick_place.py --compa
 uv run --extra planning --extra simulation python examples/pick_place.py --compare --reuse-plan
 ```
 
-Reuse requires the same retiming mode and optimizer settings. Regenerate older plans without `--reuse-plan`.
-Saved plan metadata uses `trajectory_segments`; regenerate older plans before
-using `--reuse-plan`.
+Reuse requires the same planning grid, retiming mode and optimizer settings.
+Regenerate older plans without `--reuse-plan`.
 
 `--output`, `--asset-cache`, `--fps`, `--width`, and `--height` configure local
 artifacts and rendering. On a headless Linux machine, use MuJoCo's supported EGL

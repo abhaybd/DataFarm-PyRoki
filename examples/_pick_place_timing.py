@@ -4,30 +4,34 @@ import time
 from dataclasses import asdict
 
 import numpy as np
+from _franka_planning_config import ACCELERATION_CAP, VELOCITY_CAP
 
 from datafarm_pyroki import (
     RetimeConfig,
     RetimedTrajectorySegment,
     interpolate_plan,
     retime_plan,
-    sample_plan,
+    time_parameterize_plan,
 )
 
 
 def make_timeline(planner, steps, *, retime=True, config=RetimeConfig()):
     before = time.monotonic()
+    limits = dict(
+        output_dt=0.02,
+        velocity_limits=np.full(7, VELOCITY_CAP),
+        acceleration_limits=np.full(7, ACCELERATION_CAP),
+    )
     if not planner.datafarm or not retime:
-        plan = sample_plan(steps)
+        plan = time_parameterize_plan(steps, **limits)
         events = [{"time": e.time, "command": e.event.command} for e in plan.events]
-        return plan.positions, plan.times, events, [], 0.0
+        return plan.positions, plan.times, events, [], time.monotonic() - before
     print("Retiming gripper-delimited trajectory segments with the frozen encoder…", flush=True)
     plan = retime_plan(
         planner.encoder,
         interpolate_plan(steps),
         joint_map=planner.mapping,
-        output_dt=0.02,
-        velocity_limits=np.full(7, 2.0),
-        acceleration_limits=np.full(7, 20.0),
+        **limits,
         config=config,
     )
     trajectory_segments = [
