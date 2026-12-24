@@ -385,8 +385,15 @@ each leg with 32 waypoints spaced 0.15 s apart (4.65 s before retiming).
 Raw TAMP now scales execution time between gripper events to respect
 the same 2 rad/s and 20 rad/s² limits as DATAFARM.
 See the [archived settings](docs/franka_timing.md#recovering-the-modified-retimer)
-to reproduce the earlier experiments. The [faithful DATAFARM rerun](docs/franka_faithful.md)
-reports the five open and manipulation tasks with the current planner and retimer.
+to reproduce the earlier experiments.
+
+The [faithful DATAFARM rerun](docs/franka_faithful.md) adds 48 fine-tunes
+and 1,600 policy trials with the current planner and retimer. At 100
+demonstrations per task, DROID single-task training achieved the lowest
+human action loss (3.073 nats per token) and passed 76/100 simulation
+trials. Base multitask training passed 78/100. The [line plots with 95%
+intervals](docs/results/franka_faithful/franka-fast-comparison.pdf)
+reuse the archived OCBench-style and fixed-time TAMP controls.
 
 ## Checkpoint provenance and reproduction
 
