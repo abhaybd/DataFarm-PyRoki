@@ -7,6 +7,7 @@ from typing import Callable, Sequence
 
 import jax
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 from .embodiment import JointMap
 from .encoder import MotionEncoder
@@ -17,7 +18,12 @@ from .retiming import (
     _limits,
     retime_trajectory_segment,
 )
-from .trajectory import TrajectoryValidationError, interpolate_trajectory, validate_trajectory
+from .trajectory import (
+    SampledTrajectory,
+    TrajectoryValidationError,
+    interpolate_trajectory,
+    validate_trajectory,
+)
 
 
 @dataclass(frozen=True)
@@ -155,6 +161,60 @@ def sample_plan(
     An event-only plan requires initial_position. Gripper commands/dwell durations
     are retained; zero-duration events do not introduce duplicate timestamps.
     """
+
+    def sample(segment):
+        return interpolate_trajectory(
+            segment.positions, segment.times, output_dt=output_dt, ease_boundaries=ease_boundaries
+        )
+
+    return _sample_plan(steps, sample, output_dt, initial_position)
+
+
+def time_parameterize_plan(
+    steps, *, velocity_limits, acceleration_limits, output_dt=0.02
+) -> PlanTimeline:
+    """Scale each clamped cubic between gripper events to its joint motion limits.
+
+    A single time scale per segment preserves the entire spline and its through
+    motion at leg joins. The most restrictive joint sets the duration, rounded
+    up to a whole number of controller intervals. Gripper dwells keep their
+    exact durations. Requires at least one motion leg.
+    """
+
+    def sample(segment):
+        q, t = segment.positions, segment.times
+        vmax = _limits(velocity_limits, q.shape[1], "velocity_limits")
+        amax = _limits(acceleration_limits, q.shape[1], "acceleration_limits")
+        spline = CubicSpline(t, q, bc_type="clamped")
+        v, a = spline(t, 1), spline(t, 2)
+
+        # Acceleration is linear on each knot interval. Velocity extrema
+        # occur at knots or where acceleration crosses zero. Integrating
+        # to a zero crossing adds the signed triangular area a_start * dt / 2.
+        delta = np.diff(a, axis=0)
+        fraction = np.divide(-a[:-1], delta, out=np.zeros_like(delta), where=delta != 0)
+        interior = (fraction > 0) & (fraction < 1)
+        offset = np.where(interior, fraction, 0.0) * np.diff(t)[:, None]
+        extremum = v[:-1] + 0.5 * a[:-1] * offset
+        peak_v = np.maximum(np.abs(v).max(axis=0), np.abs(extremum).max(axis=0))
+        peak_a = np.abs(a).max(axis=0)
+        scale = max(np.max(peak_v / vmax), np.sqrt(np.max(peak_a / amax)))
+        ticks = max(2, int(np.ceil(segment.duration * scale / output_dt)))
+        positions = spline(np.linspace(0, segment.duration, ticks + 1))
+        positions[0], positions[-1] = q[0], q[-1]
+        return SampledTrajectory(positions, np.arange(ticks + 1) * output_dt)
+
+    plan = _sample_plan(steps, sample, output_dt, None)
+    validate_trajectory(
+        plan.positions,
+        plan.times,
+        velocity_limits=velocity_limits,
+        acceleration_limits=acceleration_limits,
+    )
+    return plan
+
+
+def _sample_plan(steps, sample, output_dt, initial_position):
     grouped = group_trajectory_segments(steps)
     first = next((s for s in grouped if isinstance(s, TrajectorySegment)), None)
     if not np.isfinite(output_dt) or output_dt <= 0:
@@ -182,9 +242,7 @@ def sample_plan(
                 positions.extend([positions[-1].copy() for _ in range(count)])
                 elapsed += step.dwell_seconds
         else:
-            sampled = interpolate_trajectory(
-                step.positions, step.times, output_dt=output_dt, ease_boundaries=ease_boundaries
-            )
+            sampled = sample(step)
             times.extend(elapsed + sampled.times[1:])
             positions.extend(sampled.positions[1:])
             elapsed += sampled.times[-1]

@@ -34,6 +34,7 @@ from .trajectory_segments import (
     interpolate_plan,
     retime_plan,
     sample_plan,
+    time_parameterize_plan,
 )
 
 __all__ = [
@@ -44,6 +45,7 @@ __all__ = [
     "PlanTimeline",
     "interpolate_plan",
     "sample_plan",
+    "time_parameterize_plan",
     "MotionEncoder",
     "EncoderSpec",
     "JointMap",

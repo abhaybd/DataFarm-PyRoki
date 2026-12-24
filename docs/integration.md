@@ -104,6 +104,32 @@ boundary easing and stationary gripper dwells, returning a `PlanTimeline` with
 `positions`, `times` and timed `events`. The initial configuration comes from
 the first motion leg; an event-only plan requires an explicit `initial_position`.
 
+For timing based on joint limits, pass the original motion legs and gripper
+events directly to `time_parameterize_plan`. It returns the same `PlanTimeline`
+type and requires at least one leg.
+
+```python
+from datafarm_pyroki import time_parameterize_plan
+
+plan = time_parameterize_plan(
+    steps,
+    velocity_limits=velocity_limits,
+    acceleration_limits=acceleration_limits,
+    output_dt=0.02,
+)
+```
+
+Supply one positive velocity and acceleration limit per joint in robot order.
+The function fits a clamped cubic spline between successive gripper events.
+It checks peak absolute acceleration at every knot and peak absolute velocity
+at every knot and interior zero of acceleration. Stretching time by a factor
+`s` divides velocity by `s` and acceleration by `s²`. The largest of the
+velocity ratios and square roots of acceleration ratios sets the scale across
+all joints. Each segment can speed up or slow down independently. A tight
+corner can therefore slow the whole segment. The duration rounds up to a
+whole number of control intervals with a minimum of two. The function
+preserves exact dwell lengths and validates the stitched samples.
+
 `interpolate_trajectory` and `validate_trajectory` also operate on standalone joint
 arrays and explicit timestamps. Validation accepts joint-ordered position,
 velocity and acceleration limits and checks interval speeds as well as sampled
