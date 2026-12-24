@@ -103,6 +103,11 @@ def test_stitched_reversal_is_checked_even_if_individual_trajectory_segments_pas
         1.0,
     )
     backward = replace(forward, positions=q[::-1], velocities=-forward.velocities)
+    # The reported endpoint velocities are pinned after the actual derivatives
+    # are checked. Pinning them before differentiation creates artificial spikes.
+    straight = _stitch_plan([forward], np.array([2.0]), np.array([1.0]), output_dt=0.05)
+    np.testing.assert_array_equal(straight.velocities[:, 0], [0.0, 1.0, 0.0])
+    np.testing.assert_allclose(straight.accelerations, 0.0, atol=1e-12)
     with pytest.raises(RetimingError, match="junction"):
         _stitch_plan(
             [forward, GripperEvent("close"), backward],

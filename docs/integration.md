@@ -151,15 +151,7 @@ loads no TiPToP or cuRobo modules. It uses each encoder's sampling rate and join
 mapping, with limits on all robot coordinates. The encoder is fixed during Adam;
 only profile knots and duration change.
 
-Compared with the pinned implementation, smoothing defaults to zero and the
-original continuous polyline is retained separately from the 64 clock knots.
-Initial clock candidates are kept as feasible fallbacks, and final candidates
-are ranked by their emitted style, boundary and regularization objective. The
-default clock is monotone C2, with true easing into requested rest endpoints;
-profile variation, duration, acceleration and jerk penalties discourage uneven
-timing. These are explicit engineering priors added to the upstream style objective.
-Rest-end acceleration
-is recomputed after endpoint velocity pinning; the whole plan is checked across
-gripper junctions. Sampled targets use an explicit JAX PRNG key, rather than a
-hidden geometry-derived seed. These are explicit adaptations, not a bitwise port
-of the PyTorch optimizer. See [retiming.md](retiming.md).
+The defaults follow TiPToP's geometry fit, linear clock, optimizer and
+final ranking. The JAX API keeps explicit keys for optional target sampling,
+joint mapping and independent checks across gripper junctions.
+See [retiming.md](retiming.md) for the pinned source and parity tests.

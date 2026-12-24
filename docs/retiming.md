@@ -1,134 +1,117 @@
 # Trajectory segment retiming
 
-`retime_trajectory_segment` is a standalone JAX implementation of DATAFARM/TiPToP's
-timing stage. It follows the leg-wise PyRoki geometry optimization and does not
-modify PyRoki's optimization variables or train the encoder. Here, a trajectory
-segment groups consecutive motion legs between gripper events or plan boundaries.
+The [JAX implementation](../src/datafarm_pyroki/retiming.py) ports TiPToP's
+[encoder retimer](https://github.com/SamratSahoo/tiptop/blob/013c27a48389db70208f9edb696d137dd5137f02/tiptop/encoder_retiming.py)
+and [geometry fit](https://github.com/SamratSahoo/tiptop/blob/013c27a48389db70208f9edb696d137dd5137f02/tiptop/trajectory_blending.py).
+It runs after geometric planning with the same frozen motion encoder.
+The default configuration follows the [released DATAFARM task](https://github.com/SamratSahoo/DATAFARM/blob/fd403ea6eb16163261a13439fe9bbc10a980f50d/data_collection/configs/place_toys_on_plate.yaml).
 
-## Optimized quantities
+## Migrating from the modified retimer
 
-The clock has 64 uniformly spaced arc-fraction knots by default. The duration
-shares are `softmax(profile_rail * tanh(theta))`; cumulative shares give the
-normalized arrival times. A separate `span` parameter is total duration times
-the encoder's training rate. Batched Adam jointly optimizes the profile and span
-from 16 duration starts for 500 iterations. `RetimeConfig` controls these values.
+The [previous implementation](https://github.com/abhaybd/DataFarm-PyRoki/blob/788acacd362deacda878b7c29102ab3c66a9ff20/docs/retiming.md)
+used a quintic clock and added profile variation, profile deviation, duration,
+acceleration and jerk penalties. The current optimizer drops those five terms
+and ranks only the final iterate of each start. Remove the corresponding
+weight arguments, `clock_interpolation` and `regularization_rate_hz` from
+`RetimeConfig`. Results no longer contain `regularization_cost` or `motion_cost`.
+`path_positions` now contains the resampled knots. The default smoothing
+changed from zero to 0.0003. The three-cube demo now uses the plan API's
+0.07 rad/s gripper boundary target in place of its previous zero override.
+Regenerate saved plans before comparing motion or scores.
 
-Score candidates on `arange(n_frames) / model_rate` using the actual trained
-sampling rate. Increasing span spreads the same path over more frames. The soft
-mask `clip(span - frame_index, 0, 1)` gives a differentiable effective length;
-`encode(..., padding_exact=True)` avoids bias leakage from padded convolutions.
-Holding frame count fixed while changing the filter's physical sampling rate
-would be a different objective and is not used here.
+## Path and clock
 
-The objective is squared latent Mahalanobis distance plus boundary, clock and
-duration terms. The defaults add:
+A segment joins consecutive motion legs between gripper actions or plan
+boundaries. Drop consecutive waypoints within 0.0001 joint-space distance
+of the last retained point, preserving both exact ends. A segment needs at
+least three remaining points. Parameterize by cumulative chord length.
+Fit a smoothing spline per joint with smoothing 0.0003. For fewer than
+six points or an ill-conditioned fit, use a natural cubic. Evaluate the
+splines at 64 equally spaced chord-length knots and pin the endpoints.
 
-- `boundary_weight * sum((boundary_speed - target_speed)^2)` (weight 50).
-- `profile_smoothness_weight * mean(((knots-2) * diff(log(time_shares)))^2)`
-  (weight 0.1), discouraging abrupt changes in local speed.
-- `profile_deviation_weight * var(log(time_shares))` (weight 0.5), discouraging
-  large speed excursions away from a uniform arc-length clock.
-- `duration_weight * duration / original_duration` (weight 2), charging for time.
-- `acceleration_weight * mean(acceleration^2)` (weight 0.1) and
-  `jerk_weight * mean(jerk^2)` (weight 0.01), over every robot coordinate. The
-  optimizer evaluates finite differences on a fixed 50 Hz physical grid,
-  independent of the encoder's training rate, masking stencils beyond the end.
-  Final ranking evaluates the derivatives of the emitted positions at their
-  actual timestep. The weights have units appropriate to the robot coordinates;
-  adjust them for other joint units and task scales.
+The optimizer and emitter both interpolate linearly between these knots.
+Even zero smoothing can alter the original path because the spline is
+resampled. Recheck collisions, attachments and task constraints after
+retiming. The optimizer leaves the knot positions fixed.
 
-These are explicit engineering priors added to the learned style objective, not
-learned DATAFARM parameters. They prevent style-only optimization from freely
-introducing slow sections or rapid speed fluctuations. The same terms participate
-in optimization and final emitted-candidate ranking; `regularization_cost` reports
-their sum, with `motion_cost` reporting the acceleration/jerk portion. Tune the
-weights to the application; lower style cost alone is not a
-motion-quality guarantee.
+The clock uses cumulative shares of `softmax(tanh(theta))` as normalized
+arrival times. A separate parameter `span` is duration in encoder frame
+intervals. Duration normally ranges from 0.2 to 2 times the source
+duration, bounded by 0.8 and 20 seconds. When the computed upper bound
+is at or below the lower bound, TiPToP sets it to 1.5 times the lower
+bound. Explicit `duration_bounds` override this rule.
 
-Boundary speed is measured one
-model-rate frame inside each requested end, over the encoder-mapped coordinates.
-Positive boundary targets are soft. With the default `clock_interpolation="quintic"`,
-zero requests zero clock speed and acceleration at that endpoint, so the sampled
-positions themselves ease into rest. Emitted endpoint velocity is also pinned to zero.
-Boundary targets are caller/configuration values, not learned gripper inputs.
+## Optimization and selection
 
-The default latent target is the reference mean. An explicit `target_latent` or
-JAX PRNG `key` can select a different target. A key draws one reference-Gaussian
-target per trajectory segment, shared by all starts and candidate ranking; there is no global
-random state. `retime_plan` splits a supplied key across its trajectory segments.
+Batched Adam starts at 16 logarithmically spaced interior durations with
+uniform profiles. It takes 500 steps with profile learning rate 0.08
+and span learning rate 0.0375 times the allowed span range. Project span
+back into its bounds after each update. The default score uses the
+reference Gaussian mean as the target.
 
-## Geometry and emission
+- Sample at the encoder rate (15 Hz for DROID), using frame index divided
+  by span as clock input. Apply the soft prefix mask
+  `clip(span - frame_index, 0, 1)` with padding-aware encoder inference.
+- Minimize squared latent Mahalanobis distance plus 50 times summed
+  squared errors for positive boundary speed targets. Measure speed one
+  encoder frame inside each end, over the encoder-mapped coordinates.
+- Emit the final iterate from each start at approximately `output_dt`.
+  Reject candidates that exceed joint velocity or acceleration caps
+  or fail an optional `trajectory_validator(positions, times)`.
+- Resample each surviving emitted motion at the model rate. Choose the
+  lowest unweighted emitted Mahalanobis score. Both `style_cost` and
+  `objective` report this score. The separate `boundary_cost` is diagnostic.
+  If no candidate passes, raise `RetimingError`.
 
-The clock uses monotone quintic interpolation from normalized time to path
-progress. Shared knot slopes and zero knot second derivatives make it C2;
-bounded Bezier control points prevent backward motion and endpoint overshoot.
-The optimizer and emitter evaluate the same clock. For comparison with the
-earlier linear-clock implementation, select `clock_interpolation="linear"` and
-set all five regularization weights to zero. Adam's default profile and
-duration learning rates are now 0.02 and 0.005 of the allowed span range.
+The selected segment has uniform timestamps and actual timestep
+`duration / (samples - 1)`. Velocity and acceleration use finite
+differences of sampled positions. A zero speed target pins the reported
+endpoint velocity after checking derivatives. It does not impose easing
+on the position samples. `source_times` allows nonuniform input timestamps
+for the original motion score.
 
-The clock and geometric path are represented separately. With `smoothing=0`, the
-continuous path retains all original polyline corners, independent of clock-knot
-count. Coincident consecutive points are removed for arc-length parameterization.
-With explicit positive smoothing, SciPy fits a smoothed curve first; endpoints
-are pinned and the result requires renewed geometric feasibility validation.
+## Plan integration
 
-The optimized curve is sampled at approximately `output_dt`. The returned trajectory segment
-has uniform timestamps, actual `dt = duration/(samples-1)`, exact original endpoint
-positions, velocity and acceleration arrays, chosen target and diagnostic costs.
-`source_times` preserves a nonuniform original clock for baseline scoring; if
-omitted, source points are assumed uniform over `original_duration`.
+`retime_plan` groups motion legs, uses a soft 0.07 rad/s target next to
+gripper events and requests zero velocity at absolute plan endpoints.
+Gripper payloads, identifiers, order and dwell durations are preserved.
+There is no episode length matching. `plan.events` holds the resulting
+timestamps. The caller controls execution.
 
-Motion limits are vectors in **robot coordinate order**, including joints outside
-the encoder mapping. Check interval speeds and sampled velocities, pin rest-end
-velocities to zero, then recompute and check accelerations. Initial clocks remain
-candidate fallbacks; final selection uses emitted style, boundary and regularization cost,
-rather than only the optimizer's padded score. If no candidate meets limits and
-the optional validator, raise `RetimingError`.
+The port supports explicit joint maps, model-specific rates and joint
+counts, and caps in robot coordinate order. For optional alternate
+targets, pass either a fixed `target_latent` to the segment API or a JAX
+PRNG `key`. The key draws one Gaussian target per segment, shared by all
+starts and the ranking pass. The default mean target needs no key.
 
-A continuous polyline sampled into a controller trajectory is still a geometric
-approximation between samples. `trajectory_validator(positions, times)` is the
-hook for collision, attachment, contact and controller-specific checks; the
-motion-limit checks do not establish those conditions. The function does not
-execute a robot. Source and output units must match your model and robot limits.
+The whole-plan wrapper retains a separate validation pass. It recomputes
+derivatives on the stitched timeline, checks interval speeds, and checks
+limits across holds and reversals before pinning reported endpoint
+velocities. These checks cover the sampled timeline only. They do not
+model starting from rest before it or stopping after it. A validator receives local segment
+times for candidate checks and absolute plan times for the final check.
+The library never silently substitutes an unretimed segment.
 
-## Gripper-delimited plans
+## Checking against TiPToP
 
-`group_trajectory_segments` merges consecutive `MotionLeg` steps and leaves every
-`GripperEvent` object unchanged. It preserves each leg's dt in the merged source
-clock, rejects discontinuous endpoints (also across gripper actions), and never
-silently assumes the first seven columns are a robot's arm.
+The tests compare the loss and its clock and span gradients with PyTorch.
+An optional test also runs the pinned TiPToP optimizer using the converted
+checkpoint, comparing the emitted path, timestep and score after two Adam
+steps. Floating-point differences can grow over many iterations and
+change the winning start. Production inference and retiming require
+neither PyTorch nor TiPToP.
 
-`retime_plan` retimes the groups, applies the configured small speed target at
-gripper-adjacent ends, and requests rest at absolute plan ends. It preserves
-commands, gripper identifiers, order and stationary `dwell_seconds`. A dwell is
-not an optimization variable. `plan.events` attaches the resulting absolute local
-timestamps; execution remains the caller's responsibility.
+For the optional comparison, download just the two reference modules.
+The [test adapter](../tests/reference/tiptop.py) checks their pinned hashes
+and supplies a CPU scorer using the converted checkpoint.
 
-The returned full motion includes dwell samples. Velocities/accelerations are
-recomputed on its possibly nonuniform timestamps and validated across joins,
-including gripper reversals and transitions into/out of holds. If a stitched
-junction violates limits, the whole plan raises instead of returning independently
-feasible but jointly invalid trajectory segments. Adjust boundary targets, source geometry or
-duration/limit settings and retry. The optional validator sees both local candidate
-trajectory segments and the final absolute local plan timeline.
-
-## Deliberate adaptations from the pinned upstream code
-
-- Generic model identity/rate/dimensions and explicit joint mappings.
-- An exact original polyline when smoothing is disabled; clock resolution does
-  not replace path corners.
-- Initial feasible-clock fallbacks and ranking by the complete emitted objective.
-- Recomputed acceleration after rest pinning, and full-plan junction checks.
-- Explicit PRNG keys for sampled targets rather than geometry-hashed random seeds.
-- C2 monotone clock interpolation, real endpoint easing and explicit clock/duration priors.
-
-A smooth clock cannot make an exact sharp geometric corner smooth at nonzero
-speed. Supply a smooth, validated path if through-motion is needed. The pick/place
-example constructs the same cubic joint path through intermediate waypoints for
-both modes, clamped to rest at gripper boundaries, before applying optional
-learned retiming. The library still preserves caller geometry by default.
-
-The fixed-rate timing objective and its profile/duration gradients are compared
-against a PyTorch reference in tests. Adam trajectories need not be bitwise equal
-between frameworks. These tests verify numerical machinery, not physical behavior.
+```sh
+rev=013c27a48389db70208f9edb696d137dd5137f02
+mkdir -p work/timing-src/tiptop
+for module in encoder_retiming trajectory_blending
+do
+  curl -fsSL "https://raw.githubusercontent.com/SamratSahoo/tiptop/$rev/tiptop/$module.py" \
+    -o "work/timing-src/tiptop/$module.py"
+done
+PYTHONPATH=tests:work/timing-src uv run --frozen pytest tests/test_retiming.py
+```

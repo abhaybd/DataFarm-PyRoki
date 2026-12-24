@@ -92,22 +92,16 @@ boundaries; intermediate legs do not receive individual easing or holds.
 Geometry between source
 waypoints changes slightly; the physics replay checks unintended contacts.
 
-With `--retime`, DataFarm mode retimes seven gripper-delimited trajectory segments with 16 clock
-knots, eight starts and 250 Adam iterations. `--retime-starts` and
-`--retime-iterations` change these settings. Timing uses a fixed geometric path,
-zero boundary-speed targets for grasps/releases, and checks commanded velocities,
-accelerations and stitched junctions. The demo's retiming caps are 2 rad/s and
-20 rad/s² per arm coordinate, with duration bounds from 0.7× to 3× the original
-trajectory segment, clipped by the retimer's overall duration range. These are simulation
-settings. `--encoder-weight` changes the whole-leg learned-cost weight (default 0.3).
-The clock is a monotone C2 quintic with genuine easing at rest boundaries. Explicit
-penalties discourage adjacent clock-rate fluctuations (weight 0.1), large departures
-from uniform arc speed (0.5), and excess duration (2 times duration/source duration).
-Direct mean squared acceleration (0.1) and jerk (0.01) penalties also account for
-bends in the joint path; smooth clock rates alone cannot remove that roughness.
-These additions trade some learned style score for smoother, more efficient timing;
-they are configurable through `RetimeConfig` and recorded with each segment.
-See [retiming](retiming.md) for the complete objective and geometry limitations.
+With `--retime`, DATAFARM uses the [JAX TiPToP retimer](retiming.md)
+for all seven gripper-delimited segments.
+The defaults are 64 knots, 16 starts and 500 Adam iterations.
+`--retime-starts` and `--retime-iterations` override the search budget.
+The retimer smooths the path with a spline penalty of 0.0003 and targets
+0.07 rad/s next to gripper events. Typical duration bounds are 0.2–2×
+the input duration within 0.8–20 s. The simulation caps are 2 rad/s
+and 20 rad/s² per arm coordinate. The demo checks the stitched motion
+before simulation. `--encoder-weight` sets the whole-leg learned cost
+weight (default 0.3) during geometric planning.
 
 ## Actual manipulation and validation
 
@@ -137,7 +131,7 @@ uv run --extra planning --extra simulation python examples/pick_place.py --compa
 uv run --extra planning --extra simulation python examples/pick_place.py --compare --reuse-plan
 ```
 
-When reusing plans, keep `--retime`/`--no-retime` consistent with the saved run.
+Reuse requires the same retiming mode and optimizer settings. Regenerate older plans without `--reuse-plan`.
 Saved plan metadata uses `trajectory_segments`; regenerate older plans before
 using `--reuse-plan`.
 

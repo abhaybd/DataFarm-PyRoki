@@ -131,3 +131,22 @@ def test_video_encoding_after_jax_and_comparison_holds_final_frame(tmp_path):
     assert iio.immeta(tmp_path / "comparison.mp4", plugin="pyav")["fps"] == 10
     np.testing.assert_allclose(frames[:, :, :32].mean(axis=(1, 2, 3)), [30, 60, 60, 60], atol=4)
     np.testing.assert_allclose(frames[:, :, 32:].mean(axis=(1, 2, 3)), [100, 130, 160, 190], atol=4)
+
+
+def test_pick_place_rejects_old_retiming_settings(runner, scene, tmp_path, monkeypatch):
+    import json
+
+    monkeypatch.setattr("sys.argv", ["pick_place", "--output", str(tmp_path), "--reuse-plan"])
+    args = runner.parse_args("test")
+    assert (args.retime_starts, args.retime_iterations) == (16, 500)
+    output = tmp_path / "datafarm"
+    output.mkdir()
+    np.savez(output / "plan.npz", positions=[scene.HOME, scene.HOME], times=[0.0, 1.0])
+    metadata = dict(
+        free_space_constraints="table",
+        trajectory_segments=[{}],
+        retiming_settings=dict(clock_knots=16, starts=8, iterations=250),
+    )
+    (output / "planning.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="without --reuse-plan"):
+        runner.run(args, True, None, tmp_path / "robot.urdf", plan_task=None)

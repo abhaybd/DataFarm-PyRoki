@@ -220,16 +220,22 @@ def _stitch_plan(steps, velocity_limits, acceleration_limits, *, output_dt):
     t = np.concatenate(t_chunks)
     if np.any(np.diff(t) <= 0):
         raise ValueError("Stitched timestamps must be strictly increasing")
-    # Include reversals/holds at gripper boundaries in the full-signal check.
+    # Check the emitted position derivatives across real holds and reversals.
+    # Like TiPToP, pin reported rest velocities only after computing acceleration.
     try:
         velocity, acceleration = validate_trajectory(
-            q, t, velocity_limits=velocity_limits, acceleration_limits=acceleration_limits
+            q,
+            t,
+            velocity_limits=velocity_limits,
+            acceleration_limits=acceleration_limits,
+            rest_endpoints=False,
         )
     except TrajectoryValidationError as error:
         raise RetimingError(
             "Stitched motion exceeds limits, including at a trajectory segment/gripper junction; "
             "reduce boundary speed or change the duration/limit settings"
         ) from error
+    velocity[[0, -1]] = 0.0
     return RetimedPlan(tuple(steps), tuple(events), q, t, velocity, acceleration)
 
 

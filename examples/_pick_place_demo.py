@@ -3,6 +3,7 @@
 import argparse
 import json
 import time
+from dataclasses import asdict
 from pathlib import Path
 
 import mujoco
@@ -11,7 +12,7 @@ from _pick_place_planning import SOURCE_DT, Planner
 from _pick_place_simulation import simulate
 from _pick_place_timing import make_timeline
 
-from datafarm_pyroki import sample_plan, validate_trajectory
+from datafarm_pyroki import RetimeConfig, sample_plan, validate_trajectory
 from datafarm_pyroki.assets import MODEL_ASSETS
 
 
@@ -33,8 +34,8 @@ def parse_args(description):
         default=True,
         help="Enable learned trajectory segment retiming with DATAFARM (default: enabled)",
     )
-    p.add_argument("--retime-iterations", type=int, default=250)
-    p.add_argument("--retime-starts", type=int, default=8)
+    p.add_argument("--retime-iterations", type=int, default=RetimeConfig.iterations)
+    p.add_argument("--retime-starts", type=int, default=RetimeConfig.starts)
     p.add_argument(
         "--reuse-plan", action="store_true", help="Render/simulate previously saved plans"
     )
@@ -60,6 +61,11 @@ def parse_args(description):
 
 def run(args, enabled, model, robot_path, *, plan_task):
     retimed = enabled and args.retime
+    config = (
+        RetimeConfig(starts=args.retime_starts, iterations=args.retime_iterations)
+        if retimed
+        else None
+    )
     name = "datafarm" if enabled else "baseline"
     output = args.output / name
     output.mkdir(parents=True, exist_ok=True)
@@ -75,6 +81,8 @@ def run(args, enabled, model, robot_path, *, plan_task):
             raise ValueError(
                 "Saved plan uses different retiming settings; rerun without --reuse-plan"
             )
+        if retimed and metadata.get("retiming_settings") != asdict(config):
+            raise ValueError("Different retimer settings. Rerun without --reuse-plan")
         events = metadata["events"]
     else:
         planner = Planner(
@@ -87,7 +95,9 @@ def run(args, enabled, model, robot_path, *, plan_task):
         np.savez_compressed(
             output / "source_plan.npz", positions=source.positions, times=source.times
         )
-        q, times, events, trajectory_segments, retime_seconds = make_timeline(planner, steps, args)
+        q, times, events, trajectory_segments, retime_seconds = make_timeline(
+            planner, steps, retime=retimed, config=config
+        )
         metadata = {
             "datafarm": enabled,
             "retiming_enabled": retimed,
@@ -101,15 +111,9 @@ def run(args, enabled, model, robot_path, *, plan_task):
             "baseline_clock": {"boundary_ramp_fraction": 0.1, "learned_timing": False}
             if not retimed
             else None,
-            "retiming_settings": {
-                "clock_knots": 16,
-                "starts": args.retime_starts,
-                "iterations": args.retime_iterations,
-                "velocity_cap_rad_s": 2.0,
-                "acceleration_cap_rad_s2": 20.0,
-            }
-            if retimed
-            else None,
+            "retiming_settings": asdict(config) if retimed else None,
+            "velocity_cap_rad_s": 2.0,
+            "acceleration_cap_rad_s2": 20.0,
             "mujoco_version": mujoco.__version__,
             "model_revisions": {
                 name: {"repo_id": spec.repo_id, "revision": spec.revision, "sha256": spec.sha256}
@@ -131,6 +135,7 @@ def run(args, enabled, model, robot_path, *, plan_task):
         upper_limits=ranges[:, 1],
         velocity_limits=np.full(7, 2.0),
         acceleration_limits=np.full(7, 20.0),
+        rest_endpoints=not retimed,
         position_tolerance=0.002,
     )
     metrics = simulate(

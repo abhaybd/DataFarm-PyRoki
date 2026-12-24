@@ -63,7 +63,7 @@ trajectory = retime_trajectory_segment(
 ```
 
 `trajectory.positions`, `.velocities`, `.accelerations` and `.times` contain the
-retimed motion, starting and ending at rest. If URDF joint names differ from the
+retimed motion. The reported endpoint velocities default to zero. If URDF joint names differ from the
 encoder's, pass `aliases=` to `JointMap.from_names`. For scene collision checks,
 pass `feasibility=collision_free` to `ik` and `robot_coll`/`world_coll` to
 `solve_leg`. See [planning utilities](docs/integration.md) for setup and options,
@@ -281,9 +281,9 @@ This optimizes duration and speed-profile shape on a fixed geometric curve,
 scoring at the model's training rate with differentiable duration masks. Defaults
 are 64 clock knots, 16 simultaneous starts and 500 Adam steps. Motion limits apply
 to every robot coordinate, including coordinates outside the encoder mapping.
-The default monotone C2 clock and explicit profile, duration, acceleration and
-jerk penalties regularize the learned style objective. See [retiming settings](docs/retiming.md)
-for weights, units and geometry requirements.
+The JAX port follows TiPToP's piecewise linear clock. Adam optimizes the
+encoder score and boundary speed term. Final feasible candidates are ranked
+by emitted encoder score alone. See [retiming settings](docs/retiming.md).
 Returned `dt` is the actual uniform timestep, approximately `output_dt`.
 
 For a plan with several legs and gripper actions, let the helper form the trajectory segments:
@@ -314,8 +314,8 @@ The helper preserves event payloads, identity, order and requested dwell lengths
 Boundary speeds are configurable soft targets, not predicted from gripper inputs.
 A failed motion-limit or validation check raises `RetimingError`. An optional
 `trajectory_validator(positions, times)` checks application-specific feasibility.
-Geometry smoothing is off by default; enabling it needs renewed collision/task
-validation. See [docs/retiming.md](docs/retiming.md) for clock, boundary and output
+The default spline smoothing (0.0003) and knot resampling can change
+the path. Recheck collision and task feasibility after retiming. See [docs/retiming.md](docs/retiming.md) for clock, boundary and output
 conventions. `examples/retime_motion.py` retimes saved motion arrays without robot
 execution. Retiming and IK ranking do not require the planning extra or PyTorch.
 
