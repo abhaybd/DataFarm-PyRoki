@@ -377,9 +377,11 @@ human action scores and fresh closed-loop evaluations. The
 [per-task line plots](docs/results/franka_fast/franka-fast-comparison.pdf)
 cover both base and DROID initialization across 144 models and 4,800 trials.
 
-The [DATAFARM retiming ablation](docs/franka_timing.md) compares the
-modified retimer and TiPToP on shared geometric plans. Both use learned
-retiming and retain their natural durations.
+The results above used the previous modified retimer. The
+[retiming ablation](docs/franka_timing.md) compares it with upstream
+TiPToP on shared plans. New DATAFARM runs use the JAX port of TiPToP
+with natural demonstration durations. See the [archived settings](docs/franka_timing.md#recovering-the-modified-retimer)
+to reproduce the earlier experiments.
 
 ## Checkpoint provenance and reproduction
 

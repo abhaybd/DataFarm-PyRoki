@@ -1,5 +1,11 @@
 # Franka demonstration benchmark
 
+> **Historical results.** These measurements used the modified retimer.
+> For exact reproduction use the [archived checkout](franka_timing.md#recovering-the-modified-retimer).
+> Current DATAFARM runs use the [JAX TiPToP port](retiming.md). Generate
+> new trials under `work/franka-tiptop` and use `work/fast-v2` for rendered
+> training data. Earlier retimed trajectories cannot be mixed into new runs.
+
 This experiment measures whether a motion generator can execute a task in MuJoCo.
 The learned inputs are the frozen DROID Franka posture GMM and motion encoder
 [pinned by the package](../src/datafarm_pyroki/assets.py). All three planners
@@ -104,7 +110,7 @@ task or method subsets into one folder. Warm the asset cache first.
 JAX compiles the IK, trajectory and timing solvers on CPU. A persistent
 `JAX_COMPILATION_CACHE_DIR` can help across processes.
 
-- `run` writes each trial under `work/franka-assets/<task>/<seed>/<method>/`.
+- `run` writes each trial under `work/franka-tiptop/<task>/<seed>/<method>/`.
   `trajectory.npz` includes simulator states (`qpos`, initial plus one per
   command), eight actuator targets (`ctrl`) and the 20 ms command interval
   (`dt`). `result.json` records the outcome, rejection, retry indices, gate
@@ -158,9 +164,10 @@ intermediate poses along the hinge arc. The heuristic allows extra time for
 wrist rotation on entry and exit and for each 0.25 rad hinge segment.
 
 **Raw TAMP** uses the example's nearest feasible IK and fixed-clock PyRoki
-trajectory optimization. **DATAFARM** uses GMM ranking, a whole-leg encoder
-cost of weight 0.3, and learned retiming with 16 knots, three starts and
-50 optimizer iterations per segment to bound CPU cost. Both use 24 IK seeds,
+trajectory optimization. **DATAFARM** uses GMM ranking and a whole-leg encoder
+cost of weight 0.3. The archived trials used 16 retiming knots, three starts and
+50 iterations per segment. Current defaults are 64 knots, 16 starts and
+500 iterations. Both use 24 IK seeds,
 20 waypoints per leg at 0.1 s, and 0.7/0.55 s close/open dwells.
 Both follow the same [task sequence](../examples/_franka_planning.py) and
 use a 0.04 rad joint limit margin when choosing drawer IK solutions.

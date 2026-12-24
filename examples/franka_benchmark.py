@@ -11,11 +11,12 @@ from _franka_rollout import Episode, RejectedRollout
 from _franka_tasks import TASKS, Task
 from _pick_place_scene import fetch_assets
 
+RETIMER = "tiptop-013c27a4-jax"
+DEFAULT_OUTPUT = Path("work/franka-tiptop")
 METHODS = ("ocbench", "datafarm", "tamp")
-TIPTOP = "datafarm_tiptop"
 
 
-def run_trial(output, task, seed, method, model, planners, *, shared=None):
+def run_trial(output, task, seed, method, model, planners):
     task_name = task.name
     directory = output / task_name / str(seed) / method
     directory.mkdir(parents=True, exist_ok=True)
@@ -25,20 +26,17 @@ def run_trial(output, task, seed, method, model, planners, *, shared=None):
     episode = Episode(task, model)
     rejection = None
     info = {}
-    key = "datafarm" if method == TIPTOP else method
-    if method != "ocbench" and key not in planners:
+    if method != "ocbench" and method not in planners:
         from _franka_planning import TaskPlanner
 
-        planners[key] = TaskPlanner(model, episode.data, directory, key == "datafarm")
+        planners[method] = TaskPlanner(model, episode.data, directory, method == "datafarm")
     try:
         if method == "ocbench":
             rng = np.random.default_rng([seed, TASKS.index(task_name), 42])
             episode.ocbench(rng)
         else:
-            planner = planners[key]
-            commands, timing = planner.plan(
-                task, model, episode.data, tiptop=method == TIPTOP, shared=shared
-            )
+            planner = planners[method]
+            commands, timing = planner.plan(task, model, episode.data)
             info = dict(ik=planner.ik_records, legs=planner.leg_records, timing=timing)
             for action in commands:
                 episode.step(action)
@@ -55,6 +53,8 @@ def run_trial(output, task, seed, method, model, planners, *, shared=None):
         goal=task.goal.tolist(),
         yaw=task.yaw,
     )
+    if method == "datafarm":
+        result["retimer"] = RETIMER
     if info:
         (directory / "planning.json").write_text(json.dumps(info, indent=2))
     path.write_text(json.dumps(result, indent=2))
@@ -70,39 +70,22 @@ def run_trial(output, task, seed, method, model, planners, *, shared=None):
     return result
 
 
-def run_scene(output, task, seed, methods, model, planners):
-    shared = {} if TIPTOP in methods and "datafarm" in methods else None
-    rows = {}
-    for method in methods:
-        rows[method] = run_trial(
-            output,
-            task,
-            seed,
-            method,
-            model,
-            planners,
-            shared=shared if method in (TIPTOP, "datafarm") else None,
-        )
-    if shared is not None and "steps" in shared:
-        np.savez_compressed(
-            output / task.name / str(seed) / "geometry.npz",
-            **{s.label: s.positions for s in shared["steps"] if hasattr(s, "positions")},
-        )
-    return rows
-
-
 def evaluate(args):
     assets = fetch_assets(args.asset_cache)
     planners = {}
     for name in args.tasks:
         for seed in range(args.start, args.start + args.trials):
             task = Task.sample(name, seed)
-            run_scene(args.output, task, seed, args.methods, task.model(assets), planners)
+            model = task.model(assets)
+            for method in args.methods:
+                run_trial(args.output, task, seed, method, model, planners)
 
 
 def read_result(root, name, seed, method):
     row = json.loads((root / name / str(seed) / method / "result.json").read_text())
     task = Task.sample(name, seed)
+    if method == "datafarm" and row.get("retimer") != RETIMER:
+        raise ValueError("Different DATAFARM retimer. Generate a fresh dataset with --output.")
     if (
         row.get("assets") != VERSION
         or (row["task"], row["seed"], row["method"]) != (name, seed, method)
@@ -118,36 +101,27 @@ def demos(args):
     """Select the first N successes. Only generate additional episodes if needed."""
     planners = {}
     manifest = []
-    groups = [(method,) for method in args.methods]
-    if "datafarm" in args.methods and TIPTOP in args.methods:
-        groups = [(TIPTOP, "datafarm"), *(g for g in groups if g[0] not in (TIPTOP, "datafarm"))]
     for name in args.tasks:
-        for group in groups:
+        for method in args.methods:
             successes = 0
             for seed in range(args.start, args.start + args.max_attempts):
-                scene = args.output / name / str(seed)
-                if any((scene / method / "result.json").exists() for method in group):
-                    rows = {
-                        method: read_result(args.output, name, seed, method) for method in group
-                    }
+                folder = Path(name) / str(seed) / method
+                if (args.output / folder / "result.json").exists():
+                    row = read_result(args.output, name, seed, method)
                 else:
                     task = Task.sample(name, seed)
                     model = task.model(fetch_assets(args.asset_cache))
-                    rows = run_scene(args.output, task, seed, group, model, planners)
-                if not all(row["success"] for row in rows.values()):
-                    continue
-                if len(group) > 1 and not (scene / "geometry.npz").exists():
-                    raise ValueError(f"Need a shared path for paired demos at {scene}")
-                for method in group:
-                    path = Path(name) / str(seed) / method / "trajectory.npz"
+                    row = run_trial(args.output, task, seed, method, model, planners)
+                if row["success"]:
+                    path = folder / "trajectory.npz"
                     if not (args.output / path).is_file():
                         raise FileNotFoundError(path)
                     manifest.append([name, method, seed, path])
-                successes += 1
-                if successes == args.trials:
-                    break
+                    successes += 1
+                    if successes == args.trials:
+                        break
             else:
-                raise RuntimeError(f"Only {successes} demos for {name}, {group}")
+                raise RuntimeError(f"Only {successes} demos for {name}, {method}")
     with (args.output / "demos.csv").open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["task", "method", "seed", "trajectory"])
@@ -235,10 +209,10 @@ def report(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("run", "report", "video", "demos"))
-    parser.add_argument("--output", type=Path, default=Path("work/franka-assets"))
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--asset-cache", type=Path, default=Path("work/assets"))
     parser.add_argument("--tasks", nargs="+", choices=TASKS, default=TASKS)
-    parser.add_argument("--methods", nargs="+", choices=(*METHODS, TIPTOP), default=None)
+    parser.add_argument("--methods", nargs="+", choices=METHODS, default=None)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--trials", type=int, default=20)
     parser.add_argument(
