@@ -8,7 +8,7 @@ import imageio.v3 as iio
 import mujoco
 import numpy as np
 from _franka_tasks import Task
-from _franka_video import COLORS, FPS, LABELS, TITLES, camera
+from _franka_video import COLORS, FPS, TITLES, camera, method_label
 from _pick_place_scene import fetch_assets
 from _pick_place_simulation import _font
 from PIL import Image, ImageDraw
@@ -77,7 +77,11 @@ def chapter(root, task, scope, budget, seed, speed, methods=METHODS):
                 if i:
                     draw.line((x, 60, x, y), fill=BG, width=3)
                 draw.text(
-                    (x + 18, y + 28), LABELS[method], font=medium, anchor="lm", fill=COLORS[method]
+                    (x + 18, y + 28),
+                    method_label(method, methods),
+                    font=medium,
+                    anchor="lm",
+                    fill=COLORS[method],
                 )
                 draw.text(
                     (x + WIDTH - 18, y + 28),

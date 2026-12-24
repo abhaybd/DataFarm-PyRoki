@@ -1,5 +1,11 @@
 # Full π₀-FAST fine-tuning on Franka demonstrations
 
+> **Historical results.** These measurements used the modified retimer.
+> For exact reproduction use the [archived checkout](franka_timing.md#recovering-the-modified-retimer).
+> Current DATAFARM runs use the [JAX TiPToP port](retiming.md). Generate
+> new trials under `work/franka-tiptop` and use `work/fast-v2` for rendered
+> training data. Earlier retimed trajectories cannot be mixed into new runs.
+
 The [grid](../examples/franka_fast/study.py) crosses three demonstration
 generators, four nested budgets and six training settings. We run the full grid twice with [OpenPI](https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479)
 `pi0_fast_base` and `pi0_fast_droid` as independent initializations.
@@ -119,7 +125,7 @@ Several choices distinguish this PyRoki implementation from the
   posture seeds and an encoder weight of 25,000. The optimizers scale
   their objectives differently, so the weights aren't directly comparable.
 - **Timing.** Both PyRoki methods interpolate joint paths. Raw TAMP keeps
-  the fixed clock. DATAFARM adds [retiming](retiming.md) with a quintic
+  the fixed clock. The original experiment used [modified retiming](franka_timing.md#recovering-the-modified-retimer) with a quintic
   clock and explicit penalties for profile variation, deviations from
   uniform timing, duration, acceleration and jerk. We use zero boundary
   speed and zero additional path smoothing. The upstream example specifies
@@ -214,7 +220,7 @@ used by the planners differs from the OpenPI training environment.
    ```
 
 2. Stage `examples/`, `work/assets/`, and the five task directories from
-   `work/franka-assets/` at the experiment root. The [runtime](../examples/franka_fast/runtime.sh)
+   `work/franka-tiptop/` at the experiment root. The [runtime](../examples/franka_fast/runtime.sh)
    defaults to the existing Della OpenPI environment at
    `../pi0-molmobot/bootstrap/.venv/bin/python` (Python 3.11, OpenPI
    215abfb2, JAX 0.5.3, Flax 0.10.2, Optax 0.2.4, Orbax 0.11.13).

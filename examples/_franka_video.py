@@ -24,8 +24,14 @@ TITLES = {
 }
 LABELS = {"ocbench": "OCBench-style", "datafarm": "DATAFARM", "tamp": "Raw TAMP"}
 COLORS = {"ocbench": "#ffbc68", "datafarm": "#53dfcd", "tamp": "#a9bbef"}
-LABELS["datafarm_tiptop"] = "TiPToP retimer"
+LABELS["datafarm_tiptop"] = "DATAFARM (upstream)"
 COLORS["datafarm_tiptop"] = "#f3a6cd"
+
+
+def method_label(method, methods):
+    if method == "datafarm" and "datafarm_tiptop" in methods:
+        return "DATAFARM (modified)"
+    return LABELS[method]
 
 
 def camera(task, time):
@@ -120,7 +126,11 @@ def compare(root, assets, name, seed, methods):
                 method = row["method"]
                 accent = COLORS[method]
                 draw.text(
-                    (x + 22, HEIGHT + 87), LABELS[method], fill=accent, font=label, anchor="lm"
+                    (x + 22, HEIGHT + 87),
+                    method_label(method, methods),
+                    fill=accent,
+                    font=label,
+                    anchor="lm",
                 )
                 if time >= row["seconds"]:
                     draw.text(

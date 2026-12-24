@@ -19,7 +19,7 @@ HZ = 15
 HORIZON = 10
 OBS_STRIDE = 3
 EVAL_START = 10000
-ROOT = Path("work/fast-v1")
+ROOT = Path("work/fast-v2")
 
 
 @dataclass(frozen=True)
@@ -43,6 +43,7 @@ class Run:
 
 
 GRID = tuple(Run(*key) for key in product(BUDGETS, (*PROMPTS, "all"), METHODS))
+# Historical ablation identifiers for reporting and video replay only.
 TIMING_METHODS = ("datafarm", "datafarm_tiptop")
 TIMING_GRID = tuple(Run(*key) for key in product(BUDGETS, (*PROMPTS, "all"), TIMING_METHODS))
 

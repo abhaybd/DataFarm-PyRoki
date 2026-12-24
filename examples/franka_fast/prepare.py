@@ -9,9 +9,9 @@ import mujoco as mj
 import numpy as np
 from _franka_tasks import Task
 from _pick_place_scene import fetch_assets
-from franka_benchmark import read_result
+from franka_benchmark import DEFAULT_OUTPUT, read_result
 from PIL import Image
-from study import METHODS, OBS_STRIDE, PROMPTS, ROOT, TIMING_METHODS, controls
+from study import METHODS, OBS_STRIDE, PROMPTS, ROOT, controls
 
 
 def views(renderer, data):
@@ -63,24 +63,16 @@ def render(path, episode, task, seed):
     tmp.replace(path)
 
 
-def prepare(root, method, name, first, stop, *, timing_pairs=False):
-    if timing_pairs and method not in TIMING_METHODS:
-        raise ValueError("Expected a DATAFARM timing condition")
+def prepare(root, method, name, first, stop):
     target = ROOT / method / name
     target.mkdir(parents=True, exist_ok=True)
     index = 0
-    for seed in range(1000 if timing_pairs else 350):
+    for seed in range(350):
         directory = root / name / str(seed) / method
         if not (directory / "result.json").exists():
             raise ValueError(f"Missing attempt {directory}")
         if not read_result(root, name, seed, method)["success"]:
             continue
-        if timing_pairs:
-            other = next(m for m in TIMING_METHODS if m != method)
-            if not read_result(root, name, seed, other)["success"]:
-                continue
-            if not (directory.parent / "geometry.npz").is_file():
-                raise ValueError(f"Missing shared geometry for {name} seed {seed}")
         path = target / f"{index:03}.npz"
         if index >= first:
             if not path.exists():
@@ -98,11 +90,10 @@ def prepare(root, method, name, first, stop, *, timing_pairs=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=(*METHODS, "datafarm_tiptop"))
+    parser.add_argument("method", choices=METHODS)
     parser.add_argument("task", choices=PROMPTS)
     parser.add_argument("first", type=int)
     parser.add_argument("stop", type=int)
-    parser.add_argument("--root", type=Path, default=Path("work/franka-assets"))
-    parser.add_argument("--timing-pairs", action="store_true")
+    parser.add_argument("--root", type=Path, default=DEFAULT_OUTPUT)
     a = parser.parse_args()
-    prepare(a.root, a.method, a.task, a.first, a.stop, timing_pairs=a.timing_pairs)
+    prepare(a.root, a.method, a.task, a.first, a.stop)

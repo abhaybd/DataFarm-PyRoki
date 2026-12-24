@@ -15,7 +15,7 @@ import orbax.checkpoint as ocp
 from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, Demonstrations, human_batches
 from flax import nnx
 from openpi.models import model, pi0_fast
-from study import GRID, HORIZON, TIMING_GRID
+from study import GRID, HORIZON
 
 
 def initialize():
@@ -115,8 +115,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("index", type=int)
     parser.add_argument("--smoke", action="store_true")
-    parser.add_argument(
-        "--timing-pairs", action="store_true", help="Index the paired DATAFARM timing sweep"
-    )
     args = parser.parse_args()
-    train((TIMING_GRID if args.timing_pairs else GRID)[args.index], args.smoke)
+    train(GRID[args.index], args.smoke)
