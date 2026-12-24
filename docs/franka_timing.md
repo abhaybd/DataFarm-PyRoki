@@ -6,6 +6,77 @@ Both demonstrators use learned encoder retiming. We compare the
 on the **same DATAFARM plans**. The question is how our changes affect
 π₀-FAST's predictions of recorded human actions and its success in simulation.
 
+## Policy results
+
+**TiPToP gave the lowest human action loss at 100 demonstrations per task
+in all four training settings.** At smaller budgets the answer depends on
+the setting. With DROID initialization our changes improved single-task
+prediction at 10, 25 and 50 demos by 0.107, 0.050 and 0.027 nats per
+token. At 100 demos TiPToP led by 0.020. For DROID multitask training,
+our changes helped most at 10 demos (0.243 nats), the middle two
+intervals covered zero and TiPToP led by 0.100 at 100 demos.
+
+The table shows **100 demos per task**. Each difference is modified
+minus TiPToP with a paired 95% confidence interval. For loss, a positive
+difference favors TiPToP. For success it favors the modified retimer.
+
+| Initialization and scope | Modified loss | TiPToP loss | Loss difference, nats/token | Success difference, percentage points |
+| --- | ---: | ---: | ---: | ---: |
+| Base single | 5.068 | 4.985 | +0.083 [0.050, 0.117] | −14 [−26, −2] |
+| Base multi | 5.305 | 4.998 | +0.307 [0.268, 0.346] | −6 [−17, 5] |
+| DROID single | 3.213 | 3.193 | +0.020 [0.008, 0.032] | −6 [−16, 4] |
+| DROID multi | 3.573 | 3.473 | +0.100 [0.079, 0.121] | −8 [−18, 2] |
+
+The untuned DROID checkpoint scored 3.335. The TiPToP single-task
+models improved on it by 0.141 nats per token (95% CI 0.098–0.185).
+Our modified single-task models improved by 0.122 (0.081–0.162).
+Both multitask models remained above the untuned loss.
+
+![Paired changes in human action loss and simulation success](results/franka_timing/timing.png)
+
+**Simulation success at 100 demos per task** is shown below as modified
+and TiPToP wins, in that order. Each task has 20 matched trials. The
+single-task columns combine five separately trained policies. Each
+multitask column compares two policies trained on all five tasks.
+
+| Task | Base single | Base multi | DROID single | DROID multi |
+| --- | ---: | ---: | ---: | ---: |
+| Block on disc | 16 / 18 | 18 / 20 | 17 / 20 | 19 / 20 |
+| Brick in bowl | 13 / 17 | 12 / 19 | 17 / 20 | 17 / 20 |
+| Open drawer | 1 / 3 | 6 / 1 | 3 / 1 | 5 / 4 |
+| Open microwave | 6 / 14 | 15 / 16 | 13 / 13 | 10 / 17 |
+| Hang mug | 10 / 8 | 11 / 12 | 10 / 12 | 11 / 9 |
+| **Pooled** | **46% / 60%** | **62% / 68%** | **60% / 66%** | **62% / 70%** |
+
+Across all budgets and scopes, TiPToP led with base initialization on
+both human loss (7.469 vs 7.561) and success (313/800 vs 222/800).
+Exhausted FAST retries ended 225 TiPToP trials and 319 modified trials.
+With DROID initialization the modified retimer had slightly lower
+average loss (4.314 vs 4.351), driven by low budgets. Success was
+322/800 vs 331/800, a difference of −1.1 points (95% CI −5.4 to +3.0).
+All failures count, including the 229 modified and 239 TiPToP trials
+that exhausted retries with DROID initialization.
+
+The [18-page report](results/franka_timing/franka-fast-comparison.pdf)
+includes line plots for each task, both initializations and decoding.
+The [base overview](results/franka_timing/base_overview.png) and
+[DROID overview](results/franka_timing/droid_overview.png) show absolute
+rates and losses. The tables include per-task scores
+([base](results/franka_timing/base_policy.csv), [DROID](results/franka_timing/droid_policy.csv)),
+pooled scores ([base](results/franka_timing/base_pooled.csv),
+[DROID](results/franka_timing/droid_pooled.csv)), pointwise 95% intervals
+([base](results/franka_timing/base_intervals.csv), [DROID](results/franka_timing/droid_intervals.csv))
+and [paired differences](results/franka_timing/paired.csv).
+In the CSVs, `datafarm` means modified and `datafarm_tiptop` uses TiPToP.
+
+We weight tasks equally. Paired intervals use 10,000 bootstrap draws
+of matched human episodes or simulation scenes within task. For the
+overall comparison we average repeated measurements of each episode or
+scene across settings before resampling. The intervals quantify evaluation
+sampling for these fitted policies. They exclude variation from training
+seeds and task selection and have no multiple-comparison adjustment.
+Individual task success curves use Wilson intervals.
+
 ## What changes
 
 | Setting | Modified | TiPToP |
@@ -50,6 +121,9 @@ The smaller budgets use the first 10, 25 or 50 pairs. This estimates the
 effect on jointly successful scenes. We retrain the modified condition
 as well because fresh planner solves can produce different paths.
 The [original three-generator study](franka_fast.md) remains separate.
+Its modified training set shares 492 of 500 scene seeds with this
+experiment. Even on the same seed, geometric solves can vary between
+runs. Use the newly paired policies for the retimer comparison.
 
 The [training and evaluation protocol](franka_fast.md#training-and-observations)
 is unchanged. Each of two initializations, two retimers and four budgets
