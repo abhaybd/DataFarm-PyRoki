@@ -103,7 +103,7 @@ It cannot attribute an effect to any one penalty.
 
 ## What stays fixed
 
-In this ablation [TaskPlanner](../examples/_franka_planning.py) solved each
+In this ablation [TaskPlanner](https://github.com/abhaybd/DataFarm-PyRoki/blob/f7e9027768e6152025b0b6c9d3c4d812848c204a/examples/_franka_planning.py) solved each
 scene once with 20 waypoints per leg spaced 0.10 s apart.
 Both retimers receive the same IK decisions, joint waypoints, interpolation
 and three strokes separated by identical gripper commands. Smoothing can
@@ -160,12 +160,14 @@ by 2.60 s on average across all pairs (paired 95% bootstrap CI 2.45–2.75 s).
 ## Recovering the modified retimer
 
 The active [JAX retimer](retiming.md) now follows TiPToP. The earlier
-code, training scripts, tests and exact settings are preserved at
+code, training scripts, tests and exact settings are preserved by the
+`archive/franka-retiming-ablation` tag at
 [commit f7e9027](https://github.com/abhaybd/DataFarm-PyRoki/tree/f7e9027768e6152025b0b6c9d3c4d812848c204a).
 To inspect or rerun that version without changing the current checkout,
 create a separate worktree and run the reproduction steps there.
 
 ```sh
+git fetch origin tag archive/franka-retiming-ablation
 git worktree add --detach ../DataFarm-retiming-ablation f7e9027768e6152025b0b6c9d3c4d812848c204a
 cd ../DataFarm-retiming-ablation
 ```

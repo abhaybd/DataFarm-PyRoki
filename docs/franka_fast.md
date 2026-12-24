@@ -5,6 +5,8 @@
 > The archived DATAFARM and raw TAMP trials used 20 waypoints per leg at 0.10 s.
 > Both now plan with 32 waypoints at 0.15 s. DATAFARM uses the [JAX TiPToP port](retiming.md).
 > Raw TAMP now uses [joint-limit timing](integration.md#sampling-and-validating-a-complete-plan).
+> See [differences from upstream](integration.md#differences-from-upstream)
+> for the current planner and retimer settings.
 > Generate fresh trials under `work/franka-tiptop` and render training data
 > under `work/fast-v4` to keep the datasets separate.
 >

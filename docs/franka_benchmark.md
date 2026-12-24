@@ -1,6 +1,7 @@
 # Franka demonstration benchmark
 
-> **Historical results.** These measurements used the modified retimer.
+> **Historical comparison.** The archived three-method results used the modified
+> DATAFARM retimer. The separate raw TAMP timing check uses the current code.
 > For exact reproduction use the [archived checkout](franka_timing.md#recovering-the-modified-retimer).
 > The archived DATAFARM and raw TAMP trials used 20 waypoints per leg at 0.10 s.
 > Both now plan with 32 waypoints at 0.15 s. DATAFARM uses the [JAX TiPToP port](retiming.md).
@@ -155,6 +156,11 @@ JAX compiles the IK, trajectory and timing solvers on CPU. A persistent
 
 ## What changes between methods
 
+The [upstream comparison](integration.md#differences-from-upstream) covers the
+shared PyRoki planner, weights and timing. This benchmark also varies the
+grasp orientation with the task and adds a 0.04 rad IK margin for drawers.
+It uses sampled simulator poses and scripted task sequences throughout.
+
 The [scenes](../examples/_franka_tasks.py) reuse the example's Menagerie
 Panda arm, Robotiq 2F-85, gravity compensation and contact model. Objects,
 drawers and doors move through simulated contacts without attachments or
@@ -198,8 +204,7 @@ time separately between gripper commands with the same 2 rad/s and 20 rad/s²
 joint limits. Raw TAMP uniformly scales each clamped cubic segment using
 its peak derivatives. DATAFARM optimizes a speed profile using the encoder.
 The archived raw TAMP trials kept the source duration of 1.9 s per leg.
-Both follow the same [task sequence](../examples/_franka_planning.py) and
-use a 0.04 rad joint limit margin when choosing drawer IK solutions.
+Both follow the same [task sequence](../examples/_franka_planning.py).
 The comparison includes differences in motion timing, approach geometry and
 feedback. It does not isolate the causal effect of any individual component.
 
