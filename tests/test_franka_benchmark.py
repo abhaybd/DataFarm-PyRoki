@@ -124,7 +124,7 @@ def test_cannot_reuse_modified_datafarm_trials(tmp_path):
 def test_planning_grid_checked_on_reuse(tmp_path, method):
     import json
 
-    from _franka_planning_config import leg_grid
+    from _franka_planning_config import baseline_clock, leg_grid
     from _franka_tasks import Task
     from franka_benchmark import RETIMER, VERSION, read_result
 
@@ -143,6 +143,12 @@ def test_planning_grid_checked_on_reuse(tmp_path, method):
     )
     if method == "datafarm":
         scene["retimer"] = RETIMER
+    else:
+        for old in ({}, {"baseline_clock": baseline_clock() | {"velocity_cap_rad_s": 1.0}}):
+            result.write_text(json.dumps(scene | leg_grid() | old))
+            with pytest.raises(ValueError, match="Different TAMP timing"):
+                read_result(tmp_path, "block", 0, method)
+        scene["baseline_clock"] = baseline_clock()
     assert leg_grid() == {"waypoints_per_leg": 32, "source_dt": 0.15}
     result.write_text(json.dumps(scene | leg_grid()))
     assert read_result(tmp_path, "block", 0, method)["source_dt"] == 0.15

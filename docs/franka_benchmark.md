@@ -3,9 +3,10 @@
 > **Historical results.** These measurements used the modified retimer.
 > For exact reproduction use the [archived checkout](franka_timing.md#recovering-the-modified-retimer).
 > The archived DATAFARM and raw TAMP trials used 20 waypoints per leg at 0.10 s.
-> Both now use 32 waypoints at 0.15 s. DATAFARM also uses the [JAX TiPToP port](retiming.md).
+> Both now plan with 32 waypoints at 0.15 s. DATAFARM uses the [JAX TiPToP port](retiming.md).
+> Raw TAMP now uses [joint-limit timing](integration.md#sampling-and-validating-a-complete-plan).
 > Generate fresh trials under `work/franka-tiptop` and render training data
-> under `work/fast-v3` to keep the datasets separate.
+> under `work/fast-v4` to keep the datasets separate.
 
 This experiment measures whether a motion generator can execute a task in MuJoCo.
 The learned inputs are the frozen DROID Franka posture GMM and motion encoder
@@ -13,7 +14,29 @@ The learned inputs are the frozen DROID Franka posture GMM and motion encoder
 receive object poses and known task geometry. No perception, imitation learning,
 VLA fine-tuning or real robot execution is involved.
 
-## Measured results
+## Current raw TAMP timing check
+
+With 32 waypoints per leg and joint-limit time scaling, raw TAMP passed
+[100/100 MuJoCo trials](results/franka_tamp_limits.csv). We used seeds 0–19
+for each of the five fine-tuning tasks. Times include the return home and
+1.2 s of settling. The maximum over all trials was 20.24 s.
+
+| Task | Success | Mean duration |
+| --- | ---: | ---: |
+| Block on disc | 20/20 | 15.50 s |
+| Brick in bowl | 20/20 | 15.58 s |
+| Open drawer | 20/20 | 17.05 s |
+| Open microwave | 20/20 | 19.80 s |
+| Hang mug | 20/20 | 14.05 s |
+| **Pooled** | **100/100** | **16.39 s** |
+
+We checked the 50 Hz arm commands by first and second differences, including
+stationary endpoints. Peak commanded speed was 0.938 rad/s and peak commanded
+acceleration was 16.581 rad/s². These trials check demonstrator execution.
+The three-method comparison below and [the fine-tuning study](franka_fast.md)
+used the earlier timing settings.
+
+## Archived three-method results
 
 The [trial log](results/franka_trials.csv) and [summary](results/franka_summary.json)
 cover 420 attempts. The initial MuJoCo joint states matched exactly across
@@ -164,14 +187,17 @@ above the goal. The drawer uses a side grasp. The microwave uses three
 intermediate poses along the hinge arc. The heuristic allows extra time for
 wrist rotation on entry and exit and for each 0.25 rad hinge segment.
 
-**Raw TAMP** uses the example's nearest feasible IK and fixed-clock PyRoki
+**Raw TAMP** uses the example's nearest feasible IK and PyRoki
 trajectory optimization. **DATAFARM** uses GMM ranking and a whole-leg encoder
 cost of weight 0.3. The archived trials used 16 retiming knots, three starts and
 50 iterations per segment. Current defaults are 64 knots, 16 starts and
 500 iterations. Both planners use 24 IK seeds and 0.7/0.55 s close/open dwells.
 The current [upstream grid](https://github.com/SamratSahoo/curobo/blob/3a90ff49eee169d9636b2a679d98457a2592fb52/src/curobo/content/configs/task/gradient_trajopt.yml)
-gives each leg 31 intervals of 0.15 s. Raw TAMP retains that 4.65 s duration
-per leg. DATAFARM retimes the motion between gripper events.
+gives each leg 31 intervals of 0.15 s for planning. Both methods set execution
+time separately between gripper commands with the same 2 rad/s and 20 rad/s²
+joint limits. Raw TAMP uniformly scales each clamped cubic segment using
+its peak derivatives. DATAFARM optimizes a speed profile using the encoder.
+The archived raw TAMP trials kept the source duration of 1.9 s per leg.
 Both follow the same [task sequence](../examples/_franka_planning.py) and
 use a 0.04 rad joint limit margin when choosing drawer IK solutions.
 The comparison includes differences in motion timing, approach geometry and

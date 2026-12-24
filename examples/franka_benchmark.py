@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from _franka_assets import VERSION
-from _franka_planning_config import leg_grid
+from _franka_planning_config import baseline_clock, leg_grid
 from _franka_rollout import Episode, RejectedRollout
 from _franka_tasks import TASKS, Task
 from _pick_place_scene import fetch_assets
@@ -56,6 +56,8 @@ def run_trial(output, task, seed, method, model, planners):
     )
     if method == "datafarm":
         result["retimer"] = RETIMER
+    if method == "tamp":
+        result["baseline_clock"] = baseline_clock()
     if method in ("datafarm", "tamp"):
         result.update(leg_grid())
     if info:
@@ -91,6 +93,8 @@ def read_result(root, name, seed, method):
         raise ValueError("Different DATAFARM retimer. Generate a fresh dataset with --output.")
     if method in ("datafarm", "tamp") and any(row.get(k) != v for k, v in leg_grid().items()):
         raise ValueError("Different planning grid. Generate a fresh dataset with --output.")
+    if method == "tamp" and row.get("baseline_clock") != baseline_clock():
+        raise ValueError("Different TAMP timing. Generate a fresh dataset with --output.")
     if (
         row.get("assets") != VERSION
         or (row["task"], row["seed"], row["method"]) != (name, seed, method)

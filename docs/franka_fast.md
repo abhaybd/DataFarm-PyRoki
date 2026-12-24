@@ -3,14 +3,13 @@
 > **Historical results.** These measurements used the modified retimer.
 > For exact reproduction use the [archived checkout](franka_timing.md#recovering-the-modified-retimer).
 > The archived DATAFARM and raw TAMP trials used 20 waypoints per leg at 0.10 s.
-> Both now use 32 waypoints at 0.15 s. DATAFARM also uses the [JAX TiPToP port](retiming.md).
+> Both now plan with 32 waypoints at 0.15 s. DATAFARM uses the [JAX TiPToP port](retiming.md).
+> Raw TAMP now uses [joint-limit timing](integration.md#sampling-and-validating-a-complete-plan).
 > Generate fresh trials under `work/franka-tiptop` and render training data
-> under `work/fast-v3` to keep the datasets separate.
+> under `work/fast-v4` to keep the datasets separate.
 >
-> The policy evaluation window remains 30 s before settling. On the current
-> grid a seven-leg raw TAMP block demonstration takes 33.8 s before settling,
-> including the return home and gripper dwells. A policy following that clock
-> can reach the task goal before the window ends and still be returning home.
+> The policy evaluation window remains 30 s before settling. Demonstrations
+> retain their natural durations, including the return home and gripper dwells.
 
 The [grid](../examples/franka_fast/study.py) crosses three demonstration
 generators, four nested budgets and six training settings. We run the full grid twice with [OpenPI](https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479)
@@ -130,8 +129,8 @@ Several choices distinguish this PyRoki implementation from the
   zero. The upstream example uses perception, cuTAMP and cuRobo with 12
   posture seeds and an encoder weight of 25,000. The optimizers scale
   their objectives differently, so the weights aren't directly comparable.
-- **Timing.** Both PyRoki methods interpolate joint paths. Raw TAMP keeps
-  the fixed clock. The original experiment used [modified retiming](franka_timing.md#recovering-the-modified-retimer) with a quintic
+- **Timing.** Both PyRoki methods interpolated joint paths. Raw TAMP used
+  the fixed clock in these runs. The original experiment used [modified retiming](franka_timing.md#recovering-the-modified-retimer) with a quintic
   clock and explicit penalties for profile variation, deviations from
   uniform timing, duration, acceleration and jerk. We use zero boundary
   speed and zero additional path smoothing. The upstream example specifies
