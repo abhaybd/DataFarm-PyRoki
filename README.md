@@ -385,7 +385,8 @@ each leg with 32 waypoints spaced 0.15 s apart (4.65 s before retiming).
 Raw TAMP now scales execution time between gripper events to respect
 the same 2 rad/s and 20 rad/s² limits as DATAFARM.
 See the [archived settings](docs/franka_timing.md#recovering-the-modified-retimer)
-to reproduce the earlier experiments.
+to reproduce the earlier experiments. The [faithful DATAFARM rerun](docs/franka_faithful.md)
+reports the five open and manipulation tasks with the current planner and retimer.
 
 ## Checkpoint provenance and reproduction
 

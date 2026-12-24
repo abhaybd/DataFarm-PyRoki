@@ -1,0 +1,74 @@
+{
+  "block": {
+    "datafarm": {
+      "successes": 100,
+      "trials": 100,
+      "rate": 1.0,
+      "reached": 100,
+      "object_goal": 100,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "bowl": {
+    "datafarm": {
+      "successes": 100,
+      "trials": 100,
+      "rate": 1.0,
+      "reached": 100,
+      "object_goal": 100,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "open_drawer": {
+    "datafarm": {
+      "successes": 61,
+      "trials": 100,
+      "rate": 0.61,
+      "reached": 64,
+      "object_goal": 64,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "open_microwave": {
+    "datafarm": {
+      "successes": 100,
+      "trials": 100,
+      "rate": 1.0,
+      "reached": 100,
+      "object_goal": 100,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "mug": {
+    "datafarm": {
+      "successes": 100,
+      "trials": 100,
+      "rate": 1.0,
+      "reached": 100,
+      "object_goal": 100,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  },
+  "pooled": {
+    "datafarm": {
+      "successes": 461,
+      "trials": 500,
+      "rate": 0.922,
+      "reached": 464,
+      "object_goal": 464,
+      "retried": 0,
+      "retries": 0,
+      "recovered": 0
+    }
+  }
+}

@@ -1,6 +1,7 @@
 # Full π₀-FAST fine-tuning on Franka demonstrations
 
 > **Historical results.** These measurements used the modified retimer.
+> See the [faithful DATAFARM rerun](franka_faithful.md) for the current implementation.
 > For exact reproduction use the [archived checkout](franka_timing.md#recovering-the-modified-retimer).
 > The archived DATAFARM and raw TAMP trials used 20 waypoints per leg at 0.10 s.
 > Both now plan with 32 waypoints at 0.15 s. DATAFARM uses the [JAX TiPToP port](retiming.md).
