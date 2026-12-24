@@ -2,9 +2,10 @@
 
 > **Historical results.** These measurements used the modified retimer.
 > For exact reproduction use the [archived checkout](franka_timing.md#recovering-the-modified-retimer).
-> Current DATAFARM runs use the [JAX TiPToP port](retiming.md). Generate
-> new trials under `work/franka-tiptop` and use `work/fast-v2` for rendered
-> training data. Earlier retimed trajectories cannot be mixed into new runs.
+> The archived DATAFARM and raw TAMP trials used 20 waypoints per leg at 0.10 s.
+> Both now use 32 waypoints at 0.15 s. DATAFARM also uses the [JAX TiPToP port](retiming.md).
+> Generate fresh trials under `work/franka-tiptop` and render training data
+> under `work/fast-v3` to keep the datasets separate.
 
 This experiment measures whether a motion generator can execute a task in MuJoCo.
 The learned inputs are the frozen DROID Franka posture GMM and motion encoder
@@ -167,8 +168,10 @@ wrist rotation on entry and exit and for each 0.25 rad hinge segment.
 trajectory optimization. **DATAFARM** uses GMM ranking and a whole-leg encoder
 cost of weight 0.3. The archived trials used 16 retiming knots, three starts and
 50 iterations per segment. Current defaults are 64 knots, 16 starts and
-500 iterations. Both use 24 IK seeds,
-20 waypoints per leg at 0.1 s, and 0.7/0.55 s close/open dwells.
+500 iterations. Both planners use 24 IK seeds and 0.7/0.55 s close/open dwells.
+The current [upstream grid](https://github.com/SamratSahoo/curobo/blob/3a90ff49eee169d9636b2a679d98457a2592fb52/src/curobo/content/configs/task/gradient_trajopt.yml)
+gives each leg 31 intervals of 0.15 s. Raw TAMP retains that 4.65 s duration
+per leg. DATAFARM retimes the motion between gripper events.
 Both follow the same [task sequence](../examples/_franka_planning.py) and
 use a 0.04 rad joint limit margin when choosing drawer IK solutions.
 The comparison includes differences in motion timing, approach geometry and

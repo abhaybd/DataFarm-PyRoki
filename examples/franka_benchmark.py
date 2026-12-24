@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from _franka_assets import VERSION
+from _franka_planning_config import leg_grid
 from _franka_rollout import Episode, RejectedRollout
 from _franka_tasks import TASKS, Task
 from _pick_place_scene import fetch_assets
@@ -55,6 +56,8 @@ def run_trial(output, task, seed, method, model, planners):
     )
     if method == "datafarm":
         result["retimer"] = RETIMER
+    if method in ("datafarm", "tamp"):
+        result.update(leg_grid())
     if info:
         (directory / "planning.json").write_text(json.dumps(info, indent=2))
     path.write_text(json.dumps(result, indent=2))
@@ -86,6 +89,8 @@ def read_result(root, name, seed, method):
     task = Task.sample(name, seed)
     if method == "datafarm" and row.get("retimer") != RETIMER:
         raise ValueError("Different DATAFARM retimer. Generate a fresh dataset with --output.")
+    if method in ("datafarm", "tamp") and any(row.get(k) != v for k, v in leg_grid().items()):
+        raise ValueError("Different planning grid. Generate a fresh dataset with --output.")
     if (
         row.get("assets") != VERSION
         or (row["task"], row["seed"], row["method"]) != (name, seed, method)

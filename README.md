@@ -380,7 +380,9 @@ cover both base and DROID initialization across 144 models and 4,800 trials.
 The results above used the previous modified retimer. The
 [retiming ablation](docs/franka_timing.md) compares it with upstream
 TiPToP on shared plans. New DATAFARM runs use the JAX port of TiPToP
-with natural demonstration durations. See the [archived settings](docs/franka_timing.md#recovering-the-modified-retimer)
+with natural demonstration durations. DATAFARM and raw TAMP now plan
+each leg with 32 waypoints spaced 0.15 s apart (4.65 s before retiming).
+See the [archived settings](docs/franka_timing.md#recovering-the-modified-retimer)
 to reproduce the earlier experiments.
 
 ## Checkpoint provenance and reproduction

@@ -2,9 +2,10 @@
 
 import mujoco
 import numpy as np
+from _franka_planning_config import SOURCE_DT
 from _franka_rollout import RejectedRollout
 from _ocbench import Pose
-from _pick_place_planning import SOURCE_DT, Planner, RejectedMotion
+from _pick_place_planning import Planner, RejectedMotion
 from _pick_place_scene import HOME, make_urdf
 from _pick_place_timing import make_timeline
 

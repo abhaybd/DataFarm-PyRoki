@@ -118,3 +118,35 @@ def test_cannot_reuse_modified_datafarm_trials(tmp_path):
     (path / "result.json").write_text(json.dumps({"success": True}))
     with pytest.raises(ValueError, match="Different DATAFARM retimer"):
         read_result(tmp_path, "block", 0, "datafarm")
+
+
+@pytest.mark.parametrize("method", ["datafarm", "tamp"])
+def test_planning_grid_checked_on_reuse(tmp_path, method):
+    import json
+
+    from _franka_planning_config import leg_grid
+    from _franka_tasks import Task
+    from franka_benchmark import RETIMER, VERSION, read_result
+
+    task = Task.sample("block", 0)
+    folder = tmp_path / "block" / "0" / method
+    folder.mkdir(parents=True)
+    result = folder / "result.json"
+    scene = dict(
+        assets=VERSION,
+        task=task.name,
+        seed=0,
+        method=method,
+        start=task.start.tolist(),
+        goal=task.goal.tolist(),
+        yaw=task.yaw,
+    )
+    if method == "datafarm":
+        scene["retimer"] = RETIMER
+    assert leg_grid() == {"waypoints_per_leg": 32, "source_dt": 0.15}
+    result.write_text(json.dumps(scene | leg_grid()))
+    assert read_result(tmp_path, "block", 0, method)["source_dt"] == 0.15
+    for grid in ({}, leg_grid() | {"source_dt": 0.1}, leg_grid() | {"waypoints_per_leg": 20}):
+        result.write_text(json.dumps(scene | grid))
+        with pytest.raises(ValueError, match="Different planning grid"):
+            read_result(tmp_path, "block", 0, method)

@@ -2,9 +2,15 @@
 
 > **Historical results.** These measurements used the modified retimer.
 > For exact reproduction use the [archived checkout](franka_timing.md#recovering-the-modified-retimer).
-> Current DATAFARM runs use the [JAX TiPToP port](retiming.md). Generate
-> new trials under `work/franka-tiptop` and use `work/fast-v2` for rendered
-> training data. Earlier retimed trajectories cannot be mixed into new runs.
+> The archived DATAFARM and raw TAMP trials used 20 waypoints per leg at 0.10 s.
+> Both now use 32 waypoints at 0.15 s. DATAFARM also uses the [JAX TiPToP port](retiming.md).
+> Generate fresh trials under `work/franka-tiptop` and render training data
+> under `work/fast-v3` to keep the datasets separate.
+>
+> The policy evaluation window remains 30 s before settling. On the current
+> grid a seven-leg raw TAMP block demonstration takes 33.8 s before settling,
+> including the return home and gripper dwells. A policy following that clock
+> can reach the task goal before the window ends and still be returning home.
 
 The [grid](../examples/franka_fast/study.py) crosses three demonstration
 generators, four nested budgets and six training settings. We run the full grid twice with [OpenPI](https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479)
@@ -117,7 +123,7 @@ Several choices distinguish this PyRoki implementation from the
 [released toys-on-plate example](https://github.com/SamratSahoo/DATAFARM/blob/fd403ea6eb16163261a13439fe9bbc10a980f50d/data_collection/configs/place_toys_on_plate.yaml).
 
 - **Planning.** We supply simulator object poses and scripted task sequences.
-  DATAFARM and raw TAMP share the same PyRoki IK solver, 24 starting poses,
+  In these runs DATAFARM and raw TAMP shared the same PyRoki IK solver, 24 starting poses,
   geometric constraints, gripper dwells and 20-waypoint leg solver.
   DATAFARM selects the best feasible GMM score and uses an encoder weight
   of 0.3. Raw TAMP selects the nearest feasible solution and uses weight

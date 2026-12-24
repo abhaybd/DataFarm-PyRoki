@@ -103,7 +103,8 @@ It cannot attribute an effect to any one penalty.
 
 ## What stays fixed
 
-[TaskPlanner](../examples/_franka_planning.py) solves each scene once.
+In this ablation [TaskPlanner](../examples/_franka_planning.py) solved each
+scene once with 20 waypoints per leg spaced 0.10 s apart.
 Both retimers receive the same IK decisions, joint waypoints, interpolation
 and three strokes separated by identical gripper commands. Smoothing can
 change the path after this split. Both use the frozen DROID motion encoder,

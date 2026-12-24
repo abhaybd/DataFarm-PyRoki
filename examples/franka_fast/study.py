@@ -19,7 +19,7 @@ HZ = 15
 HORIZON = 10
 OBS_STRIDE = 3
 EVAL_START = 10000
-ROOT = Path("work/fast-v2")
+ROOT = Path("work/fast-v3")
 
 
 @dataclass(frozen=True)
