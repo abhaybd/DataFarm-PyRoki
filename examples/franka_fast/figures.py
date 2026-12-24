@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.lines import Line2D
-from study import BUDGETS, METHODS, PROMPTS, TIMING_METHODS, initialization
+from study import BUDGETS, FAITHFUL_LABELS, METHODS, PROMPTS, TIMING_METHODS, initialization
 
 STYLES = {
     "ocbench": ("OCBench-style", "#b95319", "o"),
@@ -326,7 +326,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=Path("work/policies"))
     p.add_argument("--droid", type=Path)
+    p.add_argument(
+        "--faithful", action="store_true", help="Label the DATAFARM rerun and archived TAMP control"
+    )
     args = p.parse_args()
+    if args.faithful:
+        if methods_for(load(args.root)) != METHODS:
+            p.error("--faithful requires the three-generator comparison")
+        for key, label in FAITHFUL_LABELS.items():
+            STYLES[key] = (label, *STYLES[key][1:])
     base = make(args.root)
     if args.droid:
         droid = make(args.droid)

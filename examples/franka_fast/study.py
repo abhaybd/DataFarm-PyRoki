@@ -14,6 +14,8 @@ PROMPTS = {
     "mug": "hang the mug on the upper left branch of the mug tree",
 }
 METHODS = ("ocbench", "datafarm", "tamp")
+# Labels for the rerun that keeps the original OCBench and fixed-clock TAMP controls.
+FAITHFUL_LABELS = {"datafarm": "Faithful DATAFARM", "tamp": "Fixed-time TAMP"}
 BUDGETS = (10, 25, 50, 100)
 HZ = 15
 HORIZON = 10

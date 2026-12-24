@@ -12,7 +12,16 @@ from _franka_video import COLORS, FPS, TITLES, camera, method_label
 from _pick_place_scene import fetch_assets
 from _pick_place_simulation import _font
 from PIL import Image, ImageDraw
-from study import BUDGETS, EVAL_START, METHODS, PROMPTS, TIMING_METHODS, Run, initialization
+from study import (
+    BUDGETS,
+    EVAL_START,
+    FAITHFUL_LABELS,
+    METHODS,
+    PROMPTS,
+    TIMING_METHODS,
+    Run,
+    initialization,
+)
 
 WIDTH, HEIGHT = 512, 384
 BG = "#101c28"
@@ -33,7 +42,7 @@ def record(root, run, task, seed):
     return row
 
 
-def chapter(root, task, scope, budget, seed, speed, methods=METHODS):
+def chapter(root, task, scope, budget, seed, speed, methods=METHODS, *, faithful=False):
     rows = [
         record(root, Run(budget, task if scope == "single" else "all", method), task, seed)
         for method in methods
@@ -78,7 +87,9 @@ def chapter(root, task, scope, budget, seed, speed, methods=METHODS):
                     draw.line((x, 60, x, y), fill=BG, width=3)
                 draw.text(
                     (x + 18, y + 28),
-                    method_label(method, methods),
+                    FAITHFUL_LABELS[method]
+                    if faithful and method in FAITHFUL_LABELS
+                    else method_label(method, methods),
                     font=medium,
                     anchor="lm",
                     fill=COLORS[method],
@@ -120,7 +131,11 @@ if __name__ == "__main__":
     p.add_argument("--budget", type=int, choices=BUDGETS, required=True)
     p.add_argument("--scope", choices=("single", "all"), required=True)
     p.add_argument("--speed", type=int, choices=(1, 2, 4), default=4)
-    p.add_argument("--timing-pairs", action="store_true")
+    labels = p.add_mutually_exclusive_group()
+    labels.add_argument("--timing-pairs", action="store_true")
+    labels.add_argument(
+        "--faithful", action="store_true", help="Label the DATAFARM rerun and archived TAMP control"
+    )
     args = p.parse_args()
     methods = TIMING_METHODS if args.timing_pairs else METHODS
     folder = args.root / "videos"
@@ -131,7 +146,14 @@ if __name__ == "__main__":
         writer.init_video_stream("libx264", fps=FPS, pixel_format="yuv420p")
         for name in args.tasks:
             for image in chapter(
-                args.root, name, args.scope, args.budget, args.seed, args.speed, methods
+                args.root,
+                name,
+                args.scope,
+                args.budget,
+                args.seed,
+                args.speed,
+                methods,
+                faithful=args.faithful,
             ):
                 writer.write_frame(image)
     print(out)
