@@ -25,6 +25,48 @@ from the encoder checkpoint. This repository provides a separate GMM converter a
 `select_ik_solution` for the same ranking. The resulting external artifact retains
 its distinct upstream license.
 
+## Differences from upstream
+
+The comparison here uses the pinned [toys-on-plate task](https://github.com/SamratSahoo/DATAFARM/blob/fd403ea6eb16163261a13439fe9bbc10a980f50d/data_collection/configs/place_toys_on_plate.yaml),
+[cuRobo gradient planner](https://github.com/SamratSahoo/curobo/blob/3a90ff49eee169d9636b2a679d98457a2592fb52/src/curobo/content/configs/task/gradient_trajopt.yml)
+and [TiPToP plan wrapper](https://github.com/SamratSahoo/tiptop/blob/013c27a48389db70208f9edb696d137dd5137f02/tiptop/trajectory_blending.py).
+The example settings below belong to the [three-cube demo](pick_place.md).
+Library callers can supply their own paths, constraints, joint limits and clocks.
+
+| Stage | Upstream | This port |
+| --- | --- | --- |
+| Scene and task planning | Perception, M2T2 grasp proposals and cuTAMP particle search | Known MuJoCo poses, scripted grasps and a fixed sequence of moves with a Franka and Robotiq gripper |
+| Posture choice | 12 posture selection seeds, GMM ranking with a legacy prior fallback | 24 PyRoki IK seeds, explicit feasibility mask and the converted GMM. Including density normalization shifts reported NLL by a constant while preserving rank. |
+| Geometric planning | cuRobo rollout costs and gradient optimization | Constrained jaxls least squares with fixed endpoints, smoothness and acceleration costs, table clearance, TCP tracking on contact legs and separate collision checks |
+| Encoder weight | 25,000 in the task override | 0.3 in the demo, 1.0 in the generic leg solver by default. Zero disables the term. |
+| Input to the retimer | Joined cuRobo positions and the plan duration adjusted by the configured speed scale | A clamped cubic through joined PyRoki legs sampled at about 20 ms. The summed source duration sets the search bounds. |
+| Limits and failure | TiPToP derives caps from robot limits or original motion and can keep the original legs if retiming fails | Explicit caps on every robot joint, 2 rad/s and 20 rad/s² in the demo. The wrapper also checks the stitched timeline. Failure to find a valid clock raises `RetimingError`. |
+| Optional latent sampling | Geometry-derived seed and retries with smaller offsets | Explicit JAX key or a supplied target, with no automatic retries. Both use the reference mean by default. |
+
+**What matches.** Both use the frozen motion encoder and the squared
+Mahalanobis score over a whole leg. The Franka example uses the nominal
+cuRobo grid of 32 waypoints at 0.15 s. Those 31 intervals give 4.65 s
+of source time per leg. Execution time is chosen separately. The learned
+retimer matches the [TiPToP clock and ranking](retiming.md), including
+64 knots, 16 starts, 500 Adam steps, smoothing of 0.0003 and the task's
+0.07 rad/s gripper boundary target. The unlearned comparison uses
+[joint-limit time scaling](#sampling-and-validating-a-complete-plan), a local baseline.
+
+**Interpreting the weights.** The jaxls residual contains the square root
+of the weight, so the squared norm scales the same learned score linearly.
+The remaining terms and hard constraints set its relative influence.
+There is no calibrated equivalence between the two weights. Both planners
+differentiate the encoder score during path optimization. The particle
+search in cuTAMP is a separate stage.
+
+**Runtime and parity.** JAX evaluates the encoder, GMM and timing optimizer.
+NumPy and SciPy handle host-side geometry, interpolation and validation.
+The port accepts explicit joint maps and model rates beyond the upstream
+seven-joint, 15 Hz Franka retimer. Production planning and retiming require neither
+PyTorch nor the TiPToP modules. The reference tests compare
+scores, gradients and a short retiming run. Different IK candidates,
+constraints and floating-point updates can produce different trajectories.
+
 ## Equivalent PyRoki hook
 
 Add `make_motion_cost` to the same `jaxls.LeastSquaresProblem` that optimizes a

@@ -8,6 +8,12 @@ A JAX port of DATAFARM's frozen motion encoder with pretrained weight loading, p
 whole-motion-leg residual and constrained trajectory solver for PyRoki, followed
 by JAX trajectory segment retiming and joint-density-based IK selection.
 
+The [upstream comparison](docs/integration.md#differences-from-upstream)
+explains which DATAFARM components carry over, how the PyRoki objective
+differs and what the parity tests cover. The video below shows the
+[earlier three-cube demo](https://github.com/abhaybd/DataFarm-PyRoki/tree/788acacd362deacda878b7c29102ab3c66a9ff20)
+with its previous timing settings.
+
 https://github.com/user-attachments/assets/6ad5163d-79ff-4676-b148-c5c29aa86c72
 
 ## Getting Started
@@ -324,18 +330,21 @@ execution. Retiming and IK ranking do not require the planning extra or PyTorch.
 
 ## Relation to DATAFARM
 
-The closest stage structure is:
+The port follows three stages.
 
 1. Select feasible IK endpoints with a reference configuration prior.
 2. Optimize each planner leg with the motion latent cost added to the base objective.
 3. Join legs between gripper events and retime each complete trajectory segment, using the same
    encoder plus a configured boundary-speed term.
 
-This repository implements the learned encoder, GMM-based endpoint ranking,
-PyRoki leg refinement and standalone trajectory segment retiming. Task sequencing and IK
-candidate generation stay with the caller. See [docs/integration.md](docs/integration.md)
-for the upstream hooks. `solve_leg` keeps its clock fixed; its endpoint-rest
-option applies before trajectory segment retiming.
+The converted DROID checkpoints, whole-leg score and TiPToP timing algorithm
+carry over. The Franka example uses PyRoki and jaxls for IK and trajectory
+optimization, with known object poses and a scripted sequence. It uses
+24 IK seeds and an encoder weight of 0.3. The released toys-on-plate task
+uses 12 posture selection seeds and a weight of 25,000 in cuRobo. The
+other costs and constraints differ, so those weights have no established
+conversion. See [integration differences](docs/integration.md#differences-from-upstream)
+and the [retimer migration notes](docs/retiming.md#migrating-from-the-modified-retimer).
 
 ## MuJoCo three-cube comparison
 
