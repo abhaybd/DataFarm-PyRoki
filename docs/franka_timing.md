@@ -1,7 +1,8 @@
 # DATAFARM retiming ablation on Franka
 
-Both demonstrators use learned encoder retiming. We compare the
-[PyRoki implementation](retiming.md) against the
+This historical ablation used learned encoder retiming on both sides.
+The **modified** condition was the previous PyRoki implementation.
+The **upstream** condition ran the
 [TiPToP encoder retimer](https://github.com/SamratSahoo/tiptop/blob/013c27a48389db70208f9edb696d137dd5137f02/tiptop/encoder_retiming.py)
 on the **same DATAFARM plans**. The question is how our changes affect
 π₀-FAST's predictions of recorded human actions and its success in simulation.
@@ -90,7 +91,7 @@ Individual task success curves use Wilson intervals.
 | Additional penalties | Profile variation, deviation from uniform timing, duration, acceleration, jerk | None |
 | Candidate selection | Initial, best and final iterates scored with regularization | Final candidates ranked by emitted encoder cost |
 
-The [adapter](../examples/_franka_tiptop.py) calls the pinned upstream
+The [historical adapter](https://github.com/abhaybd/DataFarm-PyRoki/blob/f7e9027768e6152025b0b6c9d3c4d812848c204a/examples/_franka_tiptop.py) calls the pinned upstream
 optimizer and spline code directly. It supplies a CPU PyTorch scorer with
 the converted encoder weights and the same motion channels in place of
 the cuRobo loader. We use the DROID cluster mean as the target. The
@@ -154,6 +155,47 @@ by 2.60 s on average across all pairs (paired 95% bootstrap CI 2.45–2.75 s).
 | Open microwave | 99 | 24.04 s | 21.47 s |
 | Hang mug | 100 | 20.01 s | 16.80 s |
 | **Pooled** | **485/500** | **21.66 s** | **19.06 s** |
+
+## Recovering the modified retimer
+
+The active [JAX retimer](retiming.md) now follows TiPToP. The earlier
+code, training scripts, tests and exact settings are preserved at
+[commit f7e9027](https://github.com/abhaybd/DataFarm-PyRoki/tree/f7e9027768e6152025b0b6c9d3c4d812848c204a).
+To inspect or rerun that version without changing the current checkout,
+create a separate worktree and run the reproduction steps there.
+
+```sh
+git worktree add --detach ../DataFarm-retiming-ablation f7e9027768e6152025b0b6c9d3c4d812848c204a
+cd ../DataFarm-retiming-ablation
+```
+
+The previous [retiming implementation](https://github.com/abhaybd/DataFarm-PyRoki/blob/f7e9027768e6152025b0b6c9d3c4d812848c204a/src/datafarm_pyroki/retiming.py)
+retained the complete unsmoothed path separately from the clock knots.
+It interpolated progress with monotone quintic Bézier segments, using
+the smaller adjacent slope and zero second derivatives at the joins.
+At rest boundaries the first derivative was zero too. It kept initial,
+best and final Adam iterates, checked interval velocities, and recomputed
+acceleration after pinning the endpoint velocities.
+
+To reconstruct the former objective, let `l` be the log of the normalized
+time shares and `K` the knot count. Add these terms to the encoder cost
+and the boundary loss (weight 50) during optimization and final ranking.
+
+| Term | Weighted contribution |
+| --- | --- |
+| Profile variation | `0.1 * mean(((K-2) * diff(l))**2)` |
+| Profile deviation | `0.5 * var(l)` |
+| Duration | `2.0 * duration / source_duration` |
+| Acceleration | `0.1 * mean(acceleration**2)` |
+| Jerk | `0.01 * mean(jerk**2)` |
+
+The last two terms used forward differences over all robot coordinates
+at 50 Hz with padding masked during optimization and the actual emitted
+timestep for final ranking. The table above gives the benchmark settings.
+The old three-cube demo used eight starts and 250 steps. The old standalone
+library defaulted to 64 knots, 16 starts, 500 steps and 0.2–2× duration.
+See the [original notes](https://github.com/abhaybd/DataFarm-PyRoki/blob/f7e9027768e6152025b0b6c9d3c4d812848c204a/docs/retiming.md)
+for implementation details.
 
 ## Reproduction
 
