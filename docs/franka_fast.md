@@ -276,6 +276,25 @@ wrong-length outputs. The original DROID weights produced eight valid ones.
 Adding a blank second exterior image gave the same valid counts. These
 counts measure format compatibility before fine-tuning.
 
+### Rerun one generator
+
+For a new DATAFARM run, use fresh sibling experiment directories with
+the second named `<base>-droid`. Prepare the two initializations and assets
+as above. Share the same `work/fast-v4` directory across the two roots and
+use the original untuned rollouts for each initialization. Stage the new
+traces under `work/franka-tiptop` in the base directory. To collect only
+DATAFARM, add `--methods datafarm` to the demonstration command.
+
+From the base directory, run `bash examples/franka_fast/rerun.sh datafarm 10`.
+Repeat for 25, 50 and 100 once the preceding budget has rendered and
+the next set of accepted demonstrations is available. The script renders
+only the additional episodes, submits the single-task and multitask
+fine-tunes for both initializations, and schedules each evaluator after its
+corresponding training job succeeds. Keep the same seed order when adding
+episodes. For interim scores in an isolated experiment directory, use
+`report.py --partial`. A complete three-method report also needs the
+other two generators' run manifests, scores and rollouts.
+
 Each policy has a directory `runs/<method>-<task or all>-<budget>/` with
 the exact training seed manifest, loss log, model parameters and human
 probe scores. Simulated trials and task-related human scores live under

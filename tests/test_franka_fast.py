@@ -205,3 +205,46 @@ def test_timing_splits_reject_different_training_scenes(study, tmp_path):
         (folder / "runs" / runs[1].name / "manifest.json").write_text(json.dumps(manifest))
     with pytest.raises(ValueError, match="Unmatched timing"):
         check_splits(base, droid, runs)
+
+
+def test_rerun_schedules_only_selected_method(study, tmp_path):
+    import os
+    import subprocess
+    import sys
+
+    base, droid = tmp_path / "base", tmp_path / "base-droid"
+    examples = Path(__file__).resolve().parents[1] / "examples"
+    for root in (base, droid):
+        (root / "work").mkdir(parents=True)
+        (root / "examples").symlink_to(examples, target_is_directory=True)
+    (droid / "initialization.txt").write_text("pi0_fast_droid")
+    (base / study.ROOT).mkdir()
+    (droid / study.ROOT).symlink_to(base / study.ROOT, target_is_directory=True)
+    log = tmp_path / "calls"
+    stub = tmp_path / "sbatch"
+    stub.write_text('#!/bin/bash\necho "$PWD $*" >> "$LOG"\nwc -l < "$LOG"\n')
+    stub.chmod(0o755)
+    env = os.environ | dict(
+        PATH=f"{tmp_path}:{os.environ['PATH']}", LOG=str(log), PY=sys.executable
+    )
+    args = ["bash", "examples/franka_fast/rerun.sh", "datafarm", "25"]
+    with pytest.raises(subprocess.CalledProcessError):
+        subprocess.run(args, cwd=base, env=env, check=True, capture_output=True)
+    assert not log.exists()
+    for task in study.PROMPTS:
+        directory = base / study.ROOT / "datafarm" / task
+        directory.mkdir(parents=True)
+        for i in range(10):
+            (directory / f"{i:03}.npz").touch()
+    subprocess.run(args, cwd=base, env=env, check=True, capture_output=True)
+    jobs = log.read_text().splitlines()
+    assert len(jobs) == 10
+    assert all("--array=1,4,7,10,13" in job for job in jobs[:2])
+    assert jobs[0].endswith("render.sh 10 20") and jobs[1].endswith("render.sh 20 25")
+    for i, root in zip((2, 4, 6, 8), (base, droid, base, droid), strict=True):
+        train, evaluate = jobs[i : i + 2]
+        indices = "--array=34 " if i < 6 else "--array=19,22,25,28,31 "
+        assert indices in train and indices in evaluate
+        assert train.startswith(f"{root} ") and evaluate.startswith(f"{root} ")
+        assert "--dependency=afterok:1:2 " in train
+        assert f"--dependency=aftercorr:{i + 1} " in evaluate
