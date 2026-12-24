@@ -162,6 +162,40 @@ def test_success_intervals_at_boundaries(study):
     np.testing.assert_allclose(wilson(15, 20), (0.75, 0.531299, 0.888138), atol=1e-6)
 
 
+def test_rerun_and_budget_contrasts(study, tmp_path, monkeypatch):
+    import json
+
+    import paired
+
+    new, old = tmp_path / "new", tmp_path / "old"
+    monkeypatch.setattr(paired, "METHODS", ("datafarm",))
+    monkeypatch.setattr(paired, "SCOPES", ("single",))
+    monkeypatch.setattr(paired, "PROMPTS", ("block",))
+    monkeypatch.setattr(paired, "BUDGETS", (10, 100))
+    for folder in (new, old):
+        for budget in paired.BUDGETS:
+            run = study.Run(budget, "block", "datafarm")
+            train, evaluation = (folder / part / run.name for part in ("runs", "rollouts"))
+            train.mkdir(parents=True)
+            evaluation.mkdir(parents=True)
+            manifest = dict(
+                run=run.name, steps=3000, seed=42, batch=8, seeds={"block": list(range(budget))}
+            )
+            (train / "manifest.json").write_text(json.dumps(manifest))
+            (evaluation / "complete").touch()
+            win = folder == new and budget == 100
+            trials = [dict(seed=study.EVAL_START + i, success=win) for i in range(20)]
+            (evaluation / "block.json").write_text(json.dumps(trials))
+            probe = dict(task="block", episode=0, prompt="test", nll=[1 if win else 2] * 16)
+            (evaluation / "task-human.json").write_text(json.dumps([probe]))
+    rows = list(paired.changes(new, old))
+    assert rows[0][2:7] == ("datafarm", 100, "datafarm", 10, "success")
+    assert rows[-1][2:7] == ("datafarm", 100, "datafarm_previous", 100, "human_after")
+    assert [r[-3:] for r in rows] == [(v, v, v) for v in (1, -1, 0, 0, 1, -1)]
+    with pytest.raises(ValueError, match="separate archive"):
+        list(paired.changes(new, new))
+
+
 def test_interval_sampling_units(study):
     from paired import mean_interval, shared_probe
 

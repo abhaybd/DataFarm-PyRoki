@@ -163,11 +163,66 @@ def comparisons(base, droid, grid=GRID, methods=METHODS):
                 yield *left, *right, scope, budget, metric, *bootstrap(groups)
 
 
+def changes(root, previous):
+    """Pair the budget endpoints and the DATAFARM rerun on the same held-out cases."""
+    init = initialization(root)
+    if init != initialization(previous) or root.samefile(previous):
+        raise ValueError("Expected a separate archive with the same initialization")
+
+    def contrast(scope, method, budget_a, reference, budget_b):
+        method_b = method if reference == root else "datafarm_previous"
+        groups = {metric: [] for metric in ("success", "human_after")}
+        for task in PROMPTS:
+            training = task if scope == "single" else "all"
+            pair = []
+            for folder, budget in ((root, budget_a), (reference, budget_b)):
+                run = Run(budget, training, method)
+                directory = folder / "rollouts" / run.name
+                manifest = read(folder / "runs" / run.name / "manifest.json")
+                if (
+                    not (directory / "complete").is_file()
+                    or manifest.get("initialization", "pi0_fast_base") != init
+                    or manifest["run"] != run.name
+                    or len(set(manifest["seeds"][task])) != budget
+                    or (manifest["seed"], manifest["batch"], manifest["steps"])
+                    != (42, 8, 3000 * len(run.tasks))
+                ):
+                    raise ValueError(f"Inconsistent experiment in {directory}")
+                pair.append(outcomes(directory, task))
+            for metric in groups:
+                groups[metric].append([(pair[0][metric], pair[1][metric])])
+        for metric, observations in groups.items():
+            yield (
+                init,
+                scope,
+                method,
+                budget_a,
+                method_b,
+                budget_b,
+                metric,
+                *bootstrap(observations),
+            )
+
+    for scope in SCOPES:
+        for method in METHODS:
+            yield from contrast(scope, method, max(BUDGETS), root, min(BUDGETS))
+        for budget in BUDGETS:
+            yield from contrast(scope, "datafarm", budget, previous, budget)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=Path("work/policies"))
     p.add_argument("--droid", type=Path, default=Path("work/policies-droid"))
-    p.add_argument("--timing-pairs", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--timing-pairs", action="store_true")
+    mode.add_argument(
+        "--previous",
+        nargs=2,
+        type=Path,
+        metavar=("BASE", "DROID"),
+        help="Also compare the DATAFARM rerun against these archived roots",
+    )
     args = p.parse_args()
     grid, methods = (TIMING_GRID, TIMING_METHODS) if args.timing_pairs else (GRID, METHODS)
     if (initialization(args.root), initialization(args.droid)) != (
@@ -194,3 +249,16 @@ if __name__ == "__main__":
             "init_a method_a init_b method_b training budget metric a_minus_b lo95 hi95".split()
         )
         writer.writerows(rows)
+    if args.previous:
+        rows = [
+            row
+            for root, old in zip((args.root, args.droid), args.previous, strict=True)
+            for row in changes(root, old)
+        ]
+        with (args.root / "changes.csv").open("w", newline="") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(
+                "initialization training method_a budget_a method_b budget_b metric "
+                "a_minus_b lo95 hi95".split()
+            )
+            writer.writerows(rows)
