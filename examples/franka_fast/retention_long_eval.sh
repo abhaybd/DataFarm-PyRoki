@@ -5,7 +5,7 @@
 #SBATCH --constraint=gpu80
 #SBATCH --cpus-per-task=5
 #SBATCH --mem=56G
-#SBATCH --time=01:00:00
+#SBATCH --time=02:00:00
 #SBATCH --array=0-6%4
 #SBATCH --output=logs/long-eval-%A-%a
 set -euo pipefail
