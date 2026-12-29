@@ -339,6 +339,45 @@ done
 
 ## Longer microwave fine-tunes
 
+**Longer training sharply reduced held-out pick-and-place success.**
+At 12,000 steps, OCBench and DATAFARM each opened the microwave in 15/20
+scenes but placed neither object in any of the 120 held-out scenes. TAMP
+opened the microwave in 10/20 scenes and completed two placements, one of
+each type. The untuned policy opened the microwave in 2/20 scenes and
+completed 80/120 placements.
+
+![Microwave opening and held-out placement rates across training with 95% Wilson intervals](results/franka_retention/long/success.png)
+
+Each cell shows **microwave openings out of 20** followed by **placements
+out of 120** on the same scenes at every checkpoint.
+
+| Steps | OCBench | DATAFARM | TAMP |
+| ---: | ---: | ---: | ---: |
+| 0 | 2 · 80 | 2 · 80 | 2 · 80 |
+| 1,500 | 18 · 71 | 16 · 63 | 6 · 56 |
+| 3,000 | 14 · 39 | 12 · 33 | 10 · 27 |
+| 6,000 | 15 · 10 | 18 · 23 | 11 · 7 |
+| 9,000 | 13 · 0 | 13 · 9 | 10 · 6 |
+| 12,000 | 15 · 0 | 15 · 0 | 10 · 2 |
+
+OCBench at 1,500 steps and DATAFARM at 6,000 steps tied for the highest
+observed microwave success (90%). They completed 59.2% and 19.2% of
+held-out placements respectively. The [paired changes](results/franka_retention/long/summary.csv)
+from 3,000 to 12,000 steps show no clear improvement in microwave success.
+All three microwave intervals include zero. Over the same interval, pooled
+placement fell by 32.5 percentage points for OCBench (95% CI −40.0 to −25.0),
+27.5 for DATAFARM (−35.0 to −20.0) and 20.8 for TAMP (−28.3 to −14.2).
+
+The [trial records](results/franka_retention/long/trials.csv) show that at
+12,000 steps only 34 of 360 placement trials exhausted FAST retries. Among
+the other 326 trials, just two completed the task. Motion flags do not
+reduce these physical success counts. The checkpoint comparisons are
+exploratory, with one training seed and repeated use of the same scenes.
+The results do not establish that the demonstrations are exhausted or
+that any method is better aligned with human behavior.
+
+### Training and evaluation protocol
+
 The extended experiment asks whether additional updates on the same 50
 demonstrations improve microwave opening and how they affect the two
 held-out tasks. Each method starts from π₀-FAST-DROID with seed 42 and
