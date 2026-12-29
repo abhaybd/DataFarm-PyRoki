@@ -293,11 +293,11 @@ def make_urdf(model, data, output):
     ET.ElementTree(root).write(output, encoding="unicode")
 
 
-def initial_state(model):
+def initial_state(model, home=HOME):
     data = mujoco.MjData(model)
-    for i, q in enumerate(HOME, 1):
+    for i, q in enumerate(home, 1):
         data.qpos[model.joint(f"joint{i}").qposadr] = q
-    data.ctrl[:7] = HOME
+    data.ctrl[:7] = home
     data.ctrl[7] = 0.0  # Robotiq: zero=open, 255=close
     mujoco.mj_forward(model, data)
     for _ in range(300):

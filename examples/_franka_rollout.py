@@ -50,10 +50,10 @@ class PinchIK:
 
 
 class Episode:
-    def __init__(self, task, model):
+    def __init__(self, task, model, *, home=HOME):
         self.task = task
         self.model = model
-        self.data = initial_state(model)
+        self.data = initial_state(model, home)
         if task.articulated:
             self.data.joint("travel").qpos[0] = task.joint(0)
             mujoco.mj_forward(model, self.data)

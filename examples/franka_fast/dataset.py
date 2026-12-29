@@ -19,9 +19,9 @@ BATCH = 8
 
 
 class Codec:
-    def __init__(self):
-        self.tokenizer = FASTTokenizer(LENGTH, "cache/fast")
-        stats = json.loads(STATS.read_text())["norm_stats"]
+    def __init__(self, *, stats_path=STATS, length=LENGTH):
+        self.tokenizer = FASTTokenizer(length, "cache/fast")
+        stats = json.loads(stats_path.read_text())["norm_stats"]
         self.bounds = {
             key: np.array([v["q01"][:8], v["q99"][:8]], dtype=np.float32)
             for key, v in stats.items()
@@ -51,9 +51,12 @@ class Codec:
         return (*images, state, ids.astype("i"), mask, ar.astype("i"), loss)
 
 
-def batch(examples):
+def batch(examples, *, droid=False):
     base, wrist, s, tokens, mask, ar, loss = map(np.stack, zip(*examples, strict=True))
     images = dict(base_0_rgb=base, wrist_0_rgb=wrist)
+    if droid:
+        # OpenPI's DroidInputs for FAST leaves the black second view unmasked.
+        images = dict(base_0_rgb=base, base_1_rgb=np.zeros_like(base), wrist_0_rgb=wrist)
     return Observation.from_dict(
         dict(
             image=images,

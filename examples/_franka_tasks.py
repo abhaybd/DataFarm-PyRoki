@@ -89,8 +89,15 @@ class Task:
     def insert(self):
         return self.target.xyz - [0.085, 0, -0.033] if self.name == "mug" else None
 
-    def model(self, assets):
+    def model(self, assets, *, droid_mount=False):
         scene = robot_scene(assets)
+        if droid_mount:
+            # DROID's 2F-85 adapter rotates the mount 90 degrees about link7.
+            # Leave the flange frame unrotated for the hand-eye calibration.
+            scene.find(".//body[@name='attachment']").set("quat", "1 0 0 0")
+            mount = scene.find(".//body[@name='rq_base_mount']")
+            mount.set("quat", "1 0 0 1")
+            mount.set("pos", "0 0 0.004")
         scene.set("model", self.name)
         world = scene.find("worldbody")
         if self.name != "block":

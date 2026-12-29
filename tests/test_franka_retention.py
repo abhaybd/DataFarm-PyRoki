@@ -1,0 +1,99 @@
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+mj = pytest.importorskip("mujoco")
+
+
+@pytest.fixture(autouse=True)
+def examples(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "examples"))
+    monkeypatch.syspath_prepend(str(ROOT / "examples/franka_fast"))
+
+
+def test_droid_projection_and_resize():
+    from droid_sim import HEIGHT, RIGS, WIDTH, pad
+
+    eyes = [
+        SimpleNamespace(pos=np.zeros(3), forward=np.zeros(3), up=np.zeros(3), frustum_near=0.02)
+        for _ in range(2)
+    ]
+    renderer = SimpleNamespace(
+        scene=SimpleNamespace(camera=eyes),
+        width=WIDTH,
+        height=HEIGHT,
+        render=lambda: np.full((HEIGHT, WIDTH, 3), 127, dtype=np.uint8),
+    )
+    for rig in RIGS.values():
+        for lens in (rig.zed2, rig.mini):
+            im = pad(lens.render(renderer, np.zeros(3), np.eye(3)))
+            assert im.shape == (224, 224, 3)
+            assert (im[49:-49] == 127).all() and not im[:49].any() and not im[-49:].any()
+            for eye in eyes:
+                fx, fy, cx, cy = lens.k
+                np.testing.assert_allclose(eye.pos, lens.xyz)
+                assert eye.forward @ eye.up == pytest.approx(0)
+                assert eye.frustum_top * fy / eye.frustum_near == pytest.approx(cy)
+                assert eye.frustum_bottom * fy / eye.frustum_near == pytest.approx(cy - HEIGHT)
+                assert WIDTH / 2 - eye.frustum_center * fx / eye.frustum_near == pytest.approx(cx)
+        p, r = rig.zed2.pose(np.zeros(3), np.eye(3))
+        assert r[:, 2] @ ([0.45, 0, 0.12] - p) > 0.5
+
+
+def test_droid_action_units_and_clock():
+    from droid_sim import track
+
+    q = np.zeros(7)
+    controls = []
+
+    def step(ctrl):
+        controls.append(ctrl)
+        q[:] = ctrl[:7]
+
+    ep = SimpleNamespace(
+        data=SimpleNamespace(qpos=q),
+        step=step,
+        model=SimpleNamespace(jnt_range=np.tile([-2.0, 2.0], (7, 1))),
+    )
+    actions = np.zeros((15, 8))
+    actions[:, 0] = 0.5
+    actions[:8, -1] = 0.8
+    track(ep, actions[:8], 0)
+    track(ep, actions[8:], 8)
+    assert len(controls) == 50
+    assert controls[0][0] == pytest.approx(0.1)
+    assert controls[-1][0] == pytest.approx(1.5)
+    np.testing.assert_array_equal(np.array(controls)[:, 7], 255 * (np.arange(50) < 27))
+
+
+def test_wrist_extrinsics_rigid_on_unrotated_flange():
+    from _franka_tasks import Task
+    from _pick_place_scene import MENAGERIE_COMMIT
+    from droid_sim import RESET, RIGS
+
+    assets = ROOT / "work/assets" / MENAGERIE_COMMIT
+    if not (assets / "download_complete.json").is_file():
+        pytest.skip("Run the Franka benchmark to cache the robot assets")
+    task = Task.sample("block", 10000)
+    model = task.model(assets, droid_mount=True)
+    data = mj.MjData(model)
+    lens = RIGS["right"].mini
+    poses = []
+    for q in (RESET, RESET + [0.3, 0.1, 0.1, 0.2, 0, 0, 0.6]):
+        data.qpos[:7] = q
+        mj.mj_forward(model, data)
+        link = data.body("link7")
+        flange = data.site("attachment_site")
+        R = link.xmat.reshape(3, 3)
+        np.testing.assert_allclose(flange.xmat, link.xmat, atol=1e-7)
+        pos, rot = lens.pose(flange.xpos, flange.xmat.reshape(3, 3))
+        poses.append(pos)
+        np.testing.assert_allclose(
+            R.T @ (pos - link.xpos), np.array(lens.xyz) + [0, 0, 0.107], atol=1e-7
+        )
+        np.testing.assert_allclose(data.site("rq_pinch").xmat, link.xmat, atol=1e-7)
+        assert (data.site("rq_pinch").xpos - pos) @ rot[:, 2] > 0.12
+    assert np.linalg.norm(poses[1] - poses[0]) > 0.08
