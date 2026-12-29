@@ -352,3 +352,63 @@ def test_decode_after_opening_preserves_other_motion_checks():
     assert score(row, "open_microwave")["reason"] == "collision"
     row["reached"] = False
     assert score(row, "open_microwave")["reason"] == "FAST retries exhausted"
+
+
+def test_long_run_reports_only_complete_tasks_and_paired_changes(tmp_path, monkeypatch):
+    import json
+
+    import retention_long_report as report
+    from retention_long import checkpoint_name
+
+    monkeypatch.setattr(report, "PILOT", ROOT / report.PILOT)
+
+    def write(task, start, step, wins):
+        run = checkpoint_name("droid-ocbench-open_microwave-50-long", step)
+        folder = tmp_path / "rgb/filament" / run / f"{task}-{start}"
+        folder.mkdir(parents=True)
+        rows = [
+            dict(
+                seed=start + i,
+                task=task,
+                rig="left" if i % 2 else "right",
+                checkpoint=run,
+                renderer="filament",
+                resolution=[1280, 720],
+                chunk=8,
+                hybrid=False,
+                seconds_budget=30,
+                success=False,
+                pick_place=i < wins,
+                decode_after_success=i == 0,
+                decode_exhausted=i == 0,
+            )
+            for i in range(20)
+        ]
+        path = folder / "results.json"
+        path.write_text(json.dumps(rows))
+        return path
+
+    write("bowl", 13000, 3000, 10)
+    partial, _ = report.collect(tmp_path)
+    assert all(r["step"] == 0 for r in partial)
+    for step in (3000, 6000):
+        for start in (13000, 13020, 13040, 14000, 14020, 14040):
+            if start == 13000 and step == 3000:
+                continue
+            last = write(
+                "bowl" if start < 14000 else "tabletop", start, step, 10 if step == 3000 else 15
+            )
+    summary, trials = report.collect(tmp_path)
+    pooled = [r for r in summary if r["task"] == "pooled"]
+    assert [(r["step"], r["wins"], r["n"]) for r in pooled] == [
+        (0, 80, 120),
+        (3000, 60, 120),
+        (6000, 90, 120),
+    ]
+    assert pooled[-1]["delta_vs_3000"] == pytest.approx(0.25)
+    assert pooled[-1]["delta_vs_untuned"] == pytest.approx(10 / 120)
+    assert pooled[-1]["after_success"] == 6
+    assert len(trials) == 140 + 2 * 120
+    last.write_text("[]")
+    with pytest.raises(ValueError, match="Unexpected evaluation seeds"):
+        report.collect(tmp_path)
