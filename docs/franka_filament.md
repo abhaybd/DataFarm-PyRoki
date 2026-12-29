@@ -336,3 +336,55 @@ done
 "$PY" "$here/retention_rgb_plot.py" transfer --transfer
 "$PY" "$here/retention_rgb_video.py" tabletop 14009 hybrid_prompt.mp4 --conditions filament-hybrid/untuned --control
 ```
+
+## Longer microwave fine-tunes
+
+The extended experiment asks whether additional updates on the same 50
+demonstrations improve microwave opening and how they affect the two
+held-out tasks. Each method starts from π₀-FAST-DROID with seed 42 and
+batch size 8. The original exports contain inference weights only.
+Replaying the first 3,000 steps reconstructs the optimizer history and
+keeps Adam moments, FP32 weights and the sampler continuous through
+step 12,000. Use the new step-3,000 snapshot as the reference for longer
+training.
+
+| Update | Learning rate |
+| --- | --- |
+| 0–150 | Linear warmup from 1e-7 to 1e-5 |
+| 150–3,000 | Cosine decay to 1e-6 |
+| 3,000–12,000 | Constant 1e-6 |
+
+This is the pilot schedule with its final rate held fixed. OpenPI's
+[full DROID recipe](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/training/config.py#L832-L855)
+starts from FAST-base and uses batch size 256, 1,000 warmup steps and
+a constant 5e-5 afterward. A plateau here would leave open whether more
+training at a different learning rate helps.
+
+At 1,500, 3,000, 6,000, 9,000 and 12,000 steps each trainer exports a
+standalone BF16 checkpoint. Seven evaluation jobs per checkpoint use
+the same 20-scene batches as the pilot. Microwave success counts physical
+openings on all 20 source scenes using Classic. Placement success uses
+the two sets of 60 Filament scenes above. The pooled placement rate covers
+all 120 scenes. Strict motion checks and exhausted retries are separate
+diagnostics. The report publishes each task only when its full set of
+scenes is available. It gives Wilson 95% intervals for rates and paired
+bootstrap intervals for changes from step zero and step 3,000, stratified
+by task and rig. These repeated evaluations use a single training seed.
+
+Run from a fresh Della directory with the pilot's cache, work directory,
+initialization file and Python environment. The Slurm array indices select
+OCBench, DATAFARM and TAMP respectively.
+
+```bash
+mkdir -p logs runs
+sbatch --job-name=long-droid --array=45-47 --time=06:00:00 examples/franka_fast/train.sh --retention --extended --submit-evals
+```
+
+From the local repository root, use the remote experiment directory as
+`REMOTE` (in `host:path` form). The sync skips model weights and trajectories.
+The report reads untuned outcomes from the pilot CSVs in this repository.
+
+```bash
+bash examples/franka_fast/retention_long_sync.sh "$REMOTE"
+PYTHONPATH=examples:examples/franka_fast python examples/franka_fast/retention_long_report.py work/retention/long --out work/retention/long/report
+```
