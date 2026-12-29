@@ -6,6 +6,41 @@ The [earlier screen](franka_retention.md) found frequent reaches, even
 when the prompt asked for something else. Here the robot needs to lift the
 object and leave it at the requested destination.
 
+## Confirmation on fresh scenes
+
+The strongest zero-shot task was **putting a tall red block in the bowl**.
+On 60 new scenes Filament gave 46 complete placements with the standard
+servos and 51 with hybrid feedback. Only 8 and 7 respectively passed all
+motion checks. We keep these outcomes distinct throughout.
+
+| Task | Classic placements | Filament placements | Filament success with 95% CI | Paired gain in points with 95% CI | Strict passes, Classic / Filament |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Brick into bowl | 7/60 | 31/60 | 52% [39, 64] | +40 [25, 55] | 4 / 14 |
+| Tall block into bowl | 12/60 | 46/60 | 77% [65, 86] | +57 [43, 70] | 4 / 8 |
+| Pooled | 19/120 | 77/120 | 64% | +48 | 8 / 22 |
+
+The table uses standard servos. Brick trials use seeds 13000–13059.
+Tall-block trials use 14000–14059. Each set has 30 trials per rig.
+The right and left rigs yielded 20 and 11 Filament brick placements
+respectively, and 22 and 24 tall-block placements. These differ in both
+the exterior and wrist calibrations. The apparent side preference on the
+brick did not generalize to the taller block.
+
+The [hybrid test](results/franka_retention/transfer/tabletop/hybrid/summary.csv)
+achieved 85% [74, 92] placements with Filament. All 44 placements that
+failed the stricter checks exceeded the tracking threshold. Two more
+episodes ended with the object in the bowl but exhausted FAST retries.
+All 51 completed placements, and all 77 standard-servo Filament placements,
+had at least 100 ms of simultaneous left and right pad contact with the
+raised object. The [grasp audit](../examples/franka_fast/retention_grasp_check.py)
+recomputed contacts from recorded poses independently of the event scorer.
+
+When the prompt requested placement **next to** the bowl, the in-bowl
+event occurred 0/60 times in each of the three Filament tests. This
+indicates instruction sensitivity. It does not show that the robot
+successfully placed the block beside the bowl. On the tall-block control
+with hybrid impedance the robot never achieved a qualifying lift.
+
 ## Paired zero-shot screen
 
 ![Close, lift and placement rates with 95% Wilson intervals](results/franka_retention/renderer/phases.png)
@@ -147,9 +182,6 @@ for mode in classic filament; do
   for task in bowl tabletop; do
     sbatch examples/franka_fast/retention_rgb.sh "$mode" "$task" --hybrid --output "rgb/$mode-hybrid"
   done
-  for seed in 13000 13020 13040; do
-    sbatch examples/franka_fast/retention_rgb.sh "$mode" bowl --start "$seed"
-  done
 done
 ```
 
@@ -225,4 +257,7 @@ for task in bowl tabletop; do
 done
 # After all evaluations complete
 "$PY" "$here/retention_transfer.py" --out transfer
+"$PY" "$here/retention_rgb_plot.py" transfer --transfer
+"$PY" "$here/retention_grasp_check.py" transfer/{bowl,tabletop}/filament transfer/tabletop/hybrid
+"$PY" "$here/retention_rgb_video.py" tabletop 14009 hybrid_prompt.mp4 --conditions filament-hybrid/untuned --control
 ```

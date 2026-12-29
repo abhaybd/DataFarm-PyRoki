@@ -15,21 +15,26 @@ from retention import Probe
 from retention_rgb_report import phases
 
 
-def replay(root, task, seed, out, conditions):
+def replay(root, task, seed, out, conditions, control=False):
     assets = fetch_assets(Path("work/assets"))
     ep = Probe(task, seed, assets)
     engine = Filament(2)
     scene = engine.scene(ep.model)
     traces = []
-    for name in conditions:
-        (folder,) = [p for p in (root / name).glob(f"{task}-*") if (p / f"{seed}.npz").exists()]
+    if control and (len(conditions) != 1 or task == "block"):
+        raise ValueError("Specify one condition and a bowl task for prompt comparison")
+    probes = [(name, task) for name in conditions]
+    if control:
+        probes.append((conditions[0], "beside_" + task))
+    for name, probe in probes:
+        (folder,) = [p for p in (root / name).glob(f"{probe}-*") if (p / f"{seed}.npz").exists()]
         row = next(
             a for a in json.loads((folder / "results.json").read_text()) if a["seed"] == seed
         )
         row.update(phases(folder, row))
         with np.load(folder / f"{seed}.npz") as saved:
             traces.append((saved["qpos"], row))
-    if len({(r["prompt"], r["rig"]) for _, r in traces}) != 1:
+    if len({(None if control else r["prompt"], r["rig"]) for _, r in traces}) != 1:
         raise ValueError("Mismatched cameras or prompts")
     with (
         mj.Renderer(ep.model, height=360, width=640) as classic,
@@ -42,7 +47,12 @@ def replay(root, task, seed, out, conditions):
             time = min(31.2, frame * 0.16)
             canvas = Image.new("RGB", (1152, 60 + 370 * len(traces)), "#0e1926")
             draw = ImageDraw.Draw(canvas)
-            draw.text((16, 12), row["prompt"].capitalize(), font=font, fill="white")
+            title = row["prompt"].capitalize()
+            if control:
+                title = f"Destination prompt   /   {row['renderer'].title()}"
+                if row.get("hybrid"):
+                    title += "   /   Hybrid impedance"
+            draw.text((16, 12), title, font=font, fill="white")
             draw.text(
                 (1136, 12),
                 f"Seed {seed}   /   {row['rig'].title()} exterior   /   {time:4.1f} s   /   4×",
@@ -64,21 +74,27 @@ def replay(root, task, seed, out, conditions):
                 label = r["renderer"].title()
                 if r["checkpoint"] != "pi0_fast_droid":
                     label += "   /   " + r["checkpoint"]
+                if control:
+                    label = r["prompt"].capitalize()
                 draw.text(
                     (16, y + 334), label + "    /    ZED 2 exterior", font=small, fill="#bddbed"
                 )
                 draw.text((592, y + 334), "ZED Mini wrist", font=small, fill="#bddbed")
-                if time >= 29:
+                if time >= 31.2:
                     verdict = (
                         "Pass"
                         if r["success"]
                         else ("Placed, failed motion check" if r["reached"] else "No placement")
                     )
+                    if r["reason"] == "FAST retries exhausted":
+                        verdict = "FAST retries exhausted"
+                    if control:
+                        verdict = "In bowl" if r["pick_place"] else "No in-bowl placement"
                     draw.text(
                         (1136, y + 334),
                         verdict,
                         font=small,
-                        fill="#9befc3" if r["success"] else "#ffbcaf",
+                        fill="#bddbed" if control else ("#9befc3" if r["success"] else "#ffbcaf"),
                         anchor="ra",
                     )
             if not frame:
@@ -93,4 +109,5 @@ if __name__ == "__main__":
     p.add_argument("seed", type=int)
     p.add_argument("out", type=Path)
     p.add_argument("--conditions", nargs="+", default=["classic/untuned", "filament/untuned"])
+    p.add_argument("--control", action="store_true")
     replay(**vars(p.parse_args()))
