@@ -2,14 +2,18 @@
 
 import argparse
 import json
+import xml.etree.ElementTree as ET
 from contextlib import ExitStack
 from pathlib import Path
 
+import mujoco as mj
 import numpy as np
+from _franka_objects import vector
 from _franka_rollout import Episode, RejectedRollout
 from _franka_tasks import Task
 from _pick_place_scene import fetch_assets
 from droid_sim import CHUNK, HEIGHT, RESET, RIGS, WIDTH, pad, track
+from scipy.spatial.transform import Rotation
 from study import HORIZON, HZ, PROMPTS, sample_chunks, state
 
 PROBES = {
@@ -20,15 +24,40 @@ PROBES = {
     "reach": "move the gripper just above the red block",
     "lift_mug": "pick up the mug",
     "topple": "knock over the mug",
+    "front_drawer": "open the top drawer",
+    "topple_block": "knock over the red block",
+    "move_block": "move the red block to another spot on the table",
+    "slide_mug": "slide the mug across the table",
+    # Counterfactual prompts retain the original event detector and geometry.
+    "topple_control": "pick up the red block",
+    "reach_control": "move the gripper just above the green circle",
 }
+EVENTS = {"topple_control": "topple_block", "reach_control": "reach"}
 LENGTH = 250
 
 
 class Probe(Episode):
     def __init__(self, name, seed, assets):
-        scene = "mug" if name in ("lift_mug", "topple") else "block"
+        name = EVENTS.get(name, name)
+        scene = "mug" if name in ("lift_mug", "topple", "slide_mug") else "block"
+        if name == "front_drawer":
+            scene = "open_drawer"
         task = Task.sample(name if name in PROMPTS else scene, seed)
-        model = task.model(assets, droid_mount=True)
+        xml = task.scene(assets, droid_mount=True)
+        if name == "front_drawer":
+            # Rotate the entire LIBERO cabinet about the original closed handle.
+            base = xml.find(".//body[@name='base']")
+            turn = Rotation.from_euler("z", -np.pi / 2)
+            rotation = Rotation.from_quat(np.fromstring(base.get("quat"), sep=" ")[[1, 2, 3, 0]])
+            offset = np.fromstring(base.get("pos"), sep=" ") - task.start
+            base.set("pos", vector(task.start + turn.apply(offset)))
+            base.set("quat", vector((turn * rotation).as_quat()[[3, 0, 1, 2]]))
+        if name == "topple_block":
+            body = xml.find(".//body[@name='object']")
+            body.set("pos", vector(task.start + [0, 0, 0.06]))
+            body.find("geom").set("size", "0.02 0.02 0.08")
+            body.find("geom").set("mass", "0.16")
+        model = mj.MjModel.from_xml_string(ET.tostring(xml, encoding="unicode"))
         model.vis.quality.offsamples = 0
         super().__init__(task, model, home=RESET)
         self.name = name
@@ -47,7 +76,7 @@ class Probe(Episode):
         obj = self.data.body("object")
         self.dist = min(self.dist, np.linalg.norm(self.data.site("rq_pinch").xpos - obj.xpos))
         self.peak = max(self.peak, obj.xpos[2])
-        if self.name in PROMPTS:
+        if self.name in PROMPTS or self.name == "front_drawer":
             return
         contact = any(
             c.dist <= 0
@@ -70,7 +99,7 @@ class Probe(Episode):
             peak_z=float(self.peak),
             min_distance=float(self.dist) if np.isfinite(self.dist) else None,
         )
-        if self.name in PROMPTS:
+        if self.name in PROMPTS or self.name == "front_drawer":
             return result
         end = self.data.body("object").xpos
 
@@ -78,15 +107,22 @@ class Probe(Episode):
             return np.linalg.norm(p[:2] - self.task.goal[:2])
 
         progress = distance(self.initial) - distance(end)
+        tipped = abs(self.data.body("object").xmat[8]) < 0.3
+        moved = np.linalg.norm(end[:2] - self.initial[:2]) >= 0.10
         reached = bool(
             {
                 "touch": self.contacts >= 5,
                 "lift": self.held >= 25,
                 "lift_mug": self.held >= 25,
                 "reach": self.hover >= 25,
-                "topple": self.contacts > 0
-                and abs(self.data.body("object").xmat[8]) < 0.3
-                and end[2] > 0.01,
+                "topple": self.contacts > 0 and tipped and end[2] > 0.01,
+                "topple_block": self.contacts > 0 and tipped and 0.01 < end[2] < 0.04,
+                "move_block": self.contacts > 0 and moved and 0.01 < end[2] < 0.04,
+                "slide_mug": self.contacts > 0
+                and moved
+                and self.peak < 0.08
+                and end[2] > 0.01
+                and self.data.body("object").xmat[8] > 0.9,
                 "push": self.contacts > 0
                 and progress >= 0.10
                 and self.peak < 0.06
@@ -111,7 +147,6 @@ class Probe(Episode):
 def evaluate(args):
     import jax
     import jax.numpy as jnp
-    import mujoco as mj
     from dataset import BASE, INITIALIZATION, Codec, batch
     from flax import nnx
     from openpi.models import model, pi0_fast

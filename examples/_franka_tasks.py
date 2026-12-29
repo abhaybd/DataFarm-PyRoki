@@ -89,7 +89,7 @@ class Task:
     def insert(self):
         return self.target.xyz - [0.085, 0, -0.033] if self.name == "mug" else None
 
-    def model(self, assets, *, droid_mount=False):
+    def scene(self, assets, *, droid_mount=False):
         scene = robot_scene(assets)
         if droid_mount:
             # DROID's 2F-85 adapter rotates the mount 90 degrees about link7.
@@ -138,6 +138,10 @@ class Task:
                         world, "body", name="bowl", pos=vector([*self.goal[:2], 0.038])
                     )
                     vessel(scene, bowl, root, "bowl")
+        return scene
+
+    def model(self, assets, *, droid_mount=False):
+        scene = self.scene(assets, droid_mount=droid_mount)
         return mujoco.MjModel.from_xml_string(ET.tostring(scene, encoding="unicode"))
 
     def outcome(self, model, data, *, recent_support=False):

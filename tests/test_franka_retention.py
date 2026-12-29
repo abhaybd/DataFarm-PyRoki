@@ -134,3 +134,47 @@ def test_retention_rejects_legacy_traces_and_keeps_own_cache(tmp_path):
     with pytest.raises(ValueError, match="mount"):
         read_result(tmp_path, "block", 0, "ocbench", droid=True)
     assert not set(GRID[0].episodes()).intersection(GRID[0].episodes(DROID_ROOT))
+
+
+def test_paired_retention_separates_lost_and_gained():
+    from retention_report import summarize
+
+    def outcomes(wins):
+        return {
+            i: dict(
+                seed=i,
+                task="open_drawer",
+                rig="left" if i % 2 else "right",
+                prompt="open",
+                seconds_budget=30,
+                reason=None,
+                success=i in wins,
+                reached=i in wins,
+            )
+            for i in range(4)
+        }
+
+    after = outcomes([0, 3])
+    before = outcomes([0, 1])
+    row = summarize(after, before)
+    assert row["retention"] == 0.5 and row["change"] == 0
+    assert row["lost"] == row["gained"] == row["retained"] == 1
+    assert summarize(after, outcomes([]))["retention"] is None
+    after[3]["rig"] = "right"
+    with pytest.raises(ValueError, match="Mismatched"):
+        summarize(after, before)
+
+
+def test_counterfactuals_keep_rig_geometry_and_scoring():
+    from _pick_place_scene import MENAGERIE_COMMIT
+    from retention import EVENTS, PROBES, Probe
+
+    assets = ROOT / "work/assets" / MENAGERIE_COMMIT
+    if not (assets / "download_complete.json").is_file():
+        pytest.skip("Run the Franka benchmark to cache the robot assets")
+    for control, target in EVENTS.items():
+        a, b = Probe(control, 11000, assets), Probe(target, 11000, assets)
+        assert PROBES[control] != PROBES[target] and a.name == b.name == target
+        np.testing.assert_array_equal(a.data.qpos, b.data.qpos)
+        np.testing.assert_array_equal(a.model.geom_size, b.model.geom_size)
+        np.testing.assert_array_equal(a.model.body_mass, b.model.body_mass)
