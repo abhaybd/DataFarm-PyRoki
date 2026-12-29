@@ -1,6 +1,7 @@
 """Screen untuned π₀-FAST-DROID or measure a held-out task after single-task tuning."""
 
 import argparse
+import copy
 import json
 import xml.etree.ElementTree as ET
 from contextlib import ExitStack
@@ -31,6 +32,8 @@ PROBES = {
     # Counterfactual prompts retain the original event detector and geometry.
     "topple_control": "pick up the red block",
     "reach_control": "move the gripper just above the green circle",
+    "two_red": "move the gripper just above the red block",
+    "two_blue": "move the gripper just above the blue block",
 }
 EVENTS = {"topple_control": "topple_block", "reach_control": "reach"}
 LENGTH = 250
@@ -44,6 +47,23 @@ class Probe(Episode):
             scene = "open_drawer"
         task = Task.sample(name if name in PROMPTS else scene, seed)
         xml = task.scene(assets, droid_mount=True)
+        self.colors = {}
+        self.runs = {}
+        self.first = None
+        if name in ("two_red", "two_blue"):
+            # Swap colors independently of the camera side. Both prompts run
+            # on the same geometry. Only the first sustained reach counts.
+            world = xml.find("worldbody")
+            world.remove(world.find("geom[@type='cylinder']"))
+            original = world.find("body[@name='object']")
+            other = copy.deepcopy(original)
+            other.set("name", "second_block")
+            other.set("pos", vector([*task.goal[:2], task.start[2]]))
+            world.append(other)
+            red, blue = (original, other) if seed // 2 % 2 == 0 else (other, original)
+            blue.find("geom").set("rgba", "0.10 0.35 0.94 1")
+            self.colors = {red.get("name"): "red", blue.get("name"): "blue"}
+            self.runs = dict.fromkeys(self.colors, 0)
         if name == "front_drawer":
             # Rotate the entire LIBERO cabinet about the original closed handle.
             base = xml.find(".//body[@name='base']")
@@ -77,6 +97,16 @@ class Probe(Episode):
         self.dist = min(self.dist, np.linalg.norm(self.data.site("rq_pinch").xpos - obj.xpos))
         self.peak = max(self.peak, obj.xpos[2])
         if self.name in PROMPTS or self.name == "front_drawer":
+            return
+        if self.colors:
+            if self.first is None:
+                for body, color in self.colors.items():
+                    delta = self.data.site("rq_pinch").xpos - self.data.body(body).xpos
+                    above = np.linalg.norm(delta[:2]) <= 0.04 and 0.02 <= delta[2] <= 0.08
+                    self.runs[body] = self.runs[body] + 1 if above else 0
+                hits = [c for b, c in self.colors.items() if self.runs[b] >= 25]
+                if hits:
+                    self.first = hits[0] if len(hits) == 1 else "tie"
             return
         contact = any(
             c.dist <= 0
@@ -115,6 +145,8 @@ class Probe(Episode):
                 "lift": self.held >= 25,
                 "lift_mug": self.held >= 25,
                 "reach": self.hover >= 25,
+                "two_red": self.first == "red",
+                "two_blue": self.first == "blue",
                 "topple": self.contacts > 0 and tipped and end[2] > 0.01,
                 "topple_block": self.contacts > 0 and tipped and 0.01 < end[2] < 0.04,
                 "move_block": self.contacts > 0 and moved and 0.01 < end[2] < 0.04,
@@ -140,6 +172,7 @@ class Probe(Episode):
             contact_ticks=self.contacts,
             lift_ticks=self.held,
             hover_ticks=self.hover,
+            first_color=self.first,
             progress_m=float(progress),
         )
 

@@ -82,7 +82,9 @@ class Episode:
             names = self.names[a], self.names[b]
             if set(names) == {"world", "link0"} or all(n.startswith("rq_") for n in names):
                 continue
-            if "object" in names and any(n.startswith("rq_") for n in names):
+            if ("object" in names or "second_block" in names) and any(
+                n.startswith("rq_") for n in names
+            ):
                 if not self.task.articulated or any(
                     self.model.geom(int(g)).name.startswith(("handle", "support_")) for g in c.geom
                 ):

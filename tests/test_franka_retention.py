@@ -178,3 +178,27 @@ def test_counterfactuals_keep_rig_geometry_and_scoring():
         np.testing.assert_array_equal(a.data.qpos, b.data.qpos)
         np.testing.assert_array_equal(a.model.geom_size, b.model.geom_size)
         np.testing.assert_array_equal(a.model.body_mass, b.model.body_mass)
+
+
+def test_two_color_reach_counterbalances_side_and_keeps_first_choice():
+    from _pick_place_scene import MENAGERIE_COMMIT
+    from retention import Probe
+
+    assets = ROOT / "work/assets" / MENAGERIE_COMMIT
+    if not (assets / "download_complete.json").is_file():
+        pytest.skip("Run the Franka benchmark to cache the robot assets")
+    for i in range(4):
+        a, b = [Probe(k, 12000 + i, assets) for k in ("two_red", "two_blue")]
+        np.testing.assert_array_equal(a.data.qpos, b.data.qpos)
+        np.testing.assert_array_equal(a.model.geom_rgba, b.model.geom_rgba)
+        assert a.colors["object"] == ("red" if i < 2 else "blue")
+        # Move the bodies beneath the stationary pinch in turn.
+        for obj in ("object", "second_block"):
+            for _ in range(26):
+                j = a.model.body(obj).jntadr[0]
+                q = a.model.jnt_qposadr[j]
+                a.data.qpos[q : q + 3] = a.data.site("rq_pinch").xpos - [0, 0, 0.06]
+                a.data.qvel[:] = 0
+                a.step(a.data.ctrl.copy())
+            assert a.first == a.colors["object"]
+            a.data.qpos[q : q + 3] = a.model.qpos0[q : q + 3]
