@@ -15,7 +15,7 @@ import orbax.checkpoint as ocp
 from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, Demonstrations, human_batches
 from flax import nnx
 from openpi.models import model, pi0_fast
-from retention_long import DECAY_STEPS, STEPS, snapshot
+from retention_long import CONSTANT_LR, INITIAL_LR, STEPS, WARMUP_STEPS, extended_schedule, snapshot
 from study import GRID, HORIZON
 
 
@@ -66,13 +66,20 @@ def train(run, smoke, *, droid=False, extended=False, submit_evals=False):
     if droid:
         manifest.update(protocol="droid", run=directory.name)
     if extended:
-        manifest.update(decay_steps=DECAY_STEPS, end_lr=1e-6, snapshots=STEPS)
+        manifest.update(
+            schedule="warmup_constant",
+            warmup_steps=WARMUP_STEPS,
+            initial_lr=INITIAL_LR,
+            constant_lr=CONSTANT_LR,
+            snapshots=STEPS,
+        )
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2))
     graph, params = initialize(droid_length if droid else LENGTH)
     # FP32 master weights. All SigLIP, projector and language weights receive gradients.
-    # Optax clamps cosine decay at its endpoint. Preserve the pilot prefix exactly.
-    decay = DECAY_STEPS if extended else steps
-    lr = optax.warmup_cosine_decay_schedule(1e-7, 1e-5, min(150, decay // 3), decay, 1e-6)
+    if extended:
+        lr = extended_schedule()
+    else:
+        lr = optax.warmup_cosine_decay_schedule(1e-7, 1e-5, min(150, steps // 3), steps, 1e-6)
     optim = optax.chain(
         optax.clip_by_global_norm(1.0),
         optax.adamw(lr, b2=0.95, weight_decay=1e-10, mu_dtype=jnp.bfloat16),
@@ -119,7 +126,11 @@ def train(run, smoke, *, droid=False, extended=False, submit_evals=False):
                 value = float(value)
                 if not np.isfinite(value):
                     raise ValueError(f"Nonfinite loss on step {i}")
-                line = json.dumps(dict(step=i, loss=value, elapsed=time.monotonic() - start))
+                record = dict(step=i, loss=value, elapsed=time.monotonic() - start)
+                if extended:
+                    # The optimizer counts updates from zero.
+                    record["lr"] = float(lr(i - 1))
+                line = json.dumps(record)
                 print(line, flush=True)
                 print(line, file=metrics, flush=True)
             if extended and i in STEPS:

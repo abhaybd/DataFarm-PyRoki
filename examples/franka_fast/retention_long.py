@@ -6,7 +6,17 @@ import subprocess
 import numpy as np
 
 STEPS = (1500, 3000, 6000, 9000, 12000)
-DECAY_STEPS = 3000
+REFERENCE_STEP = 3000
+WARMUP_STEPS = 150
+INITIAL_LR = 1e-7
+CONSTANT_LR = 1e-5
+
+
+def extended_schedule():
+    """Linear warmup, then Optax holds the final value for all remaining updates."""
+    import optax
+
+    return optax.linear_schedule(INITIAL_LR, CONSTANT_LR, WARMUP_STEPS)
 
 
 def checkpoint_name(run, step):

@@ -2,7 +2,7 @@
 # Run from the local repository root. Fetch only metadata and completed rollouts.
 set -euo pipefail
 remote=${1:?Expected a Della experiment directory}
-local_root=${2:-work/retention/long}
+local_root=${2:-work/retention/constant}
 mkdir -p "$local_root"
 rsync -at --prune-empty-dirs \
     --exclude='params/' --exclude='/cache' --exclude='/work' --exclude='/src' \

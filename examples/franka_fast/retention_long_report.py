@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from paired import bootstrap, wilson
-from retention_long import DECAY_STEPS, STEPS, checkpoint_name
+from retention_long import REFERENCE_STEP, STEPS, checkpoint_name
 from study import METHODS
 
 PILOT = Path("docs/results/franka_retention")
@@ -114,7 +114,7 @@ def collect(root):
                     trials.extend(dict(**key, **r) for r in rows)
                 if step == 0:
                     baseline[task] = rows
-                if step == DECAY_STEPS:
+                if step == REFERENCE_STEP:
                     previous[task] = rows
                 wins = sum(r["completed"] for r in rows)
                 rate, lo, hi = wilson(wins, len(rows))
@@ -130,7 +130,7 @@ def collect(root):
                     exhausted=sum(r["exhausted"] for r in rows),
                     after_success=sum(r["after_success"] for r in rows),
                 )
-                for label, ref in (("untuned", baseline), ("3000", previous)):
+                for label, ref in (("untuned", baseline), (str(REFERENCE_STEP), previous)):
                     values = difference(rows, ref[task]) if task in ref and step else (None,) * 3
                     for field, value in zip(("delta", "lo95", "hi95"), values, strict=True):
                         stats[f"{field}_vs_{label}"] = value

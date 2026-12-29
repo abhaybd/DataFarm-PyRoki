@@ -342,19 +342,15 @@ done
 The extended experiment asks whether additional updates on the same 50
 demonstrations improve microwave opening and how they affect the two
 held-out tasks. Each method starts from π₀-FAST-DROID with seed 42 and
-batch size 8. The original exports contain inference weights only.
-Replaying the first 3,000 steps reconstructs the optimizer history and
-keeps Adam moments, FP32 weights and the sampler continuous through
-step 12,000. Use the new step-3,000 snapshot as the reference for longer
-training.
+batch size 8. Each run starts fresh, with continuous Adam moments, FP32
+weights and sampling through step 12,000. Compare longer training with the
+new 3,000-step snapshot from the same run. The earlier pilot used cosine
+decay and remains a separate experiment.
 
-| Update | Learning rate |
-| --- | --- |
-| 0–150 | Linear warmup from 1e-7 to 1e-5 |
-| 150–3,000 | Cosine decay to 1e-6 |
-| 3,000–12,000 | Constant 1e-6 |
-
-This is the pilot schedule with its final rate held fixed. OpenPI's
+The learning rate rises linearly from 1e-7 to 1e-5 over 150 updates and
+then stays at **1e-5**. This preserves the pilot's peak and warmup. The
+manifest records the schedule and the loss log includes the rate used
+for each logged update. OpenPI's
 [full DROID recipe](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/training/config.py#L832-L855)
 starts from FAST-base and uses batch size 256, 1,000 warmup steps and
 a constant 5e-5 afterward. A plateau here would leave open whether more
@@ -377,7 +373,7 @@ OCBench, DATAFARM and TAMP respectively.
 
 ```bash
 mkdir -p logs runs
-sbatch --job-name=long-droid --array=45-47 --time=06:00:00 examples/franka_fast/train.sh --retention --extended --submit-evals
+sbatch --job-name=const-droid --array=45-47 --time=06:00:00 examples/franka_fast/train.sh --retention --extended --submit-evals
 ```
 
 From the local repository root, use the remote experiment directory as
@@ -386,5 +382,5 @@ The report reads untuned outcomes from the pilot CSVs in this repository.
 
 ```bash
 bash examples/franka_fast/retention_long_sync.sh "$REMOTE"
-PYTHONPATH=examples:examples/franka_fast python examples/franka_fast/retention_long_report.py work/retention/long --out work/retention/long/report
+PYTHONPATH=examples:examples/franka_fast python examples/franka_fast/retention_long_report.py work/retention/constant --out work/retention/constant/report
 ```
