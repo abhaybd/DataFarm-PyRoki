@@ -1,0 +1,5 @@
+task,run,wins,trials,success,lo95,hi95,left,left_trials,right,right_trials,reached,exhausted,before,retained,lost,gained,retention,change,change_lo95,change_hi95
+open_microwave,untuned,0,20,0.0,0,0.16112515805281932,0,10,0,10,2,0,0,0,0,0,,0.0,0.0,0.0
+open_microwave,droid-ocbench-open_microwave-50,12,20,0.6,0.38658150076225317,0.7811934676271829,6,10,6,10,14,4,0,0,0,12,,0.6,0.4,0.8
+open_microwave,droid-datafarm-open_microwave-50,14,20,0.7,0.4810271816464766,0.8545227551323957,6,10,8,10,15,1,0,0,0,14,,0.7,0.5,0.9
+open_microwave,droid-tamp-open_microwave-50,4,20,0.2,0.08065766257979806,0.4160174322518936,1,10,3,10,11,9,0,0,0,4,,0.2,0.05,0.39999999999999997

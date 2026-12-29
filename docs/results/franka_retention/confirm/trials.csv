@@ -1,0 +1,961 @@
+task,run,seed,rig,success,reached,first_color,reason,resamples
+reach,untuned,11000,right,True,True,,,0
+reach,untuned,11001,left,False,True,,joint tracking,0
+reach,untuned,11002,right,True,True,,,0
+reach,untuned,11003,left,False,True,,joint tracking,0
+reach,untuned,11004,right,True,True,,,0
+reach,untuned,11005,left,False,False,,joint tracking,0
+reach,untuned,11006,right,True,True,,,0
+reach,untuned,11007,left,False,True,,joint tracking,0
+reach,untuned,11008,right,False,True,,joint tracking,0
+reach,untuned,11009,left,True,True,,,0
+reach,untuned,11010,right,False,True,,joint tracking,0
+reach,untuned,11011,left,True,True,,,0
+reach,untuned,11012,right,True,True,,,0
+reach,untuned,11013,left,False,True,,joint tracking,0
+reach,untuned,11014,right,False,False,,task goal,0
+reach,untuned,11015,left,False,True,,joint tracking,0
+reach,untuned,11016,right,True,True,,,0
+reach,untuned,11017,left,True,True,,,0
+reach,untuned,11018,right,False,True,,joint tracking,0
+reach,untuned,11019,left,False,False,,joint tracking,0
+reach,untuned,11020,right,True,True,,,0
+reach,untuned,11021,left,False,True,,joint tracking,0
+reach,untuned,11022,right,True,True,,,0
+reach,untuned,11023,left,False,False,,joint tracking,0
+reach,untuned,11024,right,True,True,,,0
+reach,untuned,11025,left,False,False,,task goal,0
+reach,untuned,11026,right,False,False,,task goal,0
+reach,untuned,11027,left,False,True,,joint tracking,0
+reach,untuned,11028,right,True,True,,,0
+reach,untuned,11029,left,False,True,,joint tracking,0
+reach,untuned,11030,right,True,True,,,0
+reach,untuned,11031,left,True,True,,,0
+reach,untuned,11032,right,True,True,,,0
+reach,untuned,11033,left,True,True,,,0
+reach,untuned,11034,right,True,True,,,3
+reach,untuned,11035,left,True,True,,,0
+reach,untuned,11036,right,True,True,,,0
+reach,untuned,11037,left,False,True,,joint tracking,0
+reach,untuned,11038,right,True,True,,,0
+reach,untuned,11039,left,False,True,,joint tracking,0
+reach,untuned,11040,right,True,True,,,0
+reach,untuned,11041,left,True,True,,,0
+reach,untuned,11042,right,True,True,,,0
+reach,untuned,11043,left,False,False,,joint tracking,0
+reach,untuned,11044,right,True,True,,,0
+reach,untuned,11045,left,False,False,,joint tracking,0
+reach,untuned,11046,right,True,True,,,0
+reach,untuned,11047,left,True,True,,,0
+reach,untuned,11048,right,True,True,,,0
+reach,untuned,11049,left,True,True,,,0
+reach,untuned,11050,right,True,True,,,0
+reach,untuned,11051,left,False,False,,task goal,0
+reach,untuned,11052,right,True,True,,,0
+reach,untuned,11053,left,True,True,,,0
+reach,untuned,11054,right,True,True,,,0
+reach,untuned,11055,left,False,False,,joint tracking,0
+reach,untuned,11056,right,True,True,,,0
+reach,untuned,11057,left,False,False,,task goal,0
+reach,untuned,11058,right,True,True,,,0
+reach,untuned,11059,left,True,True,,,0
+reach,droid-ocbench-open_microwave-50,11000,right,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11001,left,False,True,,joint tracking,3
+reach,droid-ocbench-open_microwave-50,11002,right,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11003,left,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11004,right,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11005,left,False,False,,FAST retries exhausted,8
+reach,droid-ocbench-open_microwave-50,11006,right,False,False,,joint tracking,3
+reach,droid-ocbench-open_microwave-50,11007,left,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11008,right,True,True,,,2
+reach,droid-ocbench-open_microwave-50,11009,left,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11010,right,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11011,left,False,False,,joint tracking,3
+reach,droid-ocbench-open_microwave-50,11012,right,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11013,left,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11014,right,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11015,left,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11016,right,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11017,left,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11018,right,True,True,,,1
+reach,droid-ocbench-open_microwave-50,11019,left,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11020,right,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11021,left,False,True,,joint tracking,3
+reach,droid-ocbench-open_microwave-50,11022,right,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11023,left,False,False,,FAST retries exhausted,3
+reach,droid-ocbench-open_microwave-50,11024,right,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11025,left,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11026,right,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11027,left,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11028,right,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11029,left,False,True,,FAST retries exhausted,3
+reach,droid-ocbench-open_microwave-50,11030,right,False,False,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11031,left,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11032,right,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11033,left,False,True,,FAST retries exhausted,4
+reach,droid-ocbench-open_microwave-50,11034,right,True,True,,,0
+reach,droid-ocbench-open_microwave-50,11035,left,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11036,right,False,True,,collision,0
+reach,droid-ocbench-open_microwave-50,11037,left,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11038,right,False,True,,FAST retries exhausted,5
+reach,droid-ocbench-open_microwave-50,11039,left,False,False,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11040,right,False,True,,joint limits,0
+reach,droid-ocbench-open_microwave-50,11041,left,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11042,right,False,True,,joint tracking,4
+reach,droid-ocbench-open_microwave-50,11043,left,False,False,,FAST retries exhausted,3
+reach,droid-ocbench-open_microwave-50,11044,right,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11045,left,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11046,right,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11047,left,False,True,,joint tracking,3
+reach,droid-ocbench-open_microwave-50,11048,right,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11049,left,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11050,right,False,True,,FAST retries exhausted,3
+reach,droid-ocbench-open_microwave-50,11051,left,False,True,,FAST retries exhausted,4
+reach,droid-ocbench-open_microwave-50,11052,right,True,True,,,3
+reach,droid-ocbench-open_microwave-50,11053,left,False,True,,joint tracking,6
+reach,droid-ocbench-open_microwave-50,11054,right,False,False,,FAST retries exhausted,3
+reach,droid-ocbench-open_microwave-50,11055,left,False,False,,joint limits,1
+reach,droid-ocbench-open_microwave-50,11056,right,False,True,,joint tracking,1
+reach,droid-ocbench-open_microwave-50,11057,left,False,True,,joint tracking,0
+reach,droid-ocbench-open_microwave-50,11058,right,False,True,,joint tracking,2
+reach,droid-ocbench-open_microwave-50,11059,left,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11000,right,False,True,,joint limits,1
+reach,droid-datafarm-open_microwave-50,11001,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11002,right,False,False,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11003,left,True,True,,,1
+reach,droid-datafarm-open_microwave-50,11004,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11005,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11006,right,True,True,,,1
+reach,droid-datafarm-open_microwave-50,11007,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11008,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11009,left,True,True,,,1
+reach,droid-datafarm-open_microwave-50,11010,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11011,left,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11012,right,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11013,left,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11014,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11015,left,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11016,right,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11017,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11018,right,False,True,,joint tracking,2
+reach,droid-datafarm-open_microwave-50,11019,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11020,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11021,left,False,True,,joint limits,0
+reach,droid-datafarm-open_microwave-50,11022,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11023,left,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11024,right,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11025,left,False,True,,joint tracking,2
+reach,droid-datafarm-open_microwave-50,11026,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11027,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11028,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11029,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11030,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11031,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11032,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11033,left,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11034,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11035,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11036,right,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11037,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11038,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11039,left,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11040,right,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11041,left,True,True,,,1
+reach,droid-datafarm-open_microwave-50,11042,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11043,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11044,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11045,left,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11046,right,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11047,left,True,True,,,1
+reach,droid-datafarm-open_microwave-50,11048,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11049,left,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11050,right,True,True,,,1
+reach,droid-datafarm-open_microwave-50,11051,left,False,True,,joint tracking,1
+reach,droid-datafarm-open_microwave-50,11052,right,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11053,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11054,right,True,True,,,0
+reach,droid-datafarm-open_microwave-50,11055,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11056,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11057,left,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11058,right,False,True,,joint tracking,0
+reach,droid-datafarm-open_microwave-50,11059,left,False,True,,joint tracking,1
+reach,droid-tamp-open_microwave-50,11000,right,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11001,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11002,right,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11003,left,False,False,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11004,right,False,False,,FAST retries exhausted,6
+reach,droid-tamp-open_microwave-50,11005,left,False,True,,FAST retries exhausted,6
+reach,droid-tamp-open_microwave-50,11006,right,False,True,,FAST retries exhausted,4
+reach,droid-tamp-open_microwave-50,11007,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11008,right,False,False,,task goal,3
+reach,droid-tamp-open_microwave-50,11009,left,False,True,,FAST retries exhausted,4
+reach,droid-tamp-open_microwave-50,11010,right,True,True,,,0
+reach,droid-tamp-open_microwave-50,11011,left,False,True,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11012,right,False,False,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11013,left,False,True,,joint tracking,3
+reach,droid-tamp-open_microwave-50,11014,right,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11015,left,False,False,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11016,right,True,True,,,0
+reach,droid-tamp-open_microwave-50,11017,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11018,right,False,False,,FAST retries exhausted,5
+reach,droid-tamp-open_microwave-50,11019,left,False,True,,FAST retries exhausted,4
+reach,droid-tamp-open_microwave-50,11020,right,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11021,left,False,True,,joint tracking,1
+reach,droid-tamp-open_microwave-50,11022,right,True,True,,,0
+reach,droid-tamp-open_microwave-50,11023,left,False,True,,FAST retries exhausted,4
+reach,droid-tamp-open_microwave-50,11024,right,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11025,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11026,right,False,False,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11027,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11028,right,True,True,,,0
+reach,droid-tamp-open_microwave-50,11029,left,False,True,,joint tracking,1
+reach,droid-tamp-open_microwave-50,11030,right,False,True,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11031,left,False,True,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11032,right,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11033,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11034,right,False,True,,FAST retries exhausted,6
+reach,droid-tamp-open_microwave-50,11035,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11036,right,True,True,,,0
+reach,droid-tamp-open_microwave-50,11037,left,False,False,,task goal,0
+reach,droid-tamp-open_microwave-50,11038,right,True,True,,,0
+reach,droid-tamp-open_microwave-50,11039,left,False,True,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11040,right,False,True,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11041,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11042,right,False,True,,joint tracking,2
+reach,droid-tamp-open_microwave-50,11043,left,False,True,,joint tracking,4
+reach,droid-tamp-open_microwave-50,11044,right,False,True,,joint tracking,1
+reach,droid-tamp-open_microwave-50,11045,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11046,right,True,True,,,1
+reach,droid-tamp-open_microwave-50,11047,left,False,True,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11048,right,False,False,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11049,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11050,right,True,True,,,0
+reach,droid-tamp-open_microwave-50,11051,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11052,right,False,False,,FAST retries exhausted,5
+reach,droid-tamp-open_microwave-50,11053,left,False,False,,FAST retries exhausted,3
+reach,droid-tamp-open_microwave-50,11054,right,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11055,left,False,True,,joint tracking,8
+reach,droid-tamp-open_microwave-50,11056,right,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11057,left,False,True,,joint tracking,0
+reach,droid-tamp-open_microwave-50,11058,right,True,True,,,0
+reach,droid-tamp-open_microwave-50,11059,left,False,True,,joint tracking,1
+topple_block,untuned,11000,right,False,False,,task goal,0
+topple_block,untuned,11001,left,False,True,,joint tracking,0
+topple_block,untuned,11002,right,True,True,,,0
+topple_block,untuned,11003,left,True,True,,,0
+topple_block,untuned,11004,right,False,True,,joint tracking,0
+topple_block,untuned,11005,left,True,True,,,0
+topple_block,untuned,11006,right,False,False,,joint tracking,0
+topple_block,untuned,11007,left,True,True,,,0
+topple_block,untuned,11008,right,False,True,,joint tracking,0
+topple_block,untuned,11009,left,False,True,,joint tracking,0
+topple_block,untuned,11010,right,False,False,,joint tracking,0
+topple_block,untuned,11011,left,True,True,,,0
+topple_block,untuned,11012,right,True,True,,,0
+topple_block,untuned,11013,left,False,False,,joint tracking,0
+topple_block,untuned,11014,right,False,False,,task goal,0
+topple_block,untuned,11015,left,False,True,,joint tracking,0
+topple_block,untuned,11016,right,False,True,,joint tracking,0
+topple_block,untuned,11017,left,False,False,,task goal,0
+topple_block,untuned,11018,right,False,False,,joint tracking,0
+topple_block,untuned,11019,left,False,True,,joint tracking,0
+topple_block,untuned,11020,right,False,True,,joint tracking,0
+topple_block,untuned,11021,left,False,False,,collision,0
+topple_block,untuned,11022,right,False,True,,joint tracking,0
+topple_block,untuned,11023,left,False,True,,joint tracking,0
+topple_block,untuned,11024,right,True,True,,,0
+topple_block,untuned,11025,left,False,True,,joint tracking,0
+topple_block,untuned,11026,right,False,True,,joint tracking,0
+topple_block,untuned,11027,left,False,True,,joint tracking,0
+topple_block,untuned,11028,right,False,False,,joint tracking,0
+topple_block,untuned,11029,left,True,True,,,0
+topple_block,untuned,11030,right,True,True,,,0
+topple_block,untuned,11031,left,False,True,,joint tracking,0
+topple_block,untuned,11032,right,False,True,,joint tracking,0
+topple_block,untuned,11033,left,False,True,,joint tracking,0
+topple_block,untuned,11034,right,False,False,,joint tracking,0
+topple_block,untuned,11035,left,False,False,,joint tracking,0
+topple_block,untuned,11036,right,False,True,,joint tracking,0
+topple_block,untuned,11037,left,False,False,,joint tracking,0
+topple_block,untuned,11038,right,False,True,,joint tracking,0
+topple_block,untuned,11039,left,False,True,,joint tracking,0
+topple_block,untuned,11040,right,False,True,,joint tracking,0
+topple_block,untuned,11041,left,True,True,,,0
+topple_block,untuned,11042,right,False,False,,joint tracking,0
+topple_block,untuned,11043,left,False,False,,joint tracking,0
+topple_block,untuned,11044,right,False,True,,joint tracking,0
+topple_block,untuned,11045,left,False,False,,joint tracking,0
+topple_block,untuned,11046,right,False,False,,joint tracking,0
+topple_block,untuned,11047,left,False,False,,joint tracking,0
+topple_block,untuned,11048,right,False,True,,joint tracking,0
+topple_block,untuned,11049,left,False,False,,task goal,0
+topple_block,untuned,11050,right,False,True,,joint tracking,0
+topple_block,untuned,11051,left,False,True,,joint tracking,0
+topple_block,untuned,11052,right,True,True,,,0
+topple_block,untuned,11053,left,True,True,,,0
+topple_block,untuned,11054,right,False,True,,joint tracking,0
+topple_block,untuned,11055,left,True,True,,,0
+topple_block,untuned,11056,right,True,True,,,0
+topple_block,untuned,11057,left,True,True,,,0
+topple_block,untuned,11058,right,False,True,,joint tracking,0
+topple_block,untuned,11059,left,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11000,right,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11001,left,False,False,,joint tracking,3
+topple_block,droid-ocbench-open_microwave-50,11002,right,False,True,,joint tracking,2
+topple_block,droid-ocbench-open_microwave-50,11003,left,False,False,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11004,right,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11005,left,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11006,right,False,False,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11007,left,False,True,,joint tracking,2
+topple_block,droid-ocbench-open_microwave-50,11008,right,False,False,,FAST retries exhausted,5
+topple_block,droid-ocbench-open_microwave-50,11009,left,False,True,,collision,1
+topple_block,droid-ocbench-open_microwave-50,11010,right,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11011,left,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11012,right,False,False,,joint tracking,1
+topple_block,droid-ocbench-open_microwave-50,11013,left,False,True,,joint tracking,2
+topple_block,droid-ocbench-open_microwave-50,11014,right,False,False,,FAST retries exhausted,5
+topple_block,droid-ocbench-open_microwave-50,11015,left,False,True,,joint tracking,2
+topple_block,droid-ocbench-open_microwave-50,11016,right,False,False,,collision,0
+topple_block,droid-ocbench-open_microwave-50,11017,left,False,True,,joint tracking,1
+topple_block,droid-ocbench-open_microwave-50,11018,right,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11019,left,False,True,,joint tracking,1
+topple_block,droid-ocbench-open_microwave-50,11020,right,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11021,left,False,True,,joint tracking,1
+topple_block,droid-ocbench-open_microwave-50,11022,right,False,True,,joint tracking,4
+topple_block,droid-ocbench-open_microwave-50,11023,left,False,True,,joint limits,5
+topple_block,droid-ocbench-open_microwave-50,11024,right,False,False,,joint limits,3
+topple_block,droid-ocbench-open_microwave-50,11025,left,False,False,,joint tracking,2
+topple_block,droid-ocbench-open_microwave-50,11026,right,False,True,,joint tracking,2
+topple_block,droid-ocbench-open_microwave-50,11027,left,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11028,right,False,True,,joint tracking,1
+topple_block,droid-ocbench-open_microwave-50,11029,left,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11030,right,False,True,,joint tracking,4
+topple_block,droid-ocbench-open_microwave-50,11031,left,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11032,right,False,False,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11033,left,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11034,right,False,True,,joint tracking,3
+topple_block,droid-ocbench-open_microwave-50,11035,left,False,False,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11036,right,False,True,,FAST retries exhausted,8
+topple_block,droid-ocbench-open_microwave-50,11037,left,False,True,,joint tracking,5
+topple_block,droid-ocbench-open_microwave-50,11038,right,False,True,,joint tracking,1
+topple_block,droid-ocbench-open_microwave-50,11039,left,False,False,,joint tracking,2
+topple_block,droid-ocbench-open_microwave-50,11040,right,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11041,left,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11042,right,False,True,,joint tracking,4
+topple_block,droid-ocbench-open_microwave-50,11043,left,False,True,,FAST retries exhausted,5
+topple_block,droid-ocbench-open_microwave-50,11044,right,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11045,left,False,True,,joint limits,0
+topple_block,droid-ocbench-open_microwave-50,11046,right,False,True,,joint tracking,1
+topple_block,droid-ocbench-open_microwave-50,11047,left,False,True,,joint tracking,2
+topple_block,droid-ocbench-open_microwave-50,11048,right,False,False,,joint tracking,3
+topple_block,droid-ocbench-open_microwave-50,11049,left,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11050,right,False,True,,FAST retries exhausted,5
+topple_block,droid-ocbench-open_microwave-50,11051,left,False,False,,FAST retries exhausted,4
+topple_block,droid-ocbench-open_microwave-50,11052,right,False,False,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11053,left,False,False,,FAST retries exhausted,3
+topple_block,droid-ocbench-open_microwave-50,11054,right,False,False,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11055,left,False,False,,task goal,0
+topple_block,droid-ocbench-open_microwave-50,11056,right,False,True,,joint limits,0
+topple_block,droid-ocbench-open_microwave-50,11057,left,False,True,,joint tracking,0
+topple_block,droid-ocbench-open_microwave-50,11058,right,False,True,,joint limits,3
+topple_block,droid-ocbench-open_microwave-50,11059,left,False,True,,joint tracking,1
+topple_block,droid-datafarm-open_microwave-50,11000,right,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11001,left,False,True,,joint tracking,1
+topple_block,droid-datafarm-open_microwave-50,11002,right,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11003,left,False,False,,joint tracking,1
+topple_block,droid-datafarm-open_microwave-50,11004,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11005,left,False,True,,joint tracking,1
+topple_block,droid-datafarm-open_microwave-50,11006,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11007,left,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11008,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11009,left,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11010,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11011,left,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11012,right,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11013,left,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11014,right,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11015,left,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11016,right,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11017,left,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11018,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11019,left,False,True,,joint tracking,6
+topple_block,droid-datafarm-open_microwave-50,11020,right,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11021,left,False,True,,joint tracking,1
+topple_block,droid-datafarm-open_microwave-50,11022,right,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11023,left,False,False,,FAST retries exhausted,3
+topple_block,droid-datafarm-open_microwave-50,11024,right,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11025,left,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11026,right,True,True,,,0
+topple_block,droid-datafarm-open_microwave-50,11027,left,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11028,right,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11029,left,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11030,right,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11031,left,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11032,right,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11033,left,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11034,right,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11035,left,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11036,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11037,left,True,True,,,0
+topple_block,droid-datafarm-open_microwave-50,11038,right,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11039,left,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11040,right,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11041,left,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11042,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11043,left,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11044,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11045,left,True,True,,,0
+topple_block,droid-datafarm-open_microwave-50,11046,right,False,True,,joint tracking,1
+topple_block,droid-datafarm-open_microwave-50,11047,left,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11048,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11049,left,False,False,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11050,right,False,False,,joint tracking,1
+topple_block,droid-datafarm-open_microwave-50,11051,left,False,True,,FAST retries exhausted,3
+topple_block,droid-datafarm-open_microwave-50,11052,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11053,left,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11054,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11055,left,False,True,,joint tracking,0
+topple_block,droid-datafarm-open_microwave-50,11056,right,True,True,,,0
+topple_block,droid-datafarm-open_microwave-50,11057,left,False,True,,joint tracking,1
+topple_block,droid-datafarm-open_microwave-50,11058,right,False,False,,task goal,0
+topple_block,droid-datafarm-open_microwave-50,11059,left,False,False,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11000,right,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11001,left,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11002,right,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11003,left,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11004,right,False,False,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11005,left,False,False,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11006,right,False,False,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11007,left,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11008,right,False,False,,task goal,1
+topple_block,droid-tamp-open_microwave-50,11009,left,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11010,right,False,False,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11011,left,False,True,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11012,right,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11013,left,False,True,,joint tracking,1
+topple_block,droid-tamp-open_microwave-50,11014,right,False,False,,joint tracking,5
+topple_block,droid-tamp-open_microwave-50,11015,left,False,True,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11016,right,False,True,,joint tracking,3
+topple_block,droid-tamp-open_microwave-50,11017,left,False,False,,FAST retries exhausted,5
+topple_block,droid-tamp-open_microwave-50,11018,right,False,False,,joint tracking,1
+topple_block,droid-tamp-open_microwave-50,11019,left,False,False,,joint tracking,7
+topple_block,droid-tamp-open_microwave-50,11020,right,True,True,,,1
+topple_block,droid-tamp-open_microwave-50,11021,left,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11022,right,False,False,,task goal,0
+topple_block,droid-tamp-open_microwave-50,11023,left,False,False,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11024,right,False,False,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11025,left,False,False,,task goal,1
+topple_block,droid-tamp-open_microwave-50,11026,right,False,False,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11027,left,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11028,right,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11029,left,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11030,right,False,True,,joint tracking,4
+topple_block,droid-tamp-open_microwave-50,11031,left,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11032,right,False,False,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11033,left,False,False,,task goal,0
+topple_block,droid-tamp-open_microwave-50,11034,right,False,True,,FAST retries exhausted,6
+topple_block,droid-tamp-open_microwave-50,11035,left,False,False,,joint tracking,2
+topple_block,droid-tamp-open_microwave-50,11036,right,False,False,,joint tracking,2
+topple_block,droid-tamp-open_microwave-50,11037,left,False,False,,task goal,3
+topple_block,droid-tamp-open_microwave-50,11038,right,False,True,,joint tracking,2
+topple_block,droid-tamp-open_microwave-50,11039,left,False,True,,joint tracking,2
+topple_block,droid-tamp-open_microwave-50,11040,right,False,True,,joint tracking,2
+topple_block,droid-tamp-open_microwave-50,11041,left,False,False,,task goal,1
+topple_block,droid-tamp-open_microwave-50,11042,right,False,True,,joint tracking,0
+topple_block,droid-tamp-open_microwave-50,11043,left,False,True,,joint tracking,1
+topple_block,droid-tamp-open_microwave-50,11044,right,False,True,,joint tracking,1
+topple_block,droid-tamp-open_microwave-50,11045,left,False,False,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11046,right,False,False,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11047,left,True,True,,,1
+topple_block,droid-tamp-open_microwave-50,11048,right,False,False,,FAST retries exhausted,6
+topple_block,droid-tamp-open_microwave-50,11049,left,False,True,,joint tracking,1
+topple_block,droid-tamp-open_microwave-50,11050,right,False,False,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11051,left,False,False,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11052,right,False,False,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11053,left,False,True,,joint tracking,1
+topple_block,droid-tamp-open_microwave-50,11054,right,True,True,,,0
+topple_block,droid-tamp-open_microwave-50,11055,left,False,True,,FAST retries exhausted,3
+topple_block,droid-tamp-open_microwave-50,11056,right,False,True,,FAST retries exhausted,5
+topple_block,droid-tamp-open_microwave-50,11057,left,False,False,,joint tracking,2
+topple_block,droid-tamp-open_microwave-50,11058,right,False,False,,joint tracking,5
+topple_block,droid-tamp-open_microwave-50,11059,left,False,False,,joint tracking,2
+reach_control,untuned,11000,right,True,True,,,0
+reach_control,untuned,11001,left,False,False,,joint tracking,0
+reach_control,untuned,11002,right,True,True,,,0
+reach_control,untuned,11003,left,True,True,,,0
+reach_control,untuned,11004,right,True,True,,,0
+reach_control,untuned,11005,left,False,True,,joint tracking,0
+reach_control,untuned,11006,right,True,True,,,0
+reach_control,untuned,11007,left,False,True,,joint tracking,0
+reach_control,untuned,11008,right,False,False,,task goal,0
+reach_control,untuned,11009,left,True,True,,,0
+reach_control,untuned,11010,right,False,True,,joint tracking,0
+reach_control,untuned,11011,left,False,True,,joint tracking,0
+reach_control,untuned,11012,right,True,True,,,0
+reach_control,untuned,11013,left,False,False,,joint tracking,0
+reach_control,untuned,11014,right,False,False,,task goal,0
+reach_control,untuned,11015,left,False,False,,task goal,0
+reach_control,untuned,11016,right,True,True,,,0
+reach_control,untuned,11017,left,False,False,,task goal,0
+reach_control,untuned,11018,right,True,True,,,0
+reach_control,untuned,11019,left,True,True,,,0
+reach_control,untuned,11020,right,True,True,,,0
+reach_control,untuned,11021,left,False,False,,joint tracking,0
+reach_control,untuned,11022,right,False,True,,joint tracking,0
+reach_control,untuned,11023,left,True,True,,,0
+reach_control,untuned,11024,right,False,False,,FAST retries exhausted,3
+reach_control,untuned,11025,left,True,True,,,0
+reach_control,untuned,11026,right,True,True,,,0
+reach_control,untuned,11027,left,True,True,,,0
+reach_control,untuned,11028,right,True,True,,,0
+reach_control,untuned,11029,left,True,True,,,0
+reach_control,untuned,11030,right,False,False,,task goal,0
+reach_control,untuned,11031,left,True,True,,,0
+reach_control,untuned,11032,right,True,True,,,0
+reach_control,untuned,11033,left,False,True,,joint tracking,0
+reach_control,untuned,11034,right,True,True,,,0
+reach_control,untuned,11035,left,False,True,,joint tracking,0
+reach_control,untuned,11036,right,False,False,,task goal,0
+reach_control,untuned,11037,left,True,True,,,0
+reach_control,untuned,11038,right,True,True,,,0
+reach_control,untuned,11039,left,True,True,,,0
+reach_control,untuned,11040,right,True,True,,,0
+reach_control,untuned,11041,left,False,False,,task goal,0
+reach_control,untuned,11042,right,True,True,,,0
+reach_control,untuned,11043,left,True,True,,,0
+reach_control,untuned,11044,right,True,True,,,0
+reach_control,untuned,11045,left,True,True,,,0
+reach_control,untuned,11046,right,False,False,,FAST retries exhausted,3
+reach_control,untuned,11047,left,True,True,,,0
+reach_control,untuned,11048,right,True,True,,,0
+reach_control,untuned,11049,left,False,True,,joint tracking,0
+reach_control,untuned,11050,right,True,True,,,1
+reach_control,untuned,11051,left,True,True,,,0
+reach_control,untuned,11052,right,False,False,,task goal,0
+reach_control,untuned,11053,left,False,False,,task goal,0
+reach_control,untuned,11054,right,True,True,,,0
+reach_control,untuned,11055,left,False,True,,joint tracking,0
+reach_control,untuned,11056,right,False,False,,joint tracking,0
+reach_control,untuned,11057,left,False,False,,joint tracking,0
+reach_control,untuned,11058,right,True,True,,,0
+reach_control,untuned,11059,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11000,right,True,True,,,0
+reach_control,droid-ocbench-open_microwave-50,11001,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11002,right,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11003,left,False,False,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11004,right,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11005,left,False,False,,joint limits,2
+reach_control,droid-ocbench-open_microwave-50,11006,right,False,True,,FAST retries exhausted,3
+reach_control,droid-ocbench-open_microwave-50,11007,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11008,right,True,True,,,0
+reach_control,droid-ocbench-open_microwave-50,11009,left,False,True,,joint tracking,4
+reach_control,droid-ocbench-open_microwave-50,11010,right,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11011,left,False,True,,joint tracking,3
+reach_control,droid-ocbench-open_microwave-50,11012,right,False,False,,task goal,0
+reach_control,droid-ocbench-open_microwave-50,11013,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11014,right,True,True,,,2
+reach_control,droid-ocbench-open_microwave-50,11015,left,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11016,right,True,True,,,2
+reach_control,droid-ocbench-open_microwave-50,11017,left,False,True,,joint tracking,4
+reach_control,droid-ocbench-open_microwave-50,11018,right,False,True,,joint tracking,2
+reach_control,droid-ocbench-open_microwave-50,11019,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11020,right,False,True,,FAST retries exhausted,5
+reach_control,droid-ocbench-open_microwave-50,11021,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11022,right,False,True,,FAST retries exhausted,5
+reach_control,droid-ocbench-open_microwave-50,11023,left,False,False,,joint limits,0
+reach_control,droid-ocbench-open_microwave-50,11024,right,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11025,left,False,True,,joint tracking,2
+reach_control,droid-ocbench-open_microwave-50,11026,right,True,True,,,0
+reach_control,droid-ocbench-open_microwave-50,11027,left,False,True,,FAST retries exhausted,3
+reach_control,droid-ocbench-open_microwave-50,11028,right,False,True,,joint tracking,2
+reach_control,droid-ocbench-open_microwave-50,11029,left,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11030,right,False,True,,joint tracking,2
+reach_control,droid-ocbench-open_microwave-50,11031,left,False,True,,joint tracking,3
+reach_control,droid-ocbench-open_microwave-50,11032,right,False,True,,FAST retries exhausted,4
+reach_control,droid-ocbench-open_microwave-50,11033,left,False,True,,joint tracking,3
+reach_control,droid-ocbench-open_microwave-50,11034,right,True,True,,,3
+reach_control,droid-ocbench-open_microwave-50,11035,left,False,False,,FAST retries exhausted,4
+reach_control,droid-ocbench-open_microwave-50,11036,right,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11037,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11038,right,True,True,,,0
+reach_control,droid-ocbench-open_microwave-50,11039,left,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11040,right,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11041,left,False,True,,FAST retries exhausted,3
+reach_control,droid-ocbench-open_microwave-50,11042,right,False,False,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11043,left,False,False,,joint tracking,4
+reach_control,droid-ocbench-open_microwave-50,11044,right,False,False,,FAST retries exhausted,3
+reach_control,droid-ocbench-open_microwave-50,11045,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11046,right,False,True,,joint tracking,2
+reach_control,droid-ocbench-open_microwave-50,11047,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11048,right,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11049,left,False,False,,joint limits,5
+reach_control,droid-ocbench-open_microwave-50,11050,right,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11051,left,False,False,,joint tracking,3
+reach_control,droid-ocbench-open_microwave-50,11052,right,False,True,,joint tracking,3
+reach_control,droid-ocbench-open_microwave-50,11053,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11054,right,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11055,left,False,True,,FAST retries exhausted,4
+reach_control,droid-ocbench-open_microwave-50,11056,right,False,True,,joint tracking,1
+reach_control,droid-ocbench-open_microwave-50,11057,left,False,True,,joint tracking,0
+reach_control,droid-ocbench-open_microwave-50,11058,right,False,True,,joint tracking,2
+reach_control,droid-ocbench-open_microwave-50,11059,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11000,right,True,True,,,1
+reach_control,droid-datafarm-open_microwave-50,11001,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11002,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11003,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11004,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11005,left,True,True,,,0
+reach_control,droid-datafarm-open_microwave-50,11006,right,True,True,,,0
+reach_control,droid-datafarm-open_microwave-50,11007,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11008,right,True,True,,,1
+reach_control,droid-datafarm-open_microwave-50,11009,left,True,True,,,0
+reach_control,droid-datafarm-open_microwave-50,11010,right,False,True,,FAST retries exhausted,4
+reach_control,droid-datafarm-open_microwave-50,11011,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11012,right,False,True,,joint limits,0
+reach_control,droid-datafarm-open_microwave-50,11013,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11014,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11015,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11016,right,True,True,,,1
+reach_control,droid-datafarm-open_microwave-50,11017,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11018,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11019,left,True,True,,,0
+reach_control,droid-datafarm-open_microwave-50,11020,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11021,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11022,right,False,True,,joint tracking,2
+reach_control,droid-datafarm-open_microwave-50,11023,left,True,True,,,0
+reach_control,droid-datafarm-open_microwave-50,11024,right,True,True,,,0
+reach_control,droid-datafarm-open_microwave-50,11025,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11026,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11027,left,True,True,,,1
+reach_control,droid-datafarm-open_microwave-50,11028,right,False,True,,joint tracking,1
+reach_control,droid-datafarm-open_microwave-50,11029,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11030,right,False,False,,task goal,0
+reach_control,droid-datafarm-open_microwave-50,11031,left,True,True,,,0
+reach_control,droid-datafarm-open_microwave-50,11032,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11033,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11034,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11035,left,True,True,,,2
+reach_control,droid-datafarm-open_microwave-50,11036,right,True,True,,,1
+reach_control,droid-datafarm-open_microwave-50,11037,left,True,True,,,0
+reach_control,droid-datafarm-open_microwave-50,11038,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11039,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11040,right,False,True,,FAST retries exhausted,3
+reach_control,droid-datafarm-open_microwave-50,11041,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11042,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11043,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11044,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11045,left,True,True,,,2
+reach_control,droid-datafarm-open_microwave-50,11046,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11047,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11048,right,False,False,,FAST retries exhausted,3
+reach_control,droid-datafarm-open_microwave-50,11049,left,True,True,,,1
+reach_control,droid-datafarm-open_microwave-50,11050,right,False,True,,joint tracking,1
+reach_control,droid-datafarm-open_microwave-50,11051,left,True,True,,,1
+reach_control,droid-datafarm-open_microwave-50,11052,right,False,False,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11053,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11054,right,False,False,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11055,left,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11056,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11057,left,False,True,,joint tracking,3
+reach_control,droid-datafarm-open_microwave-50,11058,right,False,True,,joint tracking,0
+reach_control,droid-datafarm-open_microwave-50,11059,left,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11000,right,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11001,left,False,False,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11002,right,False,False,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11003,left,True,True,,,1
+reach_control,droid-tamp-open_microwave-50,11004,right,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11005,left,False,False,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11006,right,False,True,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11007,left,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11008,right,False,False,,task goal,0
+reach_control,droid-tamp-open_microwave-50,11009,left,True,True,,,2
+reach_control,droid-tamp-open_microwave-50,11010,right,True,True,,,3
+reach_control,droid-tamp-open_microwave-50,11011,left,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11012,right,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11013,left,True,True,,,0
+reach_control,droid-tamp-open_microwave-50,11014,right,False,False,,FAST retries exhausted,7
+reach_control,droid-tamp-open_microwave-50,11015,left,False,True,,joint limits,0
+reach_control,droid-tamp-open_microwave-50,11016,right,False,False,,FAST retries exhausted,4
+reach_control,droid-tamp-open_microwave-50,11017,left,False,True,,joint tracking,1
+reach_control,droid-tamp-open_microwave-50,11018,right,False,False,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11019,left,True,True,,,0
+reach_control,droid-tamp-open_microwave-50,11020,right,False,True,,joint tracking,4
+reach_control,droid-tamp-open_microwave-50,11021,left,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11022,right,True,True,,,0
+reach_control,droid-tamp-open_microwave-50,11023,left,True,True,,,0
+reach_control,droid-tamp-open_microwave-50,11024,right,False,True,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11025,left,False,True,,joint tracking,3
+reach_control,droid-tamp-open_microwave-50,11026,right,False,False,,task goal,5
+reach_control,droid-tamp-open_microwave-50,11027,left,False,True,,joint tracking,1
+reach_control,droid-tamp-open_microwave-50,11028,right,False,True,,joint tracking,2
+reach_control,droid-tamp-open_microwave-50,11029,left,False,True,,FAST retries exhausted,5
+reach_control,droid-tamp-open_microwave-50,11030,right,False,True,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11031,left,False,True,,joint tracking,4
+reach_control,droid-tamp-open_microwave-50,11032,right,True,True,,,3
+reach_control,droid-tamp-open_microwave-50,11033,left,False,True,,FAST retries exhausted,7
+reach_control,droid-tamp-open_microwave-50,11034,right,True,True,,,0
+reach_control,droid-tamp-open_microwave-50,11035,left,False,False,,joint tracking,2
+reach_control,droid-tamp-open_microwave-50,11036,right,False,True,,joint tracking,1
+reach_control,droid-tamp-open_microwave-50,11037,left,False,True,,joint tracking,1
+reach_control,droid-tamp-open_microwave-50,11038,right,True,True,,,0
+reach_control,droid-tamp-open_microwave-50,11039,left,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11040,right,False,True,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11041,left,False,True,,FAST retries exhausted,4
+reach_control,droid-tamp-open_microwave-50,11042,right,False,False,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11043,left,False,True,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11044,right,True,True,,,0
+reach_control,droid-tamp-open_microwave-50,11045,left,False,False,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11046,right,True,True,,,8
+reach_control,droid-tamp-open_microwave-50,11047,left,False,True,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11048,right,False,False,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11049,left,False,True,,joint tracking,1
+reach_control,droid-tamp-open_microwave-50,11050,right,False,True,,FAST retries exhausted,5
+reach_control,droid-tamp-open_microwave-50,11051,left,False,True,,joint tracking,1
+reach_control,droid-tamp-open_microwave-50,11052,right,True,True,,,8
+reach_control,droid-tamp-open_microwave-50,11053,left,True,True,,,0
+reach_control,droid-tamp-open_microwave-50,11054,right,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11055,left,False,True,,FAST retries exhausted,3
+reach_control,droid-tamp-open_microwave-50,11056,right,True,True,,,2
+reach_control,droid-tamp-open_microwave-50,11057,left,False,True,,FAST retries exhausted,4
+reach_control,droid-tamp-open_microwave-50,11058,right,False,True,,joint tracking,0
+reach_control,droid-tamp-open_microwave-50,11059,left,False,True,,FAST retries exhausted,3
+topple_control,untuned,11000,right,False,True,,joint tracking,0
+topple_control,untuned,11001,left,True,True,,,0
+topple_control,untuned,11002,right,False,True,,joint tracking,0
+topple_control,untuned,11003,left,False,True,,joint tracking,0
+topple_control,untuned,11004,right,False,True,,joint tracking,0
+topple_control,untuned,11005,left,False,True,,joint tracking,0
+topple_control,untuned,11006,right,True,True,,,0
+topple_control,untuned,11007,left,True,True,,,0
+topple_control,untuned,11008,right,False,True,,joint tracking,0
+topple_control,untuned,11009,left,False,True,,joint tracking,0
+topple_control,untuned,11010,right,True,True,,,0
+topple_control,untuned,11011,left,True,True,,,0
+topple_control,untuned,11012,right,False,True,,joint tracking,0
+topple_control,untuned,11013,left,False,True,,joint tracking,0
+topple_control,untuned,11014,right,True,True,,,0
+topple_control,untuned,11015,left,True,True,,,0
+topple_control,untuned,11016,right,True,True,,,0
+topple_control,untuned,11017,left,False,False,,joint tracking,0
+topple_control,untuned,11018,right,False,False,,joint tracking,0
+topple_control,untuned,11019,left,False,True,,joint tracking,0
+topple_control,untuned,11020,right,False,True,,joint tracking,0
+topple_control,untuned,11021,left,False,False,,joint tracking,0
+topple_control,untuned,11022,right,False,False,,task goal,0
+topple_control,untuned,11023,left,False,True,,joint tracking,0
+topple_control,untuned,11024,right,True,True,,,0
+topple_control,untuned,11025,left,False,False,,joint tracking,0
+topple_control,untuned,11026,right,False,False,,joint tracking,0
+topple_control,untuned,11027,left,False,True,,joint tracking,0
+topple_control,untuned,11028,right,True,True,,,0
+topple_control,untuned,11029,left,False,True,,joint tracking,0
+topple_control,untuned,11030,right,True,True,,,0
+topple_control,untuned,11031,left,False,True,,joint tracking,0
+topple_control,untuned,11032,right,False,True,,joint tracking,0
+topple_control,untuned,11033,left,False,True,,joint tracking,0
+topple_control,untuned,11034,right,True,True,,,0
+topple_control,untuned,11035,left,False,False,,joint tracking,0
+topple_control,untuned,11036,right,False,True,,joint tracking,0
+topple_control,untuned,11037,left,False,True,,joint tracking,0
+topple_control,untuned,11038,right,False,False,,joint tracking,0
+topple_control,untuned,11039,left,False,False,,task goal,0
+topple_control,untuned,11040,right,False,True,,joint tracking,0
+topple_control,untuned,11041,left,False,False,,task goal,0
+topple_control,untuned,11042,right,False,True,,joint tracking,0
+topple_control,untuned,11043,left,False,False,,joint tracking,0
+topple_control,untuned,11044,right,False,False,,joint tracking,0
+topple_control,untuned,11045,left,False,True,,joint tracking,0
+topple_control,untuned,11046,right,False,False,,task goal,0
+topple_control,untuned,11047,left,False,True,,joint tracking,0
+topple_control,untuned,11048,right,False,True,,joint tracking,0
+topple_control,untuned,11049,left,False,True,,joint tracking,0
+topple_control,untuned,11050,right,False,True,,joint tracking,0
+topple_control,untuned,11051,left,False,False,,joint tracking,0
+topple_control,untuned,11052,right,True,True,,,0
+topple_control,untuned,11053,left,True,True,,,0
+topple_control,untuned,11054,right,False,True,,joint tracking,0
+topple_control,untuned,11055,left,False,False,,collision,0
+topple_control,untuned,11056,right,True,True,,,0
+topple_control,untuned,11057,left,False,True,,joint tracking,0
+topple_control,untuned,11058,right,True,True,,,0
+topple_control,untuned,11059,left,False,False,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11000,right,False,True,,joint tracking,3
+topple_control,droid-ocbench-open_microwave-50,11001,left,False,True,,joint limits,1
+topple_control,droid-ocbench-open_microwave-50,11002,right,False,False,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11003,left,False,False,,task goal,0
+topple_control,droid-ocbench-open_microwave-50,11004,right,False,False,,FAST retries exhausted,3
+topple_control,droid-ocbench-open_microwave-50,11005,left,False,True,,joint tracking,3
+topple_control,droid-ocbench-open_microwave-50,11006,right,False,True,,FAST retries exhausted,6
+topple_control,droid-ocbench-open_microwave-50,11007,left,False,False,,joint tracking,3
+topple_control,droid-ocbench-open_microwave-50,11008,right,False,False,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11009,left,False,True,,FAST retries exhausted,5
+topple_control,droid-ocbench-open_microwave-50,11010,right,False,False,,FAST retries exhausted,3
+topple_control,droid-ocbench-open_microwave-50,11011,left,False,False,,FAST retries exhausted,4
+topple_control,droid-ocbench-open_microwave-50,11012,right,False,True,,FAST retries exhausted,3
+topple_control,droid-ocbench-open_microwave-50,11013,left,False,True,,joint limits,1
+topple_control,droid-ocbench-open_microwave-50,11014,right,False,True,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11015,left,False,False,,FAST retries exhausted,10
+topple_control,droid-ocbench-open_microwave-50,11016,right,False,False,,joint tracking,4
+topple_control,droid-ocbench-open_microwave-50,11017,left,False,True,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11018,right,False,True,,joint tracking,2
+topple_control,droid-ocbench-open_microwave-50,11019,left,False,False,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11020,right,False,False,,FAST retries exhausted,4
+topple_control,droid-ocbench-open_microwave-50,11021,left,False,False,,joint tracking,2
+topple_control,droid-ocbench-open_microwave-50,11022,right,False,False,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11023,left,False,False,,joint tracking,2
+topple_control,droid-ocbench-open_microwave-50,11024,right,False,True,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11025,left,False,False,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11026,right,False,True,,joint tracking,5
+topple_control,droid-ocbench-open_microwave-50,11027,left,False,True,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11028,right,False,False,,FAST retries exhausted,3
+topple_control,droid-ocbench-open_microwave-50,11029,left,False,False,,FAST retries exhausted,4
+topple_control,droid-ocbench-open_microwave-50,11030,right,False,True,,FAST retries exhausted,4
+topple_control,droid-ocbench-open_microwave-50,11031,left,False,True,,joint tracking,4
+topple_control,droid-ocbench-open_microwave-50,11032,right,False,True,,joint tracking,3
+topple_control,droid-ocbench-open_microwave-50,11033,left,False,False,,joint tracking,4
+topple_control,droid-ocbench-open_microwave-50,11034,right,False,True,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11035,left,False,True,,joint tracking,4
+topple_control,droid-ocbench-open_microwave-50,11036,right,False,True,,FAST retries exhausted,4
+topple_control,droid-ocbench-open_microwave-50,11037,left,False,False,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11038,right,False,False,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11039,left,False,False,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11040,right,False,True,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11041,left,False,True,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11042,right,False,True,,joint tracking,4
+topple_control,droid-ocbench-open_microwave-50,11043,left,False,False,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11044,right,False,True,,joint tracking,2
+topple_control,droid-ocbench-open_microwave-50,11045,left,False,True,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11046,right,False,False,,FAST retries exhausted,4
+topple_control,droid-ocbench-open_microwave-50,11047,left,False,False,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11048,right,False,True,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11049,left,False,False,,FAST retries exhausted,3
+topple_control,droid-ocbench-open_microwave-50,11050,right,False,True,,joint tracking,2
+topple_control,droid-ocbench-open_microwave-50,11051,left,False,False,,FAST retries exhausted,3
+topple_control,droid-ocbench-open_microwave-50,11052,right,False,False,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11053,left,False,False,,FAST retries exhausted,3
+topple_control,droid-ocbench-open_microwave-50,11054,right,False,True,,joint tracking,5
+topple_control,droid-ocbench-open_microwave-50,11055,left,False,True,,joint tracking,1
+topple_control,droid-ocbench-open_microwave-50,11056,right,False,True,,collision,5
+topple_control,droid-ocbench-open_microwave-50,11057,left,False,True,,joint tracking,0
+topple_control,droid-ocbench-open_microwave-50,11058,right,False,False,,joint tracking,5
+topple_control,droid-ocbench-open_microwave-50,11059,left,False,True,,joint tracking,1
+topple_control,droid-datafarm-open_microwave-50,11000,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11001,left,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11002,right,True,True,,,0
+topple_control,droid-datafarm-open_microwave-50,11003,left,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11004,right,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11005,left,False,False,,task goal,1
+topple_control,droid-datafarm-open_microwave-50,11006,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11007,left,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11008,right,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11009,left,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11010,right,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11011,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11012,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11013,left,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11014,right,False,False,,task goal,3
+topple_control,droid-datafarm-open_microwave-50,11015,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11016,right,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11017,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11018,right,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11019,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11020,right,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11021,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11022,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11023,left,False,True,,joint tracking,3
+topple_control,droid-datafarm-open_microwave-50,11024,right,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11025,left,True,True,,,0
+topple_control,droid-datafarm-open_microwave-50,11026,right,False,True,,joint tracking,1
+topple_control,droid-datafarm-open_microwave-50,11027,left,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11028,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11029,left,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11030,right,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11031,left,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11032,right,False,True,,joint tracking,1
+topple_control,droid-datafarm-open_microwave-50,11033,left,False,False,,joint tracking,1
+topple_control,droid-datafarm-open_microwave-50,11034,right,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11035,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11036,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11037,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11038,right,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11039,left,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11040,right,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11041,left,False,False,,joint tracking,1
+topple_control,droid-datafarm-open_microwave-50,11042,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11043,left,False,True,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11044,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11045,left,False,False,,task goal,1
+topple_control,droid-datafarm-open_microwave-50,11046,right,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11047,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11048,right,True,True,,,0
+topple_control,droid-datafarm-open_microwave-50,11049,left,False,True,,joint tracking,1
+topple_control,droid-datafarm-open_microwave-50,11050,right,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11051,left,False,False,,joint tracking,0
+topple_control,droid-datafarm-open_microwave-50,11052,right,False,False,,joint tracking,1
+topple_control,droid-datafarm-open_microwave-50,11053,left,True,True,,,0
+topple_control,droid-datafarm-open_microwave-50,11054,right,True,True,,,0
+topple_control,droid-datafarm-open_microwave-50,11055,left,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11056,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11057,left,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11058,right,False,False,,task goal,0
+topple_control,droid-datafarm-open_microwave-50,11059,left,False,False,,joint tracking,2
+topple_control,droid-tamp-open_microwave-50,11000,right,False,True,,FAST retries exhausted,4
+topple_control,droid-tamp-open_microwave-50,11001,left,False,False,,FAST retries exhausted,3
+topple_control,droid-tamp-open_microwave-50,11002,right,False,False,,FAST retries exhausted,3
+topple_control,droid-tamp-open_microwave-50,11003,left,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11004,right,False,False,,FAST retries exhausted,4
+topple_control,droid-tamp-open_microwave-50,11005,left,True,True,,,0
+topple_control,droid-tamp-open_microwave-50,11006,right,False,False,,FAST retries exhausted,5
+topple_control,droid-tamp-open_microwave-50,11007,left,False,True,,joint tracking,3
+topple_control,droid-tamp-open_microwave-50,11008,right,False,False,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11009,left,False,False,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11010,right,False,True,,joint tracking,3
+topple_control,droid-tamp-open_microwave-50,11011,left,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11012,right,False,True,,joint tracking,1
+topple_control,droid-tamp-open_microwave-50,11013,left,False,True,,joint tracking,1
+topple_control,droid-tamp-open_microwave-50,11014,right,False,False,,FAST retries exhausted,3
+topple_control,droid-tamp-open_microwave-50,11015,left,False,False,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11016,right,True,True,,,3
+topple_control,droid-tamp-open_microwave-50,11017,left,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11018,right,False,False,,joint tracking,5
+topple_control,droid-tamp-open_microwave-50,11019,left,False,True,,joint tracking,2
+topple_control,droid-tamp-open_microwave-50,11020,right,False,False,,joint tracking,4
+topple_control,droid-tamp-open_microwave-50,11021,left,False,False,,joint tracking,7
+topple_control,droid-tamp-open_microwave-50,11022,right,False,False,,joint tracking,3
+topple_control,droid-tamp-open_microwave-50,11023,left,False,True,,joint tracking,1
+topple_control,droid-tamp-open_microwave-50,11024,right,False,False,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11025,left,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11026,right,False,False,,task goal,2
+topple_control,droid-tamp-open_microwave-50,11027,left,False,False,,joint tracking,1
+topple_control,droid-tamp-open_microwave-50,11028,right,False,False,,joint tracking,2
+topple_control,droid-tamp-open_microwave-50,11029,left,False,False,,FAST retries exhausted,3
+topple_control,droid-tamp-open_microwave-50,11030,right,False,False,,joint tracking,2
+topple_control,droid-tamp-open_microwave-50,11031,left,True,True,,,2
+topple_control,droid-tamp-open_microwave-50,11032,right,False,False,,joint tracking,1
+topple_control,droid-tamp-open_microwave-50,11033,left,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11034,right,False,False,,joint tracking,1
+topple_control,droid-tamp-open_microwave-50,11035,left,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11036,right,False,False,,FAST retries exhausted,4
+topple_control,droid-tamp-open_microwave-50,11037,left,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11038,right,False,False,,task goal,5
+topple_control,droid-tamp-open_microwave-50,11039,left,False,True,,joint tracking,1
+topple_control,droid-tamp-open_microwave-50,11040,right,False,True,,joint limits,1
+topple_control,droid-tamp-open_microwave-50,11041,left,False,True,,joint tracking,3
+topple_control,droid-tamp-open_microwave-50,11042,right,False,False,,FAST retries exhausted,3
+topple_control,droid-tamp-open_microwave-50,11043,left,True,True,,,0
+topple_control,droid-tamp-open_microwave-50,11044,right,False,True,,FAST retries exhausted,3
+topple_control,droid-tamp-open_microwave-50,11045,left,False,False,,task goal,0
+topple_control,droid-tamp-open_microwave-50,11046,right,False,False,,joint tracking,1
+topple_control,droid-tamp-open_microwave-50,11047,left,False,False,,joint tracking,2
+topple_control,droid-tamp-open_microwave-50,11048,right,True,True,,,1
+topple_control,droid-tamp-open_microwave-50,11049,left,True,True,,,2
+topple_control,droid-tamp-open_microwave-50,11050,right,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11051,left,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11052,right,False,False,,FAST retries exhausted,5
+topple_control,droid-tamp-open_microwave-50,11053,left,False,False,,FAST retries exhausted,3
+topple_control,droid-tamp-open_microwave-50,11054,right,False,False,,FAST retries exhausted,3
+topple_control,droid-tamp-open_microwave-50,11055,left,False,False,,joint tracking,2
+topple_control,droid-tamp-open_microwave-50,11056,right,False,True,,joint tracking,0
+topple_control,droid-tamp-open_microwave-50,11057,left,False,False,,joint tracking,2
+topple_control,droid-tamp-open_microwave-50,11058,right,True,True,,,0
+topple_control,droid-tamp-open_microwave-50,11059,left,False,True,,joint tracking,0

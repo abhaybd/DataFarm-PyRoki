@@ -92,3 +92,88 @@ Commands are clipped to ±1 and the gripper is binarized at 0.5. We
 alternate three and four 50 Hz ticks to preserve the clock. The MuJoCo
 position servos approximate hardware impedance. The combination of
 changes prevents attributing differences from older scores to cameras alone.
+
+## Why use a pick-and-place probe?
+
+The [confirmation split](results/franka_retention/confirm/summary.csv)
+used seeds 11000–11059. The untuned robot reached the red block on 36/60
+trials when asked to reach it and 34/60 when asked for the green circle.
+The upright block tipped in 15/60 requested trials and 16/60 pickup
+trials. The [paired differences](results/franka_retention/contrasts.csv)
+are both consistent with zero.
+
+In a [two-block test](results/franka_retention/choice/summary.csv) on
+seeds 12000–12059 we counterbalanced color placement independently of rig.
+The first sustained reach had to be correct, with the same motion checks.
+Only 3/60 matched scenes passed for both the red and the blue request.
+A high red-block reach rate alone tells us little about task retention.
+See the [native-resolution pick-and-place study](franka_filament.md)
+for placement, lift and instruction controls.
+
+## Microwave training protocol
+
+We matched 50 demonstration seeds across OCBench-style planning, faithful
+DATAFARM and TAMP. A seed had to pass both the original execution and a
+15 Hz replay for all three generators. Each action encodes the mean joint
+target for its interval relative to measured joint position divided by
+0.2 rad and a binary gripper command. We alternate rigs by demonstration
+index. All three policies use the same DROID data transform, 320 × 180
+Classic source rendering, 224 × 224 padded views, JPEG quality 95 and
+the same initialization. Full fine-tuning updates all model parameters
+for 3,000 steps with batch size 8 and seed 42. No held-out task data
+enters training. These are single training runs per generator.
+The confidence intervals describe evaluation scene uncertainty only.
+
+[Generate and replay](../examples/franka_fast/retention_data.py) in a
+separate `pi0_fast_droid` root. The [pilot script](../examples/franka_fast/retention_pilot.sh)
+checks the match, renders the selected demonstrations, trains and launches
+the source and original diagnostic evaluations. It requires the shared
+OpenPI environment, weights, FAST tokenizer and asset caches described in
+the [Franka training study](franka_fast.md). The new [renderer protocol](franka_filament.md#reproduction)
+has its own output tree and uses the same three trained checkpoints.
+
+```bash
+here=examples/franka_fast
+export PYTHONPATH="$PWD/src:$PWD/examples:$PWD/$here"
+# Use the planner environment for generation and replay.
+for method in ocbench datafarm tamp; do
+  python "$here/retention_data.py" generate "$method" open_microwave 0 144
+  python "$here/retention_data.py" replay "$method" open_microwave 0 144
+done
+bash "$here/retention_pilot.sh"
+sbatch --array=0-14 "$here/retention.sh"
+for seed in 11000 11020 11040; do
+  sbatch --array=8,12,15,16 "$here/retention.sh" --start "$seed"
+done
+for seed in 12000 12020 12040; do
+  sbatch --array=17,18 "$here/retention.sh" --start "$seed"
+done
+```
+
+## Microwave source performance
+
+These [source trials](results/franka_retention/source/trials.csv) use
+seeds 10000–10019, disjoint from demonstration generation. The microwave
+must open to within 0.1 rad of the 1 rad target. Each success requires
+all motion and decoding checks. The [summary](results/franka_retention/source/summary.csv)
+includes Wilson intervals and per-rig counts.
+
+| Initialization or demonstration source | Strict passes | Success with 95% CI | Physical goal | FAST retries exhausted |
+| --- | ---: | ---: | ---: | ---: |
+| Untuned π₀-FAST-DROID | 0/20 | 0% [0, 16] | 2 | 0 |
+| OCBench-style | 12/20 | 60% [39, 78] | 14 | 4 |
+| DATAFARM | 14/20 | 70% [48, 85] | 15 | 1 |
+| TAMP | 4/20 | 20% [8, 42] | 11 | 9 |
+
+One training seed and 20 scenes per method do not resolve small differences
+between methods. Physical goal counts can include an aborted rollout that
+had already opened the microwave. We do not credit these as passes.
+
+```bash
+source "$here/runtime.sh"
+runs=(droid-{ocbench,datafarm,tamp}-open_microwave-50)
+"$PY" "$here/retention_report.py" --tasks open_microwave --runs "${runs[@]}" --out source
+"$PY" "$here/retention_report.py" --tasks reach topple_block reach_control topple_control --runs "${runs[@]}" --start 11000 --count 60 --out confirm
+"$PY" "$here/retention_report.py" --tasks two_red two_blue --runs "${runs[@]}" --start 12000 --count 60 --out choice
+"$PY" "$here/retention_contrasts.py" --runs "${runs[@]}" --out contrasts.csv
+```
