@@ -99,11 +99,11 @@ def replay(root, task, seed, out, conditions, control=False):
                     (x + width // 2 + 16, caption), "ZED Mini wrist", font=small, fill="#bddbed"
                 )
                 if time >= 31.2:
-                    verdict = (
-                        "Pass"
-                        if r["success"]
-                        else ("Placed · motion check failed" if r["pick_place"] else "No placement")
-                    )
+                    verdict = "Placed" if r["pick_place"] else "No placement"
+                    if r["decode_after_success"]:
+                        verdict = "Placed before decode error"
+                    elif r["pick_place"] and r["reason"]:
+                        verdict = f"Placed · {r['reason']} flag"
                     if r["reason"] == "FAST retries exhausted":
                         verdict = "FAST retries exhausted"
                     if control:
@@ -112,7 +112,9 @@ def replay(root, task, seed, out, conditions, control=False):
                         (x + width - 16, caption),
                         verdict,
                         font=small,
-                        fill="#bddbed" if control else ("#9befc3" if r["success"] else "#ffbcaf"),
+                        fill="#bddbed"
+                        if control
+                        else ("#9befc3" if r["pick_place"] else "#ffbcaf"),
                         anchor="ra",
                     )
             if not frame:

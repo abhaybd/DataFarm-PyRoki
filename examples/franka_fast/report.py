@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from policy_score import exhausted
 from study import EVAL_START, GRID, TIMING_GRID, initialization
 
 
@@ -84,7 +85,7 @@ def collect(root, run):
                 retried_chunks=len(retries),
                 resamples=sum(event["resamples"] for event in retries),
                 recovered_chunks=sum(event["recovered"] for event in retries),
-                exhausted=sum(t["reason"] == "FAST retries exhausted" for t in trials),
+                exhausted=sum(exhausted(t) for t in trials),
                 human_episodes=n,
                 human_before=pre,
                 human_after=post,

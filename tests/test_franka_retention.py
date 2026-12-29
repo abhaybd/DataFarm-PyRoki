@@ -264,8 +264,17 @@ def test_rgb_phases_require_lift_and_release(tmp_path):
     assert not score()["lift"]
     ctrl[4, 7] = 255
     assert score()["pick_place"] and not score()["success"]
-    row["reason"] = "FAST retries exhausted"
-    assert not score()["pick_place"]
+    row.update(
+        reason="FAST retries exhausted", peak_tracking_rad=0.17, penetration_m=0, violation_rad=0
+    )
+    late = score()
+    assert late["pick_place"] and late["decode_exhausted"] and late["decode_after_success"]
+    assert late["reason"] == "joint tracking" and not late["success"]
+    row["peak_tracking_rad"] = 0.15
+    assert score()["success"]
+    row["reached"] = False
+    assert not score()["pick_place"] and score()["reason"] == "FAST retries exhausted"
+    row["reached"] = True
     row["reason"] = None
     ctrl[-1, 7] = 255
     assert not score()["pick_place"]
@@ -297,3 +306,47 @@ def test_retention_method_contrast_preserves_matched_initial_successes(tmp_path)
     assert float(contrasts["placements"]["difference"]) == 0
     assert float(contrasts["retained"]["difference"]) == -1
     assert float(contrasts["retained"]["hi95"]) == -1
+
+
+def test_decode_after_earlier_placement_does_not_depend_on_final_gripper():
+    from policy_score import query_ticks, score
+
+    np.testing.assert_array_equal(query_ticks(80, 0.02, 8), [27, 53, 80])
+    q = np.zeros((81, 22))
+    ctrl = np.zeros((80, 8))
+    row = dict(
+        reached=False,
+        reason="FAST retries exhausted",
+        peak_tracking_rad=0.1,
+        violation_rad=0,
+        penetration_m=0,
+    )
+    q[2:8, 17] = 0.1
+    ctrl[:8, 7] = 255
+    q[27, 15] = 0.5
+    ctrl[50:, 7] = 255
+    result = score(row, "bowl", q, ctrl, goal_at=lambda pose: pose[15] == 0.5)
+    assert result["pick_place"] and result["decode_after_success"] and result["success"]
+    # Closing on the object, without ever releasing it, is not successful.
+    ctrl[:, 7] = 255
+    assert not score(row, "bowl", q, ctrl, goal_at=lambda pose: True)["pick_place"]
+    # An early retry failure with no executed actions is an ordinary failure.
+    early = score(row, "bowl", q[:1], ctrl[:0], goal_at=lambda pose: True)
+    assert early["decode_exhausted"] and not early["decode_after_success"] and not early["success"]
+
+
+def test_decode_after_opening_preserves_other_motion_checks():
+    from policy_score import score
+
+    row = dict(
+        reached=True,
+        reason="FAST retries exhausted",
+        peak_tracking_rad=0.1,
+        violation_rad=0,
+        penetration_m=0,
+    )
+    assert score(row, "open_microwave")["success"]
+    row["penetration_m"] = 0.004
+    assert score(row, "open_microwave")["reason"] == "collision"
+    row["reached"] = False
+    assert score(row, "open_microwave")["reason"] == "FAST retries exhausted"

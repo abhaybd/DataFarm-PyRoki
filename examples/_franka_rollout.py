@@ -10,6 +10,17 @@ DT = 0.02
 MAX_SPEED = np.array([2.175] * 4 + [2.61] * 3)
 
 
+def motion_failure(metrics):
+    """Original demonstrator acceptance checks, also reported for policy rollouts."""
+    if metrics["penetration_m"]:
+        return "collision"
+    if metrics["violation_rad"] > 0.002:
+        return "joint limits"
+    if metrics["peak_tracking_rad"] > 0.15:
+        return "joint tracking"
+    return None
+
+
 class RejectedRollout(RuntimeError):
     """The feedback controller or physical simulation could not finish."""
 
@@ -188,15 +199,13 @@ class Episode:
         )
         if self.task.name == "mug":
             details["support_ticks"] = support_ticks
+        motion = dict(
+            peak_tracking_rad=float(self.max_tracking),
+            violation_rad=float(self.limit_error),
+            penetration_m=float(self.collision),
+        )
         if rejection is None:
-            if self.collision:
-                rejection = "collision"
-            elif self.limit_error > 0.002:
-                rejection = "joint limits"
-            elif self.max_tracking > 0.15:
-                rejection = "joint tracking"
-            elif not reached:
-                rejection = "task goal"
+            rejection = motion_failure(motion) or (None if reached else "task goal")
         return dict(
             success=rejection is None,
             reason=rejection,
@@ -204,10 +213,8 @@ class Episode:
             seconds=round(len(actions) * DT, 2),
             retry_steps=self.retries,
             gate_ticks=self.gate_ticks,
-            peak_tracking_rad=self.max_tracking,
+            **motion,
             peak_ik_tracking_m=self.max_tcp_error or None,
-            violation_rad=self.limit_error,
-            penetration_m=self.collision,
             collision_pair=self.worst_pair,
             **details,
         )

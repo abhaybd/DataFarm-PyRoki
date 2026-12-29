@@ -15,6 +15,7 @@ from _pick_place_scene import fetch_assets
 from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, batch
 from flax import nnx
 from openpi.models import model, pi0_fast
+from policy_score import score_trace
 from prepare import views
 from study import EVAL_START, GRID, HORIZON, HZ, PROMPTS, sample_chunks, state
 
@@ -129,7 +130,9 @@ def simulate(net, codec, directory, tasks, smoke):
                 if all(errors):
                     break
             for i, (ep, _) in enumerate(episodes):
-                result = ep.finish(directory / f"{task}-{EVAL_START + i}.npz", errors[i])
+                path = directory / f"{task}-{EVAL_START + i}.npz"
+                result = ep.finish(path, errors[i])
+                result.update(score_trace(path, result, task, episode=ep, chunk=EXECUTE))
                 results.append(
                     dict(seed=EVAL_START + i, task=task, decode_retries=retries[i], **result)
                 )

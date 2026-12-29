@@ -14,6 +14,7 @@ from _franka_rollout import Episode, RejectedRollout
 from _franka_tasks import Task
 from _pick_place_scene import fetch_assets
 from droid_sim import CHUNK, HEIGHT, RESET, RIGS, WIDTH, pad, track
+from policy_score import score_trace
 from scipy.spatial.transform import Rotation
 from study import HORIZON, HZ, PROMPTS, sample_chunks, state
 
@@ -290,7 +291,9 @@ def evaluate(args):
         results = []
         for i, (ep, _) in enumerate(trials):
             seed = args.start + i
-            row = ep.finish(directory / f"{seed}.npz", errors[i])
+            path = directory / f"{seed}.npz"
+            row = ep.finish(path, errors[i])
+            row.update(score_trace(path, row, args.task, episode=ep, chunk=args.chunk))
             results.append(
                 dict(
                     seed=seed,

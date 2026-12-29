@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import NormalDist
 
 import numpy as np
+from policy_score import exhausted
 from report import human_scores, read, report
 from study import (
     BUDGETS,
@@ -113,7 +114,7 @@ def intervals(root, methods=METHODS):
             groups["success"].append(wins)
             groups["human_after"].append(losses)
             groups["goal"].append([int(t["reached"]) for t in trials])
-            groups["exhausted"].append([t["reason"] == "FAST retries exhausted" for t in trials])
+            groups["exhausted"].append([exhausted(t) for t in trials])
             groups["resamples"].append(
                 [sum(e["resamples"] for e in t["decode_retries"]) for t in trials]
             )

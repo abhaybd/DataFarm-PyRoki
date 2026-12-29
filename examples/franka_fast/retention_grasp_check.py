@@ -60,7 +60,7 @@ def verify(root, folder):
                 seed=seed,
                 longest_bilateral_ticks=longest,
                 completed=row["pick_place"] == "True",
-                exhausted=row["reason"] == "FAST retries exhausted",
+                exhausted=row["decode_exhausted"] == "True",
                 stable_release=bool(stable and released and longest >= 5),
             )
         )

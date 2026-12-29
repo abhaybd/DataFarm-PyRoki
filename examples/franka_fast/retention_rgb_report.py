@@ -5,49 +5,14 @@ import csv
 import json
 from pathlib import Path
 
-import mujoco as mj
-import numpy as np
-from _pick_place_scene import fetch_assets
 from paired import wilson
-from retention import Probe
+from policy_score import score_trace
 from retention_report import summarize
 
 
 def phases(folder, row):
     """Use only recorded states and commands. Object is the sole free joint after the hand."""
-    with np.load(folder / f"{row['seed']}.npz") as trace:
-        q, ctrl, dt = trace["qpos"], trace["ctrl"], float(trace["dt"])
-    if q.shape != (len(ctrl) + 1, 22) or not np.isclose(dt, 0.02):
-        raise ValueError("Expected a 50 Hz pick-and-place trace")
-    closed = ctrl[:, -1] > 127
-    raised = (q[1:, 17] - q[0, 17] > 0.05) & closed
-    lifted = len(raised) >= 5 and np.any(
-        np.convolve(raised.astype(int), np.ones(5), mode="valid") == 5
-    )
-    placed = row["reached"]
-    if row["task"] in ("tabletop", "beside_tabletop"):
-        # Recheck every trace with the same block-height-aware bowl cutoff.
-        ep = Probe("tabletop", row["seed"], fetch_assets(Path("work/assets")))
-        ep.data.qpos[:] = q[-1]
-        mj.mj_forward(ep.model, ep.data)
-        placed = bool(ep.task.outcome(ep.model, ep.data)[0])
-    reason = row["reason"]
-    if reason in (None, "task goal"):
-        reason = None if placed else "task goal"
-    released = bool(len(closed) and not closed[-1] and max(q[-1, 7], q[-1, 11]) < 0.1)
-    return dict(
-        close=bool(np.any(closed)),
-        lift=bool(lifted),
-        reached=placed,
-        pick_place=bool(
-            lifted
-            and placed
-            and released
-            and reason in (None, "joint tracking", "joint limits", "collision")
-        ),
-        success=reason is None,
-        reason=reason,
-    )
+    return score_trace(folder / f"{row['seed']}.npz", row, row["task"], chunk=row.get("chunk", 8))
 
 
 def load(root, condition, run, task, start, count):
@@ -122,6 +87,8 @@ def report(root, tasks, conditions, runs, start, count, out):
                                     "pick_place",
                                     "success",
                                     "reason",
+                                    "decode_exhausted",
+                                    "decode_after_success",
                                     "peak_z",
                                     "peak_tracking_rad",
                                     "penetration_m",

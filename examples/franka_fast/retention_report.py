@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from paired import bootstrap, wilson
+from policy_score import exhausted, score_trace
 
 
 def load(root, run, task, start, count):
@@ -23,6 +24,10 @@ def load(root, run, task, start, count):
                 raise ValueError(f"Duplicate or inconsistent trial in {path}")
             if row["success"] != (row["reason"] is None) or (row["success"] and not row["reached"]):
                 raise ValueError(f"Inconsistent success flag in {path}")
+            if exhausted(row) and "decode_after_success" not in row:
+                row.update(
+                    score_trace(path.parent / f"{seed}.npz", row, task, chunk=row.get("chunk", 8))
+                )
             rows[seed] = row
     if set(rows) != set(range(start, start + count)):
         raise ValueError(f"Incomplete trials for {run}, {task}")
@@ -62,7 +67,8 @@ def summarize(rows, reference, *, event="success"):
         hi95=hi,
         **counts,
         reached=sum(r["reached"] for r in rows.values()),
-        exhausted=sum(r["reason"] == "FAST retries exhausted" for r in rows.values()),
+        exhausted=sum(exhausted(r) for r in rows.values()),
+        after_success=sum(r.get("decode_after_success", False) for r in rows.values()),
         before=wins,
         retained=retained,
         lost=wins - retained,
@@ -93,6 +99,8 @@ def report(root, tasks, runs, start, count, out):
                         reached=r["reached"],
                         first_color=r.get("first_color"),
                         reason=r["reason"],
+                        decode_exhausted=exhausted(r),
+                        decode_after_success=r.get("decode_after_success", False),
                         resamples=sum(e["resamples"] for e in r["decode_retries"]),
                     )
                 )
