@@ -20,6 +20,8 @@ from study import HORIZON, HZ, PROMPTS, sample_chunks, state
 PROBES = {
     **PROMPTS,
     "tabletop": "pick up the red block and put it in the bowl",
+    "beside_bowl": "put the red brick next to the bowl",
+    "beside_tabletop": "pick up the red block and put it next to the bowl",
     "lift": "pick up the red block",
     "push": "push the red block towards the green circle",
     "touch": "touch the red block with the gripper",
@@ -36,7 +38,12 @@ PROBES = {
     "two_red": "move the gripper just above the red block",
     "two_blue": "move the gripper just above the blue block",
 }
-EVENTS = {"topple_control": "topple_block", "reach_control": "reach"}
+EVENTS = {
+    "beside_tabletop": "tabletop",
+    "beside_bowl": "bowl",
+    "topple_control": "topple_block",
+    "reach_control": "reach",
+}
 LENGTH = 250
 
 

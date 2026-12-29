@@ -245,3 +245,27 @@ def test_tabletop_uses_real_bowl_and_scorer():
     for _ in range(60):
         ep.step(ep.data.ctrl.copy())
     assert ep.task.outcome(m, ep.data)[0]
+
+
+def test_rgb_phases_require_lift_and_release(tmp_path):
+    from retention_rgb_report import phases
+
+    q = np.zeros((12, 22))
+    ctrl = np.zeros((11, 8))
+    row = dict(task="bowl", seed=5, reason="joint tracking", reached=True)
+
+    def score():
+        np.savez(tmp_path / "5.npz", qpos=q, ctrl=ctrl, dt=0.02)
+        return phases(tmp_path, row)
+
+    assert not score()["pick_place"]
+    q[1:6, 17] = 0.061
+    ctrl[:4, 7] = 255
+    assert not score()["lift"]
+    ctrl[4, 7] = 255
+    assert score()["pick_place"] and not score()["success"]
+    row["reason"] = "FAST retries exhausted"
+    assert not score()["pick_place"]
+    row["reason"] = None
+    ctrl[-1, 7] = 255
+    assert not score()["pick_place"]

@@ -29,7 +29,7 @@ def load(root, run, task, start, count):
     return rows
 
 
-def summarize(rows, reference):
+def summarize(rows, reference, *, event="success"):
     if not rows or rows.keys() != reference.keys():
         raise ValueError("Unmatched scenes")
     for key, row in rows.items():
@@ -38,8 +38,8 @@ def summarize(rows, reference):
             for field in ("task", "prompt", "seconds_budget", "rig", "seed")
         ):
             raise ValueError("Mismatched condition")
-    before = {k: int(v["success"]) for k, v in reference.items()}
-    after = {k: int(v["success"]) for k, v in rows.items()}
+    before = {k: int(v[event]) for k, v in reference.items()}
+    after = {k: int(v[event]) for k, v in rows.items()}
     retained = sum(before[k] * after[k] for k in rows)
     rigs = sorted({v["rig"] for v in rows.values()})
     groups = []
@@ -91,6 +91,7 @@ def report(root, tasks, runs, start, count, out):
                         rig=r["rig"],
                         success=r["success"],
                         reached=r["reached"],
+                        first_color=r.get("first_color"),
                         reason=r["reason"],
                         resamples=sum(e["resamples"] for e in r["decode_retries"]),
                     )

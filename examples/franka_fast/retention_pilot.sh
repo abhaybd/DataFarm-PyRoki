@@ -28,4 +28,7 @@ while read -r idx name; do
     for seed in 11000 11020 11040; do
         sbatch --dependency="afterok:$train" --array=8,12,15,16 "$here/retention.sh" --run "$name" --start "$seed"
     done
+    for seed in 12000 12020 12040; do
+        sbatch --dependency="afterok:$train" --array=17,18 "$here/retention.sh" --run "$name" --start "$seed"
+    done
 done <<< "$ids"
