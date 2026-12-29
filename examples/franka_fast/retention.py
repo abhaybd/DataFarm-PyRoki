@@ -17,13 +17,17 @@ PROBES = {
     "lift": "pick up the red block",
     "push": "push the red block towards the green circle",
     "touch": "touch the red block with the gripper",
+    "reach": "move the gripper just above the red block",
+    "lift_mug": "pick up the mug",
+    "topple": "knock over the mug",
 }
 LENGTH = 250
 
 
 class Probe(Episode):
     def __init__(self, name, seed, assets):
-        task = Task.sample(name if name in PROMPTS else "block", seed)
+        scene = "mug" if name in ("lift_mug", "topple") else "block"
+        task = Task.sample(name if name in PROMPTS else scene, seed)
         model = task.model(assets, droid_mount=True)
         model.vis.quality.offsamples = 0
         super().__init__(task, model, home=RESET)
@@ -33,6 +37,8 @@ class Probe(Episode):
         self.held = 0
         self.contact_run = 0
         self.lift_run = 0
+        self.reach_run = 0
+        self.hover = 0
         self.peak = self.initial[2]
         self.dist = float("inf")
 
@@ -53,6 +59,10 @@ class Probe(Episode):
         self.lift_run = self.lift_run + 1 if contact and obj.xpos[2] > self.initial[2] + 0.05 else 0
         self.contacts = max(self.contacts, self.contact_run)
         self.held = max(self.held, self.lift_run)
+        delta = self.data.site("rq_pinch").xpos - obj.xpos
+        above = np.linalg.norm(delta[:2]) <= 0.04 and 0.02 <= delta[2] <= 0.08
+        self.reach_run = self.reach_run + 1 if above else 0
+        self.hover = max(self.hover, self.reach_run)
 
     def finish(self, path, rejection=None):
         result = super().finish(path, rejection)
@@ -72,6 +82,11 @@ class Probe(Episode):
             {
                 "touch": self.contacts >= 5,
                 "lift": self.held >= 25,
+                "lift_mug": self.held >= 25,
+                "reach": self.hover >= 25,
+                "topple": self.contacts > 0
+                and abs(self.data.body("object").xmat[8]) < 0.3
+                and end[2] > 0.01,
                 "push": self.contacts > 0
                 and progress >= 0.10
                 and self.peak < 0.06
@@ -88,6 +103,7 @@ class Probe(Episode):
             reached=reached,
             contact_ticks=self.contacts,
             lift_ticks=self.held,
+            hover_ticks=self.hover,
             progress_m=float(progress),
         )
 
