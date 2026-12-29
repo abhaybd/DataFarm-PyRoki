@@ -22,6 +22,7 @@ HORIZON = 10
 OBS_STRIDE = 3
 EVAL_START = 10000
 ROOT = Path("work/fast-v4")
+DROID_ROOT = Path("work/retention-fast")
 
 
 @dataclass(frozen=True)
@@ -38,10 +39,10 @@ class Run:
     def name(self):
         return f"{self.method}-{self.task}-{self.budget}"
 
-    def episodes(self):
+    def episodes(self, root=ROOT):
         for task in self.tasks:
             for i in range(self.budget):
-                yield ROOT / self.method / task / f"{i:03}.npz"
+                yield root / self.method / task / f"{i:03}.npz"
 
 
 GRID = tuple(Run(*key) for key in product(BUDGETS, (*PROMPTS, "all"), METHODS))

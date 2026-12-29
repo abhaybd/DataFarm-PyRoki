@@ -97,3 +97,40 @@ def test_wrist_extrinsics_rigid_on_unrotated_flange():
         np.testing.assert_allclose(data.site("rq_pinch").xmat, link.xmat, atol=1e-7)
         assert (data.site("rq_pinch").xpos - pos) @ rot[:, 2] > 0.12
     assert np.linalg.norm(poses[1] - poses[0]) > 0.08
+
+
+def test_retention_requires_jointly_successful_prefix(tmp_path, monkeypatch):
+    import json
+
+    import retention_data as source
+
+    monkeypatch.setattr(source, "REPLAY", tmp_path)
+    for seed in range(4):
+        for m in source.METHODS:
+            if seed == 0 and m != "ocbench":
+                continue
+            folder = tmp_path / "open_microwave" / str(seed) / m
+            folder.mkdir(parents=True)
+            ok = seed != 0 and (seed != 2 or m != "tamp")
+            (folder / "result.json").write_text(json.dumps(dict(success=ok)))
+    assert source.matched("open_microwave", 2) == [1, 3]
+    with pytest.raises(FileNotFoundError):
+        source.matched("open_microwave", 3)
+
+
+def test_retention_rejects_legacy_traces_and_keeps_own_cache(tmp_path):
+    import json
+
+    from franka_benchmark import read_result
+    from study import DROID_ROOT, GRID
+
+    path = tmp_path / "block" / "0" / "ocbench"
+    path.mkdir(parents=True)
+    f = path / "result.json"
+    f.write_text(json.dumps({"protocol": "droid"}))
+    with pytest.raises(ValueError, match="mount"):
+        read_result(tmp_path, "block", 0, "ocbench")
+    f.write_text("{}")
+    with pytest.raises(ValueError, match="mount"):
+        read_result(tmp_path, "block", 0, "ocbench", droid=True)
+    assert not set(GRID[0].episodes()).intersection(GRID[0].episodes(DROID_ROOT))

@@ -17,20 +17,27 @@ DEFAULT_OUTPUT = Path("work/franka-tiptop")
 METHODS = ("ocbench", "datafarm", "tamp")
 
 
-def run_trial(output, task, seed, method, model, planners):
+def run_trial(output, task, seed, method, model, planners, *, droid=False):
     task_name = task.name
     directory = output / task_name / str(seed) / method
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "result.json"
     if path.exists():
         raise FileExistsError(f"Choose a new output folder to avoid mixing runs: {path}")
-    episode = Episode(task, model)
+    options = {}
+    if droid:
+        from franka_fast.droid_sim import RESET
+
+        options["home"] = RESET
+    episode = Episode(task, model, **options)
     rejection = None
     info = {}
     if method != "ocbench" and method not in planners:
         from _franka_planning import TaskPlanner
 
-        planners[method] = TaskPlanner(model, episode.data, directory, method == "datafarm")
+        planners[method] = TaskPlanner(
+            model, episode.data, directory, method == "datafarm", **options
+        )
     try:
         if method == "ocbench":
             rng = np.random.default_rng([seed, TASKS.index(task_name), 42])
@@ -45,6 +52,8 @@ def run_trial(output, task, seed, method, model, planners):
         rejection = str(exc)
         print("Rejected", rejection, flush=True)
     result = episode.finish(directory / "trajectory.npz", rejection)
+    if droid:
+        result["protocol"] = "droid"
     result.update(
         assets=VERSION,
         task=task_name,
@@ -86,8 +95,10 @@ def evaluate(args):
                 run_trial(args.output, task, seed, method, model, planners)
 
 
-def read_result(root, name, seed, method):
+def read_result(root, name, seed, method, *, droid=False):
     row = json.loads((root / name / str(seed) / method / "result.json").read_text())
+    if row.get("protocol") != ("droid" if droid else None):
+        raise ValueError("Mismatched Franka mount and reset protocol")
     task = Task.sample(name, seed)
     if method == "datafarm" and row.get("retimer") != RETIMER:
         raise ValueError("Different DATAFARM retimer. Generate a fresh dataset with --output.")

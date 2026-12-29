@@ -20,7 +20,8 @@ from datafarm_pyroki.integration import InfeasibleTrajectoryError
 
 
 class TaskPlanner(Planner):
-    def __init__(self, model, data, directory, learned):
+    def __init__(self, model, data, directory, learned, *, home=HOME):
+        self.home = home
         path = directory / "robot.urdf"
         make_urdf(model, data, path)
         super().__init__(model, path, datafarm=learned)
@@ -45,7 +46,7 @@ class TaskPlanner(Planner):
         self.leg_records.clear()
         self.ik_records.clear()
         steps = []
-        q = HOME.copy()
+        q = self.home.copy()
 
         def move(name, target, track=True):
             nonlocal q
@@ -79,7 +80,7 @@ class TaskPlanner(Planner):
             move("place", goal)
         steps.append(GripperEvent("open", gripper="robotiq", dwell_seconds=0.55))
         move("retreat", raised(goal))
-        steps.append(MotionLeg(self.leg(q, HOME, "home"), SOURCE_DT, "home"))
+        steps.append(MotionLeg(self.leg(q, self.home, "home"), SOURCE_DT, "home"))
         path, times, events, records, _ = make_timeline(self, steps)
         grid = np.arange(0, times[-1] + 0.02, 0.02)
         arm = np.stack([np.interp(grid, times, col) for col in path.T], axis=1)

@@ -18,8 +18,8 @@ from openpi.models import model, pi0_fast
 from study import GRID, HORIZON
 
 
-def initialize():
-    config = pi0_fast.Pi0FASTConfig(action_dim=8, action_horizon=HORIZON, max_token_len=LENGTH)
+def initialize(length=LENGTH):
+    config = pi0_fast.Pi0FASTConfig(action_dim=8, action_horizon=HORIZON, max_token_len=length)
     weights = model.restore_params(BASE / "params", dtype=jnp.float32)
     net = config.load(weights, remove_extra_params=False)
     graph, params = nnx.split(net)
@@ -30,14 +30,21 @@ def initialize():
     return graph, params
 
 
-def train(run, smoke):
+def train(run, smoke, *, droid=False):
     if jax.default_backend() != "gpu" or len(jax.devices()) != 1:
         raise RuntimeError(f"Expected one GPU, got {jax.devices()}")
     print(run, jax.devices(), flush=True)
-    directory = Path("smoke" if smoke else "runs") / run.name
+    if droid and (INITIALIZATION != "pi0_fast_droid" or run.task == "all"):
+        raise ValueError("Retention requires a single task and pi0_fast_droid")
+    directory = Path("smoke" if smoke else "runs") / (("droid-" if droid else "") + run.name)
     directory.mkdir(exist_ok=False, parents=True)
-    codec = Codec()
-    data = Demonstrations(run, codec)
+    if droid:
+        from retention import LENGTH as droid_length
+
+        codec = Codec(stats_path=BASE / "assets/droid/norm_stats.json", length=droid_length)
+    else:
+        codec = Codec()
+    data = Demonstrations(run, codec, droid=droid)
     steps = 3 if smoke else 3000 * len(run.tasks)
     manifest = dict(
         run=run.name,
@@ -47,8 +54,10 @@ def train(run, smoke):
         batch=BATCH,
         seed=42,
     )
+    if droid:
+        manifest.update(protocol="droid", run=directory.name)
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2))
-    graph, params = initialize()
+    graph, params = initialize(droid_length if droid else LENGTH)
     # FP32 master weights. All SigLIP, projector and language weights receive gradients.
     lr = optax.warmup_cosine_decay_schedule(1e-7, 1e-5, min(150, steps // 3), steps, 1e-6)
     optim = optax.chain(
@@ -82,7 +91,8 @@ def train(run, smoke):
         (directory / f"{label}.json").write_text(json.dumps(rows))
         print(label, "human NLL", np.mean([r["nll"] for r in rows]), flush=True)
 
-    evaluate(params, "before")
+    if not droid:
+        evaluate(params, "before")
     opt = jax.jit(optim.init)(params)
     rng = jax.random.key(42)
     start = time.monotonic()
@@ -107,7 +117,8 @@ def train(run, smoke):
         with ocp.PyTreeCheckpointer() as checkpointer:
             checkpointer.save((directory / "params").resolve(), {"params": params.to_pure_dict()})
         params = jax.tree.map(lambda v: v.astype(jnp.float32), params)
-    evaluate(params, "after")
+    if not droid:
+        evaluate(params, "after")
     (directory / "complete").touch()
 
 
@@ -115,5 +126,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("index", type=int)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--retention", action="store_true")
     args = parser.parse_args()
-    train(GRID[args.index], args.smoke)
+    train(GRID[args.index], args.smoke, droid=args.retention)

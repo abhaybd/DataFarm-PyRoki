@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from openpi.models.model import Observation
 from openpi.models.tokenizer import FASTTokenizer
-from study import HORIZON, HZ, OBS_STRIDE, PROMPTS, chunk, initialization
+from study import DROID_ROOT, HORIZON, HZ, OBS_STRIDE, PROMPTS, ROOT, chunk, initialization
 
 # Separate experiment roots share the same token targets and normalization.
 INITIALIZATION = initialization(Path.cwd())
@@ -71,14 +71,17 @@ def batch(examples, *, droid=False):
 
 
 class Demonstrations:
-    def __init__(self, run, codec):
+    def __init__(self, run, codec, *, droid=False):
         self.codec = codec
+        self.droid = droid
         self.rng = np.random.default_rng(42)
         self.episodes = []
         self.seeds = {}
-        for path in run.episodes():
+        for path in run.episodes(DROID_ROOT if droid else ROOT):
             task = path.parent.name
             with np.load(path) as f:
+                if droid and str(f["rig"]) != ("left" if int(path.stem) % 2 else "right"):
+                    raise ValueError("Unexpected DROID camera selection")
                 self.seeds.setdefault(task, []).append(int(f["seed"]))
                 self.episodes.append(
                     (PROMPTS[task], f["states"], f["actions"], f["ends"], f["frames"])
@@ -97,7 +100,7 @@ class Demonstrations:
         )
 
     def next_batch(self):
-        return batch(self.sample() for _ in range(BATCH))
+        return batch((self.sample() for _ in range(BATCH)), droid=self.droid)
 
 
 def human_batches(codec, *, quick=False):
