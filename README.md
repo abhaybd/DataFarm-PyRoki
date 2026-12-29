@@ -395,6 +395,12 @@ trials. Base multitask training passed 78/100. The [line plots with 95%
 intervals](docs/results/franka_faithful/franka-fast-comparison.pdf)
 reuse the archived OCBench-style and fixed-time TAMP controls.
 
+The [DROID retention pilot](docs/franka_retention.md) measures what
+π₀-FAST-DROID can do before and after tuning on microwave opening. The
+[pick-and-place comparison](docs/franka_filament.md) matches ZED
+calibrations, uses 720p images with OpenPI preprocessing and evaluates
+MuJoCo 4 Classic and Filament on paired scenes.
+
 ## Checkpoint provenance and reproduction
 
 The default Hub revisions and SHA256 hashes are pinned in

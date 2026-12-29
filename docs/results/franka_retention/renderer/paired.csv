@@ -1,0 +1,16 @@
+task,metric,n,filament_minus_classic,lo95,hi95
+block,close,20,0.55,0.35,0.75
+block,lift,20,0.35,0.1,0.55
+block,pick_place,20,0.1,-0.1,0.3
+block,reached,20,0.1,-0.1,0.3
+block,success,20,0.1,0.0,0.25
+bowl,close,20,0.5,0.25,0.75
+bowl,lift,20,0.55,0.35,0.75
+bowl,pick_place,20,0.4,0.2,0.6
+bowl,reached,20,0.4,0.2,0.6
+bowl,success,20,0.15,-0.05,0.35
+tabletop,close,20,0.15,0.0,0.3
+tabletop,lift,20,0.3,0.1,0.5
+tabletop,pick_place,20,0.4,0.15,0.65
+tabletop,reached,20,0.45,0.2,0.7
+tabletop,success,20,0.05,-0.15000000000000002,0.25
