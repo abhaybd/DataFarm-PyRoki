@@ -202,3 +202,46 @@ def test_two_color_reach_counterbalances_side_and_keeps_first_choice():
                 a.step(a.data.ctrl.copy())
             assert a.first == a.colors["object"]
             a.data.qpos[q : q + 3] = a.model.qpos0[q : q + 3]
+
+
+def test_hybrid_feedback_converges_and_preserves_position_log():
+    from _pick_place_scene import MENAGERIE_COMMIT
+    from droid_impedance import Hybrid
+    from droid_sim import RESET
+    from retention import Probe
+
+    assets = ROOT / "work/assets" / MENAGERIE_COMMIT
+    if not (assets / "download_complete.json").is_file():
+        pytest.skip("Run the Franka benchmark to cache the robot assets")
+    ep = Probe("block", 10000, assets)
+    ep.substep = Hybrid(ep.model)
+    target = np.r_[RESET + [0.10, 0, 0, 0, 0, 0, 0.15], 0.0]
+    start = ep.data.time
+    for _ in range(75):
+        ep.step(target)
+    np.testing.assert_allclose(ep.data.qpos[:7], target[:7], atol=0.002)
+    assert ep.data.time - start == pytest.approx(1.5)
+    np.testing.assert_array_equal(ep.actions, np.tile(target, (75, 1)))
+    assert np.max(np.abs(ep.data.ctrl[:7])) < 0.1
+
+
+def test_tabletop_uses_real_bowl_and_scorer():
+    from _pick_place_scene import MENAGERIE_COMMIT
+    from droid_table import WOOD
+    from retention import Probe
+
+    cache = ROOT / "work/assets"
+    if (
+        not (cache / WOOD).exists()
+        or not (cache / MENAGERIE_COMMIT / "download_complete.json").exists()
+    ):
+        pytest.skip("Table and arm asset cache needed")
+    ep = Probe("tabletop", 10000, cache / MENAGERIE_COMMIT)
+    assert ep.task.name == "bowl"
+    m = ep.model
+    assert (m.geom_type[m.geom_bodyid == m.body("bowl").id] == mj.mjtGeom.mjGEOM_MESH).all()
+    assert not ep.task.outcome(m, ep.data)[0]
+    ep.data.qpos[-7:-4] = np.r_[ep.task.goal[:2], 0.11]
+    for _ in range(60):
+        ep.step(ep.data.ctrl.copy())
+    assert ep.task.outcome(m, ep.data)[0]

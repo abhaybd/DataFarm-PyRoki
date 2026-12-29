@@ -29,6 +29,7 @@ class Task:
     start: np.ndarray
     goal: np.ndarray
     yaw: float
+    block_half_height: float = 0.02
 
     @classmethod
     def sample(cls, name, seed):
@@ -118,7 +119,7 @@ class Task:
                     obj,
                     "geom",
                     type="box",
-                    size=vector([0.02, 0.02 if block else 0.029, 0.02]),
+                    size=vector([0.02, 0.02 if block else 0.029, self.block_half_height]),
                     rgba="0.94 0.19 0.19 1",
                     mass="0.04",
                     friction="1.2 0.02 0.002",
@@ -174,4 +175,4 @@ class Task:
         inside = any(
             set(model.geom_bodyid[c.geom]) == {obj.id, model.body("bowl").id} for c in data.contact
         )
-        return inside and xy < 0.055 and 0.02 < z < 0.075, details
+        return inside and xy < 0.055 and 0.02 < z < 0.055 + self.block_half_height, details

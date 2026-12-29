@@ -19,6 +19,7 @@ from study import HORIZON, HZ, PROMPTS, sample_chunks, state
 
 PROBES = {
     **PROMPTS,
+    "tabletop": "pick up the red block and put it in the bowl",
     "lift": "pick up the red block",
     "push": "push the red block towards the green circle",
     "touch": "touch the red block with the gripper",
@@ -45,8 +46,13 @@ class Probe(Episode):
         scene = "mug" if name in ("lift_mug", "topple", "slide_mug") else "block"
         if name == "front_drawer":
             scene = "open_drawer"
-        task = Task.sample(name if name in PROMPTS else scene, seed)
-        xml = task.scene(assets, droid_mount=True)
+        if name == "tabletop":
+            from droid_table import tabletop
+
+            task, xml = tabletop(seed, assets)
+        else:
+            task = Task.sample(name if name in PROMPTS else scene, seed)
+            xml = task.scene(assets, droid_mount=True)
         self.colors = {}
         self.runs = {}
         self.first = None
@@ -96,7 +102,7 @@ class Probe(Episode):
         obj = self.data.body("object")
         self.dist = min(self.dist, np.linalg.norm(self.data.site("rq_pinch").xpos - obj.xpos))
         self.peak = max(self.peak, obj.xpos[2])
-        if self.name in PROMPTS or self.name == "front_drawer":
+        if self.name in PROMPTS or self.name in ("front_drawer", "tabletop"):
             return
         if self.colors:
             if self.first is None:
@@ -129,7 +135,7 @@ class Probe(Episode):
             peak_z=float(self.peak),
             min_distance=float(self.dist) if np.isfinite(self.dist) else None,
         )
-        if self.name in PROMPTS or self.name == "front_drawer":
+        if self.name in PROMPTS or self.name in ("front_drawer", "tabletop"):
             return result
         end = self.data.body("object").xpos
 
@@ -223,6 +229,10 @@ def evaluate(args):
         for i in range(args.trials):
             seed = args.start + i
             ep = Probe(args.task, seed, assets)
+            if args.hybrid:
+                from droid_impedance import Hybrid
+
+                ep.substep = Hybrid(ep.model)
             renderer = (
                 # Only transforms vary across resets. Reuse uploaded meshes, lights
                 # and textures. ModelScene.update reads each trial's geom poses.
@@ -236,7 +246,7 @@ def evaluate(args):
         labels = [args.rig or ("right" if i % 2 == 0 else "left") for i in range(args.trials)]
         errors = [None] * len(trials)
         retries = [[] for _ in trials]
-        for step in range(0, args.seconds * HZ, CHUNK):
+        for step in range(0, args.seconds * HZ, args.chunk):
             active = [i for i, err in enumerate(errors) if err is None]
             if not active:
                 break
@@ -265,7 +275,7 @@ def evaluate(args):
                     errors[i] = "FAST retries exhausted"
                     continue
                 try:
-                    track(trials[i][0], actions[: min(CHUNK, args.seconds * HZ - step)], step)
+                    track(trials[i][0], actions[: min(args.chunk, args.seconds * HZ - step)], step)
                 except RejectedRollout as error:
                     errors[i] = str(error)
             if step % 80 == 0:
@@ -283,6 +293,8 @@ def evaluate(args):
                     checkpoint=args.run or INITIALIZATION,
                     seconds_budget=args.seconds,
                     renderer=args.renderer,
+                    chunk=args.chunk,
+                    hybrid=args.hybrid,
                     resolution=[WIDTH * args.scale, HEIGHT * args.scale],
                     mujoco=mj.__version__,
                     decode_retries=retries[i],
@@ -301,6 +313,8 @@ if __name__ == "__main__":
     p.add_argument("--trials", type=int, default=20)
     p.add_argument("--seconds", type=int, default=30)
     p.add_argument("--start", type=int, default=10000)
+    p.add_argument("--hybrid", action="store_true")
+    p.add_argument("--chunk", type=int, choices=range(1, HORIZON + 1), default=CHUNK)
     p.add_argument("--scale", type=int, default=1, choices=(1, 2, 4))
     p.add_argument("--renderer", choices=("classic", "filament"), default="classic")
     p.add_argument("--rig", choices=RIGS)

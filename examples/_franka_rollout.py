@@ -52,6 +52,7 @@ class PinchIK:
 class Episode:
     def __init__(self, task, model, *, home=HOME):
         self.task = task
+        self.substep = None
         self.model = model
         self.data = initial_state(model, home)
         if task.articulated:
@@ -97,7 +98,10 @@ class Episode:
         lo, hi = self.model.jnt_range[:7].T
         d.ctrl[:] = action
         for _ in range(round(DT / self.model.opt.timestep)):
-            mujoco.mj_step(self.model, d)
+            if self.substep is None:
+                mujoco.mj_step(self.model, d)
+            else:
+                self.substep(self.model, d, action)
             self.check_contacts()
             self.limit_error = max(
                 self.limit_error, np.max(lo - d.qpos[:7]), np.max(d.qpos[:7] - hi)
