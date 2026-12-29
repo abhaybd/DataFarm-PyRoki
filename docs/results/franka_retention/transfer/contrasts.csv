@@ -1,7 +1,7 @@
-task,contrast,n,reference,placements,both,difference,lo95,hi95
-bowl,filament_minus_classic,60,7,32,3,0.41666666666666663,0.26666666666666666,0.5666666666666667
-bowl,in_minus_beside,60,0,32,0,0.5333333333333333,0.41666666666666663,0.65
-tabletop,filament_minus_classic,60,13,48,12,0.5833333333333334,0.44999999999999996,0.7
-tabletop,in_minus_beside,60,0,48,0,0.8,0.7,0.9
-tabletop,hybrid_minus_servo,60,48,53,41,0.08333333333333334,-0.05,0.21666666666666667
-tabletop,hybrid_in_minus_beside,60,0,53,0,0.8833333333333333,0.8,0.95
+task,contrast,n,reference,placements,difference,lo95,hi95
+bowl,filament_minus_classic,60,7,32,0.41666666666666663,0.26666666666666666,0.5666666666666667
+bowl,in_minus_beside,60,0,32,0.5333333333333333,0.41666666666666663,0.65
+tabletop,filament_minus_classic,60,13,48,0.5833333333333334,0.44999999999999996,0.7
+tabletop,in_minus_beside,60,0,48,0.8,0.7,0.9
+tabletop,hybrid_minus_servo,60,48,53,0.08333333333333334,-0.05,0.21666666666666667
+tabletop,hybrid_in_minus_beside,60,0,53,0.8833333333333333,0.8,0.95

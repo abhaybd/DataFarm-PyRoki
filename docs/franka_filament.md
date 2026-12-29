@@ -44,41 +44,37 @@ indicates instruction sensitivity. It does not show that the robot
 successfully placed the block beside the bowl. On the tall-block control
 with hybrid impedance the robot never achieved a qualifying lift.
 
-## Retention after learning to open a microwave
+## Pick-and-place success before and after microwave fine-tuning
 
-**OCBench and DATAFARM each retained 54 of 80 previously solved scenes.
-TAMP retained 51.** The earlier analysis counted all exhausted retries
-as failures, even after a successful release. Rescoring the saved traces
-removes the apparent DATAFARM retention advantage.
+**Pooled success stayed at 66.7% with OCBench. It fell to 59.2% with
+DATAFARM and 57.5% with TAMP.** The largest drops were on the brick.
+All three pooled changes have 95% confidence intervals that include zero.
 
 We used the three [full fine-tunes](franka_retention.md#microwave-training-protocol)
 from the same π₀-FAST-DROID checkpoint, each trained on 50 matched microwave
-demonstrations for 3,000 steps. Before and after tuning we evaluated the
-same 120 fresh Filament scenes with standard servos. Neither bowl task was
-used for fine-tuning. All 300 placements across the four policies
+demonstrations for 3,000 steps. Every rate includes all evaluation scenes,
+regardless of the untuned model's outcome. The same 120 fresh Filament
+scenes and standard servos were used before and after tuning. Neither bowl
+task was used for training. All 300 placements across the four policies
 included simultaneous contact by both pads for at least 100 ms during lift.
 
-![Pick-and-place rates with 95% Wilson intervals](results/franka_retention/transfer/retention.png)
+![Success before and after fine-tuning with 95% Wilson intervals](results/franka_retention/transfer/retention.png)
 
-| Training set | Brick / 60 | Tall block / 60 | Total / 120 | Retained / 80 | New / 40 | Strict passes / 120 | Exhausted retries (after placement) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Untuned | 32 | 48 | 80 (67%) | — | — | 23 | 3 (3) |
-| OCBench | 33 | 47 | 80 (67%) | 54 (67.5%) | 26 | 22 | 41 (33) |
-| DATAFARM | 26 | 45 | 71 (59%) | 54 (67.5%) | 17 | 15 | 10 (6) |
-| TAMP | 24 | 45 | 69 (57.5%) | 51 (63.75%) | 18 | 28 | 60 (45) |
+| Policy | Brick into bowl | Tall block into bowl | Pooled | Pooled change in percentage points (95% CI) |
+| --- | ---: | ---: | ---: | ---: |
+| Untuned | 32/60 (53.3%) | 48/60 (80.0%) | 80/120 (66.7%) | — |
+| OCBench | 33/60 (55.0%) | 47/60 (78.3%) | 80/120 (66.7%) | 0.0 [−11.7, +11.7] |
+| DATAFARM | 26/60 (43.3%) | 45/60 (75.0%) | 71/120 (59.2%) | −7.5 [−17.5, +2.5] |
+| TAMP | 24/60 (40.0%) | 45/60 (75.0%) | 69/120 (57.5%) | −9.2 [−20.0, +1.7] |
 
-Retention counts only the 80 scenes that the untuned model solved.
-On the [brick](results/franka_retention/transfer/bowl/filament/summary.csv)
-DATAFARM retained 18/32, OCBench 16/32 and TAMP 15/32. On the
-[tall block](results/franka_retention/transfer/tabletop/filament/summary.csv)
-the corresponding counts were 36/48, 38/48 and 36/48. The pooled difference
-between DATAFARM and OCBench was 0 percentage points [−15, 14] in
-retention and −7.5 [−19, 4] in overall placement rate.
-The [paired intervals](results/franka_retention/transfer/methods.csv) use
-10,000 bootstrap draws within task and rig, recomputing the denominator
-in each draw. The [renderer and prompt contrasts](results/franka_retention/transfer/contrasts.csv)
-use the same stratification. These exploratory intervals cover scene
+The plot shows 95% Wilson intervals for each success rate. The
+[per-task and pooled changes](results/franka_retention/transfer/methods.csv)
+use 10,000 paired bootstrap draws within task and camera rig. Each draw
+keeps both evaluations of a scene together. The intervals cover scene
 variability for one training seed, without adjustment for multiple comparisons.
+The [brick](results/franka_retention/transfer/bowl/filament/summary.csv)
+and [tall-block](results/franka_retention/transfer/tabletop/filament/summary.csv)
+summaries report motion checks and exhausted retries separately.
 
 ### How many releases stayed stable for half a second?
 
@@ -91,17 +87,10 @@ close command and less than 5 mm object displacement from its last
 position throughout the final 0.5 s. We retain all 120 trials per policy.
 Five TAMP placements did not meet this additional stability check.
 
-| Training set | Brick / 60 | Tall block / 60 | Stable releases / 120 | Retained / 80 | Released then exhausted retries |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Untuned | 32 | 48 | 80 | — | 3 |
-| OCBench | 33 | 47 | 80 | 54 | 33 |
-| DATAFARM | 26 | 45 | 71 | 54 | 6 |
-| TAMP | 22 | 42 | 64 | 50 | 40 |
-
-Under this definition DATAFARM and OCBench tied on previously solved scenes.
-Their [paired retention difference](results/franka_retention/transfer/stable_methods.csv)
-was 0 points [−15, 14]. The corresponding TAMP minus DATAFARM difference
-was −5 [−18, 8]. The [brick](results/franka_retention/transfer/bowl/filament/grasp.csv)
+The [stable release rates](results/franka_retention/transfer/stable_methods.csv)
+went from 80/120 (66.7%) before tuning to 80/120 (66.7%) with OCBench,
+71/120 (59.2%) with DATAFARM and 64/120 (53.3%) with TAMP.
+The [brick](results/franka_retention/transfer/bowl/filament/grasp.csv)
 and [tall-block](results/franka_retention/transfer/tabletop/filament/grasp.csv)
 audits list the final-goal trials, including those that exhausted retries.
 Pair them with the complete [brick](results/franka_retention/transfer/bowl/filament/trials.csv)

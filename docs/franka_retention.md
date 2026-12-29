@@ -1,9 +1,9 @@
-# Measuring task retention after π₀-FAST-DROID fine-tuning
+# Task success before and after π₀-FAST-DROID fine-tuning
 
-A retention experiment needs an untuned policy that already succeeds on
-the held-out task. We first ran an independent zero-shot screen. We use
-new seeds to confirm the selected tasks and measure whether the same
-scenes still succeed after training on microwave opening. All runs start
+We first screened for tasks that the untuned policy could solve often
+enough to measure a drop in performance. The [pick-and-place study](franka_filament.md#pick-and-place-success-before-and-after-microwave-fine-tuning)
+compares success across the full set of fresh evaluation scenes before
+and after training on microwave opening. All runs start
 from the public `pi0_fast_droid` checkpoint. The previous
 [human action scores](franka_faithful.md) answer a different question.
 
@@ -40,7 +40,7 @@ threshold even when the robot subsequently achieves the physical goal.
 For the alternate drawer layout we rotated the LIBERO cabinet about its
 closed handle so the top drawer slides toward the robot. The same 12.6 cm
 minimum travel applies. Neither drawer layout nor mug hanging supports
-a useful estimate of retention here.
+a useful comparison here because both started at zero.
 
 For reaching, the pinch site must stay within 4 cm horizontally and
 2–8 cm above the cube center for at least 0.5 s continuously. The tipping
@@ -109,7 +109,7 @@ In a [two-block test](results/franka_retention/choice/summary.csv) on
 seeds 12000–12059 we counterbalanced color placement independently of rig.
 The first sustained reach had to be correct, with the same motion checks.
 Only 3/60 matched scenes passed for both the red and the blue request.
-A high red-block reach rate alone tells us little about task retention.
+A high red-block reach rate alone tells us little about instruction following.
 See the [native-resolution pick-and-place study](franka_filament.md)
 for placement, lift and instruction controls.
 
