@@ -8,7 +8,6 @@ import imageio.v3 as iio
 import mujoco as mj
 import numpy as np
 from _pick_place_scene import fetch_assets
-from droid_filament import Filament
 from droid_sim import RIGS
 from PIL import Image, ImageDraw, ImageFont
 from retention import Probe
@@ -18,10 +17,9 @@ from retention_rgb_report import phases
 def replay(root, task, seed, out, conditions, control=False):
     assets = fetch_assets(Path("work/assets"))
     ep = Probe(task, seed, assets)
-    engine = Filament(2)
-    scene = engine.scene(ep.model)
+    source = task == "open_microwave"
     traces = []
-    if control and (len(conditions) != 1 or task == "block"):
+    if control and (len(conditions) != 1 or task not in ("bowl", "tabletop")):
         raise ValueError("Specify one condition and a bowl task for prompt comparison")
     probes = [(name, task) for name in conditions]
     if control:
@@ -31,11 +29,20 @@ def replay(root, task, seed, out, conditions, control=False):
         row = next(
             a for a in json.loads((folder / "results.json").read_text()) if a["seed"] == seed
         )
+        if source:
+            # The original untuned Classic source traces predate the renderer field.
+            row.setdefault("renderer", "classic")
         row.update(phases(folder, row))
         with np.load(folder / f"{seed}.npz") as saved:
             traces.append((saved["qpos"], row))
     if len({(None if control else r["prompt"], r["rig"]) for _, r in traces}) != 1:
         raise ValueError("Mismatched cameras or prompts")
+    if any(r["renderer"] == "filament" for _, r in traces):
+        from droid_filament import Filament
+
+        engine = Filament(2)
+        scene = engine.scene(ep.model)
+    steps = {r["checkpoint"].split("-step")[-1] for _, r in traces if "-step" in r["checkpoint"]}
     with (
         mj.Renderer(ep.model, height=360, width=640) as classic,
         iio.imopen(out, "w", plugin="pyav") as writer,
@@ -50,6 +57,8 @@ def replay(root, task, seed, out, conditions, control=False):
             canvas = Image.new("RGB", size, "#0e1926")
             draw = ImageDraw.Draw(canvas)
             title = row["prompt"].capitalize()
+            if len(steps) == 1:
+                title += f"   /   {next(iter(steps))} steps"
             if control:
                 title = f"Destination prompt   /   {row['renderer'].title()}"
                 if row.get("hybrid"):
@@ -99,11 +108,15 @@ def replay(root, task, seed, out, conditions, control=False):
                     (x + width // 2 + 16, caption), "ZED Mini wrist", font=small, fill="#bddbed"
                 )
                 if time >= 31.2:
-                    verdict = "Placed" if r["pick_place"] else "No placement"
+                    completed = r["reached"] if source else r["pick_place"]
+                    if source:
+                        verdict = "Opened" if completed else "Not opened"
+                    else:
+                        verdict = "Placed" if completed else "No placement"
                     if r["decode_after_success"]:
-                        verdict = "Placed before decode error"
-                    elif r["pick_place"] and r["reason"]:
-                        verdict = f"Placed · {r['reason']} flag"
+                        verdict += " before decode error"
+                    elif completed and r["reason"]:
+                        verdict += f" · {r['reason']} flag"
                     if r["reason"] == "FAST retries exhausted":
                         verdict = "FAST retries exhausted"
                     if control:
@@ -112,9 +125,7 @@ def replay(root, task, seed, out, conditions, control=False):
                         (x + width - 16, caption),
                         verdict,
                         font=small,
-                        fill="#bddbed"
-                        if control
-                        else ("#9befc3" if r["pick_place"] else "#ffbcaf"),
+                        fill="#bddbed" if control else ("#9befc3" if completed else "#ffbcaf"),
                         anchor="ra",
                     )
             if not frame:
@@ -125,7 +136,7 @@ def replay(root, task, seed, out, conditions, control=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("rgb"))
-    p.add_argument("task", choices=("block", "bowl", "tabletop"))
+    p.add_argument("task", choices=("block", "bowl", "tabletop", "open_microwave"))
     p.add_argument("seed", type=int)
     p.add_argument("out", type=Path)
     p.add_argument("--conditions", nargs="+", default=["classic/untuned", "filament/untuned"])

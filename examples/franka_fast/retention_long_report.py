@@ -166,7 +166,9 @@ def plot(summary, out, *, early=False):
                 [[r[k] for k in ("step", "rate", "lo95", "hi95")] for r in curve]
             ).T
             x[1:] += (i - 1) * margin * 0.4
-            ax.plot(x, y, label=LABELS[method], color=color, lw=1.8)
+            # Step 1,500 belongs to the original run, not the replay.
+            stop = -1 if early and curve[-1]["step"] == STEPS[0] else None
+            ax.plot(x[:stop], y[:stop], label=LABELS[method], color=color, lw=1.8)
             ax.errorbar(
                 x[1:],
                 y[1:],
@@ -182,12 +184,18 @@ def plot(summary, out, *, early=False):
         )
         ax.set_title(f"{title}   ·   n = {rows[0]['n']}")
         ax.set(ylim=(-0.02, 1.02), xlim=(-margin, ticks[-1] + margin), xticks=ticks)
+        if early:
+            ax.axvline(1250, color="0.65", linewidth=1, linestyle="--")
+            ax.set_xticks(ticks, [*map(str, ticks[:-1]), "1,500¹"])
         ax.tick_params(length=0, pad=6, labelbottom=True)
         ax.yaxis.set_major_formatter(PercentFormatter(1))
         ax.grid(axis="y", alpha=0.22)
         ax.spines[:].set_visible(False)
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False)
-    fig.supxlabel("Fine-tuning steps", fontsize=11)
+    label = "Fine-tuning steps"
+    if early:
+        label += "     ·     ¹ Original run at 1,500 steps, shown separately"
+    fig.supxlabel(label, fontsize=11)
     fig.supylabel("Task success with 95% confidence intervals", fontsize=11)
     fig.tight_layout(rect=(0.015, 0.02, 1, 0.94))
     fig.savefig(out / "success.png", dpi=150)
