@@ -136,7 +136,7 @@ def test_retention_rejects_legacy_traces_and_keeps_own_cache(tmp_path):
     assert not set(GRID[0].episodes()).intersection(GRID[0].episodes(DROID_ROOT))
 
 
-def test_paired_retention_separates_lost_and_gained():
+def test_paired_success_includes_every_scene():
     from retention_report import summarize
 
     def outcomes(wins):
@@ -157,9 +157,9 @@ def test_paired_retention_separates_lost_and_gained():
     after = outcomes([0, 3])
     before = outcomes([0, 1])
     row = summarize(after, before)
-    assert row["retention"] == 0.5 and row["change"] == 0
-    assert row["lost"] == row["gained"] == row["retained"] == 1
-    assert summarize(after, outcomes([]))["retention"] is None
+    assert row["before_rate"] == row["success"] == 0.5
+    assert row["change"] == 0
+    assert summarize(after, outcomes([]))["change"] == 0.5
     after[3]["rig"] = "right"
     with pytest.raises(ValueError, match="Mismatched"):
         summarize(after, before)
@@ -280,7 +280,7 @@ def test_rgb_phases_require_lift_and_release(tmp_path):
     assert not score()["pick_place"]
 
 
-def test_retention_method_contrast_preserves_matched_initial_successes(tmp_path):
+def test_before_after_rates_when_solved_scenes_are_disjoint(tmp_path):
     import csv
 
     from retention_transfer import RUNS, paired_methods
@@ -298,14 +298,16 @@ def test_retention_method_contrast_preserves_matched_initial_successes(tmp_path)
                     writer.writerow([run, i, ("right", "left")[i % 2], success])
     paired_methods(tmp_path)
     with (tmp_path / "methods.csv").open() as f:
-        contrasts = {
-            r["metric"]: r
-            for r in csv.DictReader(f)
-            if r["task"] == "pooled" and r["method"] == RUNS[1] and r["reference"] == RUNS[0]
-        }
-    assert float(contrasts["placements"]["difference"]) == 0
-    assert float(contrasts["retained"]["difference"]) == -1
-    assert float(contrasts["retained"]["hi95"]) == -1
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 9
+    pooled = {r["method"]: r for r in rows if r["task"] == "pooled"}
+    swapped = pooled[RUNS[1]]
+    assert int(swapped["trials"]) == 120
+    assert float(swapped["before_rate"]) == float(swapped["after_rate"]) == 0.5
+    assert float(swapped["difference"]) == 0
+    assert float(swapped["lo95"]) < 0 < float(swapped["hi95"])
+    assert float(pooled[RUNS[0]]["lo95"]) == float(pooled[RUNS[0]]["hi95"]) == 0
+    assert float(pooled[RUNS[2]]["difference"]) == -0.5
 
 
 def test_decode_after_earlier_placement_does_not_depend_on_final_gripper():

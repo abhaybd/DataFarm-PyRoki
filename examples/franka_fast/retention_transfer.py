@@ -2,10 +2,10 @@
 
 import argparse
 import csv
-from itertools import combinations
 from pathlib import Path
 
 import numpy as np
+from paired import wilson
 from retention_report import summarize
 from retention_rgb_report import load, report
 
@@ -32,7 +32,6 @@ def contrast(task, label, condition, baseline, *, prompts=False):
         n=len(baseline),
         reference=stats["before"],
         placements=stats["wins"],
-        both=stats["retained"],
         difference=stats["change"],
         lo95=stats["change_lo95"],
         hi95=stats["change_hi95"],
@@ -40,7 +39,7 @@ def contrast(task, label, condition, baseline, *, prompts=False):
 
 
 def paired_methods(out, *, stable=False):
-    """Resample scene pairs within task and rig. Jointly resample retention denominators."""
+    """Estimate before and after rates on all scenes, resampling pairs within task and rig."""
     rng = np.random.default_rng(42)
     rows = []
     groups = []
@@ -71,32 +70,31 @@ def paired_methods(out, *, stable=False):
         true, draws = zip(*selection, strict=True)
         obs = np.concatenate(true)
         resampled = np.concatenate(draws, axis=1)
-        for metric in ("placements", "retained"):
-
-            def score(values, metric=metric):
-                if metric == "retained":
-                    denominator = values[..., 0:1].sum(axis=-2)
-                    return (values[..., 0:1] * values).sum(axis=-2) / denominator
-                return values.mean(axis=-2)
-
-            values = score(obs)
-            boot = score(resampled)
-            for i, j in combinations(range(4), 2):
-                if metric == "retained" and i == 0:
-                    continue
-                lower, upper = np.quantile(boot[:, j] - boot[:, i], [0.025, 0.975])
-                labels = ["untuned", *RUNS]
-                rows.append(
-                    dict(
-                        task=name,
-                        metric=metric,
-                        method=labels[j],
-                        reference=labels[i],
-                        difference=values[j] - values[i],
-                        lo95=lower,
-                        hi95=upper,
-                    )
+        n = len(obs)
+        wins = obs.sum(axis=0)
+        before, before_lo, before_hi = wilson(int(wins[0]), n)
+        rates = resampled.mean(axis=1)
+        for i, run in enumerate(RUNS, 1):
+            after, after_lo, after_hi = wilson(int(wins[i]), n)
+            lower, upper = np.quantile(rates[:, i] - rates[:, 0], [0.025, 0.975])
+            rows.append(
+                dict(
+                    task=name,
+                    method=run,
+                    trials=n,
+                    before_wins=wins[0],
+                    before_rate=before,
+                    before_lo95=before_lo,
+                    before_hi95=before_hi,
+                    after_wins=wins[i],
+                    after_rate=after,
+                    after_lo95=after_lo,
+                    after_hi95=after_hi,
+                    difference=after - before,
+                    lo95=lower,
+                    hi95=upper,
                 )
+            )
     with (out / ("stable_methods.csv" if stable else "methods.csv")).open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import PercentFormatter
 from paired import bootstrap, wilson
+from retention_transfer import RUNS
 
 STAGES = ("close", "lift", "pick_place")
 NAMES = {"block": "Cube onto disc", "bowl": "Brick into bowl", "tabletop": "Tall block into bowl"}
@@ -95,48 +96,45 @@ def plot(folder):
 
 
 def transfer_plot(folder, *, stable=False):
-    """One before/after curve per method, sharing the same initial checkpoint."""
-    methods = ("OCBench", "DATAFARM", "TAMP")
-    fig, axes = plt.subplots(1, 3, figsize=(11, 4.3), sharey=True)
-    for task, color in (("bowl", "#006e79"), ("tabletop", "#8c4b2c")):
-        with (folder / task / "filament" / "summary.csv").open() as f:
-            stats = {r["run"]: r for r in csv.DictReader(f)}
-        if stable:
-            with (folder / task / "filament" / "grasp.csv").open() as f:
-                audit = list(csv.DictReader(f))
-        for ax, method in zip(axes, methods, strict=True):
-            pair = [stats["untuned"], stats[f"droid-{method.lower()}-open_microwave-50"]]
+    """Show the common baseline and each fine-tune on the full evaluation set."""
+    with (folder / ("stable_methods.csv" if stable else "methods.csv")).open() as f:
+        stats = {(r["task"], r["method"]): r for r in csv.DictReader(f)}
+    methods = [("OCBench", "#007a70"), ("DATAFARM", "#4556ae"), ("TAMP", "#ad5126")]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4.2), sharey=True)
+    for task, ax in zip(("bowl", "tabletop", "pooled"), axes, strict=True):
+        base = stats[task, RUNS[0]]
+        before = float(base["before_rate"])
 
-            def bounds(row):
-                if stable:
-                    count = sum(
-                        r["run"] == row["run"] and r["stable_release"] == "True" for r in audit
-                    )
-                    return wilson(count, int(row["trials"]))
-                return tuple(float(row["pick_place_" + key]) for key in ("rate", "lo95", "hi95"))
-
-            rate, lo, hi = np.array([bounds(row) for row in pair]).T
+        def point(x, row, phase, color):
+            rate, lo, hi = (float(row[f"{phase}_{k}"]) for k in ("rate", "lo95", "hi95"))
             ax.errorbar(
-                np.arange(2) + (-0.03 if task == "bowl" else 0.03),
+                x,
                 rate,
-                yerr=np.maximum(0, [rate - lo, hi - rate]),
+                yerr=[[rate - lo], [hi - rate]],
+                fmt="o",
                 color=color,
-                marker="o",
                 capsize=4,
-                lw=2,
                 elinewidth=1.3,
-                label=NAMES[task],
+                zorder=3,
             )
-            ax.set_title(method, fontsize=12, pad=10)
-            ax.set_xticks([0, 1], ["Untuned", "3,000 steps"])
-            ax.set(xlim=(-0.25, 1.25), ylim=(-0.04, 1.03))
-            ax.yaxis.set_major_formatter(PercentFormatter(1))
-            ax.grid(axis="y", alpha=0.25)
-            ax.spines[:].set_visible(False)
-            ax.tick_params(length=0, pad=6)
-    axes[0].set_ylabel("Stable release in bowl" if stable else "Completed pick-and-place")
+
+        point(0, base, "before", "#273440")
+        for i, (run, (label, color)) in enumerate(zip(RUNS, methods, strict=True)):
+            row = stats[task, run]
+            # Offset the three post-training intervals so ties stay visible.
+            x = 1 + (i - 1) * 0.085
+            ax.plot([0, x], [before, float(row["after_rate"])], color=color, lw=2, label=label)
+            point(x, row, "after", color)
+        ax.set_title(f"{NAMES.get(task, 'Pooled')}   ·   n = {base['trials']}", fontsize=12, pad=10)
+        ax.set_xticks([0, 1], ["Before", "After 3,000 steps"])
+        ax.set(xlim=(-0.2, 1.3), ylim=(0, 1))
+        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.grid(axis="y", alpha=0.25)
+        ax.spines[:].set_visible(False)
+        ax.tick_params(length=0, pad=6)
+    axes[0].set_ylabel("Stable release in bowl" if stable else "Pick-and-place success")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, ncol=2, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1))
+    fig.legend(handles, labels, ncol=3, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1))
     fig.subplots_adjust(left=0.09, right=0.98, bottom=0.14, top=0.77, wspace=0.2)
     fig.savefig(folder / ("stable.png" if stable else "retention.png"), dpi=150)
     plt.close(fig)

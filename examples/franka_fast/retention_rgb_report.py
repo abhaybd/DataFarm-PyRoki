@@ -5,7 +5,6 @@ import csv
 import json
 from pathlib import Path
 
-from paired import wilson
 from policy_score import score_trace
 from retention_report import summarize
 
@@ -59,18 +58,12 @@ def report(root, tasks, conditions, runs, start, count, out):
                         "lo95",
                         "hi95",
                         "before",
-                        "retained",
+                        "before_rate",
                         "change",
                         "change_lo95",
                         "change_hi95",
                     ):
                         result[field + "_" + metric] = change[metric]
-                    if change["before"]:
-                        _, low, high = wilson(change["retained"], change["before"])
-                    else:
-                        low, high = None, None
-                    result[field + "_retention_lo95"] = low
-                    result[field + "_retention_hi95"] = high
                 stats.append(dict(**key, **result))
                 for seed, row in sorted(rows.items()):
                     trials.append(

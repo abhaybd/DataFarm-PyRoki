@@ -1,4 +1,4 @@
-"""Summarize complete screens and pair retained successes by scene and rig."""
+"""Compare success rates over all scenes, pairing trials by scene and rig."""
 
 import argparse
 import csv
@@ -45,7 +45,6 @@ def summarize(rows, reference, *, event="success"):
             raise ValueError("Mismatched condition")
     before = {k: int(v[event]) for k, v in reference.items()}
     after = {k: int(v[event]) for k, v in rows.items()}
-    retained = sum(before[k] * after[k] for k in rows)
     rigs = sorted({v["rig"] for v in rows.values()})
     groups = []
     counts = {}
@@ -58,7 +57,6 @@ def summarize(rows, reference, *, event="success"):
         groups.append([({k: after[k] for k in seeds}, {k: before[k] for k in seeds})])
     rate, lo, hi = wilson(sum(after.values()), len(rows))
     delta, dl, dh = bootstrap(groups)
-    wins = sum(before.values())
     return dict(
         wins=sum(after.values()),
         trials=len(rows),
@@ -69,11 +67,8 @@ def summarize(rows, reference, *, event="success"):
         reached=sum(r["reached"] for r in rows.values()),
         exhausted=sum(exhausted(r) for r in rows.values()),
         after_success=sum(r.get("decode_after_success", False) for r in rows.values()),
-        before=wins,
-        retained=retained,
-        lost=wins - retained,
-        gained=sum(after.values()) - retained,
-        retention=retained / wins if wins else None,
+        before=sum(before.values()),
+        before_rate=sum(before.values()) / len(rows),
         change=delta,
         change_lo95=dl,
         change_hi95=dh,
