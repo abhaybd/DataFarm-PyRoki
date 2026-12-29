@@ -15,6 +15,7 @@ import orbax.checkpoint as ocp
 from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, Demonstrations, human_batches
 from flax import nnx
 from openpi.models import model, pi0_fast
+from retention_long import DECAY_STEPS, STEPS, snapshot
 from study import GRID, HORIZON
 
 
@@ -30,13 +31,19 @@ def initialize(length=LENGTH):
     return graph, params
 
 
-def train(run, smoke, *, droid=False):
+def train(run, smoke, *, droid=False, extended=False, submit_evals=False):
     if jax.default_backend() != "gpu" or len(jax.devices()) != 1:
         raise RuntimeError(f"Expected one GPU, got {jax.devices()}")
     print(run, jax.devices(), flush=True)
     if droid and (INITIALIZATION != "pi0_fast_droid" or run.task == "all"):
         raise ValueError("Retention requires a single task and pi0_fast_droid")
     directory = Path("smoke" if smoke else "runs") / (("droid-" if droid else "") + run.name)
+    if extended:
+        if not droid or smoke or run.task != "open_microwave" or run.budget != 50:
+            raise ValueError("Extended training requires the 50-demo DROID microwave pilot")
+        directory = directory.with_name(directory.name + "-long")
+    if submit_evals and not extended:
+        raise ValueError("Intermediate Slurm jobs require extended training")
     directory.mkdir(exist_ok=False, parents=True)
     if droid:
         from retention import LENGTH as droid_length
@@ -46,6 +53,8 @@ def train(run, smoke, *, droid=False):
         codec = Codec()
     data = Demonstrations(run, codec, droid=droid)
     steps = 3 if smoke else 3000 * len(run.tasks)
+    if extended:
+        steps = STEPS[-1]
     manifest = dict(
         run=run.name,
         initialization=INITIALIZATION,
@@ -56,10 +65,14 @@ def train(run, smoke, *, droid=False):
     )
     if droid:
         manifest.update(protocol="droid", run=directory.name)
+    if extended:
+        manifest.update(decay_steps=DECAY_STEPS, end_lr=1e-6, snapshots=STEPS)
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2))
     graph, params = initialize(droid_length if droid else LENGTH)
     # FP32 master weights. All SigLIP, projector and language weights receive gradients.
-    lr = optax.warmup_cosine_decay_schedule(1e-7, 1e-5, min(150, steps // 3), steps, 1e-6)
+    # Optax clamps cosine decay at its endpoint. Preserve the pilot prefix exactly.
+    decay = DECAY_STEPS if extended else steps
+    lr = optax.warmup_cosine_decay_schedule(1e-7, 1e-5, min(150, decay // 3), decay, 1e-6)
     optim = optax.chain(
         optax.clip_by_global_norm(1.0),
         optax.adamw(lr, b2=0.95, weight_decay=1e-10, mu_dtype=jnp.bfloat16),
@@ -109,8 +122,10 @@ def train(run, smoke, *, droid=False):
                 line = json.dumps(dict(step=i, loss=value, elapsed=time.monotonic() - start))
                 print(line, flush=True)
                 print(line, file=metrics, flush=True)
+            if extended and i in STEPS:
+                snapshot(directory, manifest, params, i, submit=submit_evals)
     del opt
-    if not smoke:
+    if not smoke and not extended:
         # Store a standard standalone OpenPI parameter tree. Score the same
         # bfloat16 snapshot that will be used by the rollout evaluator.
         params = jax.tree.map(lambda v: v.astype(jnp.bfloat16), params)
@@ -127,5 +142,13 @@ if __name__ == "__main__":
     parser.add_argument("index", type=int)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--retention", action="store_true")
+    parser.add_argument("--extended", action="store_true")
+    parser.add_argument("--submit-evals", action="store_true")
     args = parser.parse_args()
-    train(GRID[args.index], args.smoke, droid=args.retention)
+    train(
+        GRID[args.index],
+        args.smoke,
+        droid=args.retention,
+        extended=args.extended,
+        submit_evals=args.submit_evals,
+    )
