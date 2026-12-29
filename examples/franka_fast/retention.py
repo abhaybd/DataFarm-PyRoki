@@ -211,12 +211,27 @@ def evaluate(args):
         return nnx.merge(graph, p).sample_actions(key, obs, temperature=temperature)
 
     assets = fetch_assets(Path("work/assets"))
+    engine = None
+    if args.renderer == "filament":
+        from droid_filament import Filament
+
+        if args.task in ("two_red", "two_blue"):
+            raise ValueError("Shared Filament geometry requires constant materials across seeds")
+        engine = Filament(args.scale)
     with ExitStack() as stack:
         trials = []
         for i in range(args.trials):
             seed = args.start + i
             ep = Probe(args.task, seed, assets)
-            renderer = stack.enter_context(mj.Renderer(ep.model, height=HEIGHT, width=WIDTH))
+            renderer = (
+                # Only transforms vary across resets. Reuse uploaded meshes, lights
+                # and textures. ModelScene.update reads each trial's geom poses.
+                (trials[0][1] if trials else engine.scene(ep.model))
+                if engine
+                else stack.enter_context(
+                    mj.Renderer(ep.model, height=HEIGHT * args.scale, width=WIDTH * args.scale)
+                )
+            )
             trials.append((ep, renderer))
         labels = [args.rig or ("right" if i % 2 == 0 else "left") for i in range(args.trials)]
         errors = [None] * len(trials)
@@ -229,7 +244,9 @@ def evaluate(args):
             for i in active:
                 ep, r = trials[i]
                 mj.mj_forward(ep.model, ep.data)
-                views = tuple(map(pad, RIGS[labels[i]].views(r, ep.data)))
+                rig = RIGS[labels[i]]
+                pair = engine.views(r, ep.data, rig) if engine else rig.views(r, ep.data)
+                views = tuple(map(pad, pair))
                 inputs[i] = codec.example(PROBES[args.task], views, state(ep.data.qpos))
 
             def draw(indices, attempt, temperature):
@@ -265,6 +282,9 @@ def evaluate(args):
                     prompt=PROBES[args.task],
                     checkpoint=args.run or INITIALIZATION,
                     seconds_budget=args.seconds,
+                    renderer=args.renderer,
+                    resolution=[WIDTH * args.scale, HEIGHT * args.scale],
+                    mujoco=mj.__version__,
                     decode_retries=retries[i],
                     **row,
                 )
@@ -281,6 +301,8 @@ if __name__ == "__main__":
     p.add_argument("--trials", type=int, default=20)
     p.add_argument("--seconds", type=int, default=30)
     p.add_argument("--start", type=int, default=10000)
+    p.add_argument("--scale", type=int, default=1, choices=(1, 2, 4))
+    p.add_argument("--renderer", choices=("classic", "filament"), default="classic")
     p.add_argument("--rig", choices=RIGS)
     args = p.parse_args()
     if args.trials <= 0 or args.seconds <= 0:

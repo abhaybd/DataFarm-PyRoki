@@ -30,8 +30,8 @@ class Lens:
         xyz, rotation = self.pose(parent, orientation)
         fx, fy, cx, cy = self.k
         # MuJoCo derives the frustum width from the viewport aspect ratio.
-        if fx != fy or (renderer.width, renderer.height) != (WIDTH, HEIGHT):
-            raise ValueError("Expected square pixels and a 320 x 180 viewport")
+        if fx != fy or renderer.width * HEIGHT != renderer.height * WIDTH:
+            raise ValueError("Expected square pixels and a 16:9 viewport")
         for eye in renderer.scene.camera:
             eye.pos[:] = xyz
             eye.forward[:] = rotation[:, 2]
