@@ -1,241 +1,241 @@
-task,condition,run,seed,rig,close,lift,reached,pick_place,success,reason,peak_z,peak_tracking_rad,penetration_m,retries
-tabletop,filament,untuned,14000,right,True,True,True,True,False,joint tracking,0.23467960829609494,0.16599963767551684,0.0,0
-tabletop,filament,untuned,14001,left,True,True,True,True,False,joint tracking,0.19841793195511773,0.16754256635940856,0.0,0
-tabletop,filament,untuned,14002,right,True,True,False,False,False,task goal,0.23892632895737181,0.0952702766469257,0.0,0
-tabletop,filament,untuned,14003,left,True,True,True,True,True,,0.2335709033028545,0.10235613897518447,0.0,0
-tabletop,filament,untuned,14004,right,True,True,True,True,False,joint tracking,0.2269010529937699,0.16785993032738933,0.0,0
-tabletop,filament,untuned,14005,left,True,True,True,True,False,joint tracking,0.21079753449597396,0.16374670558800397,0.0,0
-tabletop,filament,untuned,14006,right,True,True,True,True,True,,0.2649150740715834,0.14881515981084925,0.0,0
-tabletop,filament,untuned,14007,left,True,True,True,True,False,joint tracking,0.23255589391277737,0.16831600285691217,0.0,0
-tabletop,filament,untuned,14008,right,True,True,True,True,True,,0.2184143481858809,0.13661668108346126,0.0,0
-tabletop,filament,untuned,14009,left,True,True,True,True,False,joint tracking,0.22138583566433245,0.16754264553175324,0.0,0
-tabletop,filament,untuned,14010,right,True,True,True,True,True,,0.19147769411574478,0.12998040258743015,0.0,0
-tabletop,filament,untuned,14011,left,True,True,False,False,False,joint tracking,0.1547242856494876,0.1694218098403314,0.0,0
-tabletop,filament,untuned,14012,right,True,True,True,True,False,joint tracking,0.15729806664582582,0.17261205327217266,0.0,0
-tabletop,filament,untuned,14013,left,False,False,False,False,False,task goal,0.046022250827046675,0.08142486201569676,0.0,0
-tabletop,filament,untuned,14014,right,True,True,True,True,False,joint tracking,0.1574120956009195,0.16574417999664948,0.0,0
-tabletop,filament,untuned,14015,left,True,True,True,True,True,,0.2291718865101411,0.1485014589637328,0.0,0
-tabletop,filament,untuned,14016,right,True,True,True,True,False,joint tracking,0.24205926939765846,0.16841593137234612,0.0,0
-tabletop,filament,untuned,14017,left,True,True,False,False,False,joint tracking,0.18286517401615285,0.1644461488820068,0.0,0
-tabletop,filament,untuned,14018,right,True,True,True,True,False,joint tracking,0.30646570624401515,0.16796501385314677,0.0,0
-tabletop,filament,untuned,14019,left,True,True,True,True,False,joint tracking,0.20501325209006743,0.16941440583592904,0.0,0
-tabletop,filament,untuned,14020,right,True,True,False,False,False,task goal,0.2294164474578843,0.1231738535144195,0.0,0
-tabletop,filament,untuned,14021,left,True,True,True,True,False,joint tracking,0.2054121786191093,0.1668953693169024,0.0,0
-tabletop,filament,untuned,14022,right,True,True,True,True,False,joint tracking,0.27145731306924414,0.16635536873334522,0.0,0
-tabletop,filament,untuned,14023,left,True,True,True,True,False,joint tracking,0.25544704137109703,0.16607614062069487,0.0,1
-tabletop,filament,untuned,14024,right,True,True,False,False,False,joint tracking,0.20091411439993445,0.16361522883148477,0.0,0
-tabletop,filament,untuned,14025,left,True,True,True,True,False,joint tracking,0.22028128867832544,0.17104603112049732,0.0,2
-tabletop,filament,untuned,14026,right,True,True,True,True,True,,0.1774675365967375,0.13179764793274507,0.0,0
-tabletop,filament,untuned,14027,left,True,True,True,True,False,joint tracking,0.19358781320815,0.16549385518954696,0.0,0
-tabletop,filament,untuned,14028,right,True,True,True,True,False,joint tracking,0.27368339504811673,0.16448082772504713,0.0,0
-tabletop,filament,untuned,14029,left,True,True,True,True,False,joint tracking,0.24650661580953084,0.16957232142558132,0.0,0
-tabletop,filament,untuned,14030,right,True,True,True,True,False,joint tracking,0.2202590382302057,0.1692835702820108,0.0,0
-tabletop,filament,untuned,14031,left,True,True,True,True,False,joint tracking,0.20333838538267865,0.16823007677046653,0.0,0
-tabletop,filament,untuned,14032,right,True,True,True,False,False,FAST retries exhausted,0.2474538154286446,0.13194128795082727,0.0,6
-tabletop,filament,untuned,14033,left,True,True,True,True,True,,0.27506867752671266,0.11721406650480273,0.0,0
-tabletop,filament,untuned,14034,right,True,True,True,True,False,joint tracking,0.2471498269971133,0.16719164459023927,0.0,0
-tabletop,filament,untuned,14035,left,True,False,False,False,False,task goal,0.041526996568483965,0.11750157697061847,0.0,0
-tabletop,filament,untuned,14036,right,True,True,True,True,False,joint tracking,0.20135823153279958,0.16413324688088887,0.0,0
-tabletop,filament,untuned,14037,left,True,True,True,True,False,joint tracking,0.24194560923304248,0.16961174487781405,0.0,0
-tabletop,filament,untuned,14038,right,True,True,False,False,False,joint tracking,0.2981181783662344,0.16704829660564302,0.0,0
-tabletop,filament,untuned,14039,left,True,True,True,True,False,joint tracking,0.25734364528852777,0.16435464597769855,0.0,0
-tabletop,filament,untuned,14040,right,True,True,True,False,False,FAST retries exhausted,0.21952280839001342,0.16775840694536015,0.0,3
-tabletop,filament,untuned,14041,left,True,True,True,True,False,joint tracking,0.19839435578192702,0.16538166230979623,0.0,0
-tabletop,filament,untuned,14042,right,True,True,False,False,False,task goal,0.27148570988919785,0.13677008234846189,0.0,0
-tabletop,filament,untuned,14043,left,True,True,True,True,False,joint tracking,0.2046320963591773,0.16812960848601066,0.0,0
-tabletop,filament,untuned,14044,right,True,True,True,True,False,joint tracking,0.19987907801769342,0.16687278459719201,0.0,0
-tabletop,filament,untuned,14045,left,True,True,True,True,False,joint tracking,0.2291877750413219,0.16655177996480575,0.0,0
-tabletop,filament,untuned,14046,right,True,True,True,True,False,joint tracking,0.24172271079742927,0.1704567803414273,0.0,0
-tabletop,filament,untuned,14047,left,True,True,True,True,False,joint tracking,0.19074343130524174,0.16944471742190537,0.0,0
-tabletop,filament,untuned,14048,right,True,True,True,True,False,joint tracking,0.22112817185334846,0.16984276077828575,0.0,0
-tabletop,filament,untuned,14049,left,True,True,True,True,False,joint tracking,0.21494935880749674,0.16603954645222152,0.0,0
-tabletop,filament,untuned,14050,right,True,True,True,True,False,joint tracking,0.2602758171976427,0.16820041322546264,0.0,0
-tabletop,filament,untuned,14051,left,True,True,True,True,False,joint tracking,0.24569832123065452,0.16820344362267958,0.0,0
-tabletop,filament,untuned,14052,right,True,True,True,True,False,joint tracking,0.22581445154392818,0.1676155881292214,0.0,0
-tabletop,filament,untuned,14053,left,True,False,False,False,False,task goal,0.041343574937976635,0.1268378063582984,0.0,1
-tabletop,filament,untuned,14054,right,True,True,True,True,False,joint tracking,0.21421893446423623,0.16720417763059225,0.0,1
-tabletop,filament,untuned,14055,left,True,True,True,True,True,,0.22360091774321125,0.11940939748808299,0.0,0
-tabletop,filament,untuned,14056,right,True,True,True,True,False,joint tracking,0.1848172435963118,0.16793250830515571,0.0,0
-tabletop,filament,untuned,14057,left,True,True,True,True,False,joint tracking,0.17942929517563513,0.16670956325765052,0.0,0
-tabletop,filament,untuned,14058,right,True,True,False,False,False,task goal,0.3012787167558211,0.14796592759881314,0.0,1
-tabletop,filament,untuned,14059,left,True,False,False,False,False,joint tracking,0.04722263174917256,0.1727923146021027,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14000,right,True,True,True,True,True,,0.2101447169827907,0.12966365205770314,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14001,left,True,True,True,True,False,joint tracking,0.21504988072479095,0.16691547718933353,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14002,right,True,False,False,False,False,FAST retries exhausted,0.08078498141281122,0.16613594952998628,0.0,5
-tabletop,filament,droid-ocbench-open_microwave-50,14003,left,True,True,True,True,False,joint tracking,0.18799724667824474,0.16829123020327574,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14004,right,True,True,True,False,False,FAST retries exhausted,0.26125668192865165,0.15470675863007882,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14005,left,True,True,True,False,False,FAST retries exhausted,0.18466184557427046,0.11521994189544225,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14006,right,True,True,True,False,False,FAST retries exhausted,0.2695393336695812,0.16638478510181276,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14007,left,True,True,True,True,False,joint tracking,0.2718123369160391,0.16614657765198348,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14008,right,True,True,True,False,False,FAST retries exhausted,0.21898298658283902,0.1692438694170278,0.0,5
-tabletop,filament,droid-ocbench-open_microwave-50,14009,left,True,True,True,False,False,FAST retries exhausted,0.23108995747024919,0.14978885700568045,0.0,7
-tabletop,filament,droid-ocbench-open_microwave-50,14010,right,True,True,True,True,False,joint tracking,0.16480609247923175,0.1687145157424399,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14011,left,True,True,True,False,False,FAST retries exhausted,0.19380248936697164,0.1682695889686081,0.0,4
-tabletop,filament,droid-ocbench-open_microwave-50,14012,right,True,True,True,True,False,joint tracking,0.303494556186818,0.16750575192976602,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14013,left,True,True,True,False,False,FAST retries exhausted,0.18260296658510436,0.16706687623699634,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14014,right,True,False,False,False,False,joint tracking,0.04846672941217651,0.17175358536900887,0.0,2
-tabletop,filament,droid-ocbench-open_microwave-50,14015,left,True,True,True,True,False,joint tracking,0.22036892550206993,0.16682957163272816,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14016,right,True,True,False,False,False,joint tracking,0.10561076216828225,0.16504574127847316,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14017,left,True,True,True,True,False,joint tracking,0.23482003210225774,0.17792771083855996,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14018,right,True,True,True,False,False,FAST retries exhausted,0.2586527597151734,0.11206578392349532,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14019,left,True,True,True,False,False,FAST retries exhausted,0.20908715838865496,0.11338520947856123,0.0,5
-tabletop,filament,droid-ocbench-open_microwave-50,14020,right,True,True,True,False,False,FAST retries exhausted,0.18968924993903433,0.11246269650376517,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14021,left,True,True,True,False,False,FAST retries exhausted,0.21601332337722798,0.1548488857901562,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14022,right,True,True,True,False,False,FAST retries exhausted,0.21106990289610572,0.16580286798977817,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14023,left,True,True,True,True,True,,0.19746741349328292,0.1391420042570211,0.0,2
-tabletop,filament,droid-ocbench-open_microwave-50,14024,right,True,True,True,True,False,joint tracking,0.23655162101522517,0.16958980069721852,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14025,left,True,True,True,True,False,joint tracking,0.2073892683996567,0.16676858962433228,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14026,right,True,True,True,False,False,FAST retries exhausted,0.179203602719021,0.10323413809355905,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14027,left,True,True,True,True,False,joint tracking,0.21746757894991495,0.16801637016193194,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14028,right,True,True,True,False,False,FAST retries exhausted,0.18239371298922855,0.1586131031417647,0.0,6
-tabletop,filament,droid-ocbench-open_microwave-50,14029,left,True,True,False,False,False,task goal,0.18274107320505426,0.14513289306523477,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14030,right,True,True,True,True,False,joint tracking,0.2264418658030859,0.16687694399196995,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14031,left,True,True,True,False,False,FAST retries exhausted,0.19125100003540826,0.15822362535857626,0.0,8
-tabletop,filament,droid-ocbench-open_microwave-50,14032,right,True,True,True,False,False,FAST retries exhausted,0.19795433979277555,0.11228899591290206,0.0,4
-tabletop,filament,droid-ocbench-open_microwave-50,14033,left,True,True,True,True,False,joint tracking,0.20768477314430453,0.1669929527043824,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14034,right,True,False,False,False,False,task goal,0.05288248231258381,0.13890321971408215,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14035,left,True,True,True,False,False,FAST retries exhausted,0.22329661609899523,0.16697334940720404,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14036,right,True,True,True,True,True,,0.19399268724081753,0.13917611022465792,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14037,left,True,False,False,False,False,joint tracking,0.052679515524291225,0.15747335393162376,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14038,right,True,True,True,False,False,FAST retries exhausted,0.29141953710234236,0.16679312007375074,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14039,left,True,True,True,False,False,FAST retries exhausted,0.20911744648469408,0.15759416661266037,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14040,right,True,True,True,False,False,FAST retries exhausted,0.22048454963455047,0.1137139624891092,0.0,6
-tabletop,filament,droid-ocbench-open_microwave-50,14041,left,True,True,True,False,False,FAST retries exhausted,0.2529602619031794,0.16691187038025368,0.0,4
-tabletop,filament,droid-ocbench-open_microwave-50,14042,right,True,True,False,False,False,task goal,0.11394260047658965,0.1415702803593104,0.0,7
-tabletop,filament,droid-ocbench-open_microwave-50,14043,left,True,True,True,True,False,joint tracking,0.19105183704098866,0.17301357663401995,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14044,right,True,True,True,True,False,joint tracking,0.19574013515787245,0.16784380071534044,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14045,left,True,True,False,False,False,joint tracking,0.26028847580905445,0.16174198248017801,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14046,right,True,True,True,False,False,FAST retries exhausted,0.23034322230338689,0.14212900294141803,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14047,left,True,True,True,True,False,joint tracking,0.22241849490364876,0.16539829665636063,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14048,right,True,True,False,False,False,task goal,0.19689730695504717,0.12138305141984956,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14049,left,True,True,False,False,False,FAST retries exhausted,0.14473874024272618,0.16309532235204444,0.0,4
-tabletop,filament,droid-ocbench-open_microwave-50,14050,right,True,True,False,False,False,FAST retries exhausted,0.12085618262025138,0.10730104593098222,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14051,left,True,True,True,True,True,,0.24143274876003484,0.12127058396704288,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14052,right,True,True,True,False,False,FAST retries exhausted,0.22055016266841984,0.14552462635398972,0.0,3
-tabletop,filament,droid-ocbench-open_microwave-50,14053,left,True,True,True,True,False,joint tracking,0.1652336883134725,0.16731886028806198,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14054,right,True,True,True,True,False,joint tracking,0.19577100984027135,0.16832142904014735,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14055,left,True,True,True,True,False,joint tracking,0.23362903780069555,0.16843381266171087,0.0,1
-tabletop,filament,droid-ocbench-open_microwave-50,14056,right,True,True,False,False,False,joint tracking,0.15136565844765257,0.17164577437715875,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14057,left,True,True,True,True,False,joint tracking,0.20989615283870972,0.16833279142403088,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14058,right,True,True,True,True,False,joint tracking,0.29454392675796204,0.16629640611008245,0.0,0
-tabletop,filament,droid-ocbench-open_microwave-50,14059,left,True,True,False,False,False,task goal,0.20785122265872874,0.13221386121544165,0.0,3
-tabletop,filament,droid-datafarm-open_microwave-50,14000,right,True,True,True,True,False,joint tracking,0.24495422955499513,0.1572608384381143,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14001,left,True,True,False,False,False,joint limits,0.14512148104017644,0.1620761182012087,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14002,right,True,True,False,False,False,task goal,0.16874666913570663,0.10807725293519696,0.0,2
-tabletop,filament,droid-datafarm-open_microwave-50,14003,left,True,True,True,True,False,joint tracking,0.25985700811026113,0.16878552319317186,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14004,right,True,True,True,False,False,FAST retries exhausted,0.2677057188445582,0.1497441094995126,0.0,3
-tabletop,filament,droid-datafarm-open_microwave-50,14005,left,True,True,True,True,False,joint tracking,0.20425987172846463,0.16702367473004787,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14006,right,True,True,True,True,False,joint tracking,0.3204345915194724,0.16704824988399847,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14007,left,True,True,False,False,False,joint tracking,0.29430853646785043,0.1652817145688945,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14008,right,True,False,False,False,False,task goal,0.050531613633773814,0.12396250728209735,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14009,left,True,True,True,True,True,,0.2672727805566798,0.10936461376910067,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14010,right,True,True,True,False,False,FAST retries exhausted,0.24298525141653346,0.16469900563638928,0.0,4
-tabletop,filament,droid-datafarm-open_microwave-50,14011,left,True,True,True,False,False,FAST retries exhausted,0.19991008304568972,0.17843207275953304,0.0,4
-tabletop,filament,droid-datafarm-open_microwave-50,14012,right,True,True,True,True,True,,0.21611812025781144,0.1408359768509786,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14013,left,True,True,True,True,False,joint tracking,0.21361166475918777,0.17522923235222976,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14014,right,True,True,True,True,False,joint tracking,0.22358796461081407,0.18246303727047825,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14015,left,True,True,True,True,False,joint tracking,0.20050406821081698,0.16553209321585105,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14016,right,True,True,True,True,False,joint tracking,0.2373423492047508,0.1767810045651434,0.0,2
-tabletop,filament,droid-datafarm-open_microwave-50,14017,left,True,True,False,False,False,joint tracking,0.32079928721982487,0.1632977698825661,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14018,right,True,True,True,True,True,,0.2656669676666749,0.14866833282081765,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14019,left,True,True,False,False,False,joint tracking,0.1220556671030702,0.15443106493003467,0.0,3
-tabletop,filament,droid-datafarm-open_microwave-50,14020,right,True,True,True,True,False,joint tracking,0.24636080027271173,0.17650702417356445,0.0,2
-tabletop,filament,droid-datafarm-open_microwave-50,14021,left,True,True,False,False,False,FAST retries exhausted,0.32156186824767724,0.17728931867819275,0.0,3
-tabletop,filament,droid-datafarm-open_microwave-50,14022,right,True,True,True,True,False,joint tracking,0.249084285492835,0.17097818789553365,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14023,left,True,True,True,False,False,FAST retries exhausted,0.22332084068053626,0.1704303373028293,0.0,3
-tabletop,filament,droid-datafarm-open_microwave-50,14024,right,True,True,True,True,True,,0.24980798227701878,0.09886578169004837,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14025,left,True,True,True,True,True,,0.24342134415165417,0.14841391371994592,0.0,2
-tabletop,filament,droid-datafarm-open_microwave-50,14026,right,True,True,True,True,True,,0.3490776071628174,0.14487540372327928,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14027,left,True,True,False,False,False,task goal,0.22204054832582523,0.11576932828833097,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14028,right,True,True,True,False,False,FAST retries exhausted,0.2717888486059738,0.12465043005502482,0.0,3
-tabletop,filament,droid-datafarm-open_microwave-50,14029,left,True,True,False,False,False,joint tracking,0.3392928426045233,0.1754434116146194,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14030,right,True,True,True,True,True,,0.23466128687583784,0.10812320105605888,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14031,left,True,True,False,False,False,joint tracking,0.1939439566013606,0.15589556453325415,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14032,right,True,True,True,True,False,joint tracking,0.23419213896637314,0.16914486602160395,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14033,left,True,True,True,True,False,joint tracking,0.24127208339443446,0.16507846050124142,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14034,right,True,True,True,True,False,joint tracking,0.25649497583277875,0.1698095160239701,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14035,left,True,True,True,True,False,joint tracking,0.2518084965367707,0.17192141508970105,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14036,right,True,True,True,True,False,joint tracking,0.2059809392379982,0.17097436886564532,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14037,left,True,True,True,True,False,joint tracking,0.2665031909414679,0.15008334334968154,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14038,right,True,True,True,True,False,joint tracking,0.28362447600462004,0.16933601517974406,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14039,left,True,True,True,True,False,joint tracking,0.20563440179313527,0.16920824339940754,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14040,right,True,True,True,True,False,joint tracking,0.27098083515168564,0.1682847878131133,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14041,left,True,True,True,True,False,joint tracking,0.21388017581065355,0.17356649561387494,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14042,right,True,True,True,True,False,joint tracking,0.2725406947206412,0.15855602586549633,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14043,left,True,True,True,True,True,,0.22934345483976262,0.13621645386533265,0.0,2
-tabletop,filament,droid-datafarm-open_microwave-50,14044,right,True,True,False,False,False,task goal,0.25360891891218984,0.0910975456383758,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14045,left,True,True,True,True,False,joint tracking,0.23114194163042515,0.16775851306631773,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14046,right,True,True,True,True,False,joint tracking,0.27219486527537984,0.1517837847933155,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14047,left,True,True,True,True,False,joint tracking,0.21244474475319633,0.16794665242133333,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14048,right,True,True,True,True,False,joint tracking,0.20673080836203772,0.16803917366069143,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14049,left,True,True,True,True,True,,0.23807643561896197,0.14300737813691367,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14050,right,True,True,True,True,False,joint tracking,0.24558198125566819,0.16767483784431336,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14051,left,True,True,False,False,False,task goal,0.3013045178561974,0.12859740165146966,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14052,right,True,True,True,True,True,,0.2846790528319431,0.14077091572120104,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14053,left,True,False,False,False,False,joint limits,0.04677514554244996,0.12988969409415785,0.0,2
-tabletop,filament,droid-datafarm-open_microwave-50,14054,right,False,False,False,False,False,joint limits,0.047143803908079936,0.16630373322280517,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14055,left,True,True,False,False,False,joint tracking,0.3135948826001229,0.16924938457242233,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14056,right,True,True,True,True,False,joint tracking,0.25836889654985956,0.16965904100467039,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14057,left,True,True,True,True,False,joint tracking,0.2619141695959774,0.16448391536026752,0.0,0
-tabletop,filament,droid-datafarm-open_microwave-50,14058,right,True,True,True,True,True,,0.2806983819937613,0.1295739654701502,0.0,1
-tabletop,filament,droid-datafarm-open_microwave-50,14059,left,True,True,True,True,True,,0.32043733364152055,0.14517323900630963,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14000,right,True,True,True,False,False,FAST retries exhausted,0.27989728935295055,0.07870897516082946,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14001,left,True,True,False,False,False,task goal,0.27710834911005006,0.12803839541171103,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14002,right,True,True,True,False,False,FAST retries exhausted,0.26103930934731207,0.10700030487133139,0.0,7
-tabletop,filament,droid-tamp-open_microwave-50,14003,left,True,True,False,False,False,joint tracking,0.20073292755722932,0.15503674548027474,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14004,right,True,True,True,False,False,FAST retries exhausted,0.22192197270580147,0.11623983132943383,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14005,left,True,True,True,False,False,FAST retries exhausted,0.1968259911624996,0.1493392455672682,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14006,right,True,True,True,False,False,FAST retries exhausted,0.2687767182050163,0.12768084336440677,0.0,4
-tabletop,filament,droid-tamp-open_microwave-50,14007,left,True,True,True,True,False,joint tracking,0.26207802180220524,0.1652783205407653,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14008,right,True,True,False,False,False,task goal,0.17257077089727407,0.140956033467261,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14009,left,True,True,True,False,False,FAST retries exhausted,0.22704759293663485,0.17317232925847953,0.0,4
-tabletop,filament,droid-tamp-open_microwave-50,14010,right,True,True,True,False,False,FAST retries exhausted,0.24582026469247104,0.11164084464794122,0.0,6
-tabletop,filament,droid-tamp-open_microwave-50,14011,left,True,True,True,False,False,FAST retries exhausted,0.22928254240684764,0.16709282768148198,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14012,right,True,True,False,False,False,task goal,0.219566381056587,0.10789624567909606,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14013,left,True,True,False,False,False,task goal,0.2042349099323777,0.10992412866714485,0.0,2
-tabletop,filament,droid-tamp-open_microwave-50,14014,right,True,True,True,False,False,FAST retries exhausted,0.2101988029105602,0.07369266298244209,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14015,left,True,True,True,False,False,FAST retries exhausted,0.21987004636706986,0.10035880383941866,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14016,right,True,True,True,False,False,FAST retries exhausted,0.24354684628398257,0.1208096942911352,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14017,left,False,False,False,False,False,FAST retries exhausted,0.034990163913214266,0.05896120351817835,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14018,right,True,True,True,True,False,joint tracking,0.2966744574348104,0.17203604939035777,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14019,left,True,True,True,False,False,FAST retries exhausted,0.1760505494070233,0.15976448972785892,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14020,right,True,True,True,False,False,FAST retries exhausted,0.2616193039624446,0.16838602956392656,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14021,left,True,True,True,False,False,FAST retries exhausted,0.22210221986353926,0.16784769332245064,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14022,right,True,True,True,False,False,FAST retries exhausted,0.17079746273369936,0.10949065034939531,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14023,left,True,True,True,False,False,FAST retries exhausted,0.2289921408034044,0.16769051335722973,0.0,8
-tabletop,filament,droid-tamp-open_microwave-50,14024,right,True,True,True,False,False,FAST retries exhausted,0.2520420988947102,0.11802399717183165,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14025,left,True,True,True,False,False,FAST retries exhausted,0.21743523351084212,0.08555272841304812,0.0,6
-tabletop,filament,droid-tamp-open_microwave-50,14026,right,True,True,True,False,False,FAST retries exhausted,0.18236281405809096,0.12496622983785685,0.0,4
-tabletop,filament,droid-tamp-open_microwave-50,14027,left,True,True,True,False,False,FAST retries exhausted,0.2454995507274467,0.14448895183303734,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14028,right,True,True,False,False,False,joint tracking,0.22955629559566,0.16508853846536242,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14029,left,True,True,True,False,False,FAST retries exhausted,0.19858660242847423,0.1256524594221467,0.0,4
-tabletop,filament,droid-tamp-open_microwave-50,14030,right,True,True,False,False,False,task goal,0.2599792221359479,0.11802918483734073,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14031,left,True,True,False,False,False,FAST retries exhausted,0.12437560485580193,0.15755133009357594,0.0,4
-tabletop,filament,droid-tamp-open_microwave-50,14032,right,True,True,True,False,False,FAST retries exhausted,0.2485377106955201,0.1724163726198944,0.0,5
-tabletop,filament,droid-tamp-open_microwave-50,14033,left,True,True,False,False,False,FAST retries exhausted,0.23768120290554792,0.1677597335307714,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14034,right,True,True,True,False,False,FAST retries exhausted,0.26161911529674514,0.17565003010546065,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14035,left,True,True,True,True,False,joint tracking,0.26496283196536025,0.1738107312633268,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14036,right,True,True,True,True,False,joint tracking,0.2219102658459197,0.16978586168972964,0.0,1
-tabletop,filament,droid-tamp-open_microwave-50,14037,left,True,True,True,True,False,joint tracking,0.20097128277394383,0.15076750063121336,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14038,right,True,True,True,False,False,FAST retries exhausted,0.29201197279537733,0.16904485419059245,0.0,4
-tabletop,filament,droid-tamp-open_microwave-50,14039,left,True,True,True,False,False,FAST retries exhausted,0.22958335820917997,0.10856364728234746,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14040,right,True,True,True,False,False,FAST retries exhausted,0.2035765494090536,0.11917997465808328,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14041,left,True,True,True,True,False,joint tracking,0.1998227661793107,0.17039749700169682,0.0,1
-tabletop,filament,droid-tamp-open_microwave-50,14042,right,True,True,True,False,False,FAST retries exhausted,0.2584349047121971,0.1764030100814442,0.0,8
-tabletop,filament,droid-tamp-open_microwave-50,14043,left,True,True,False,False,False,FAST retries exhausted,0.211464642422669,0.09518203330312257,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14044,right,True,True,False,False,False,task goal,0.2506751685335557,0.14722089464903448,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14045,left,True,True,False,False,False,joint tracking,0.18427100322719642,0.16564935797358615,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14046,right,True,True,True,False,False,FAST retries exhausted,0.23573178414716944,0.17546287393211613,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14047,left,True,True,True,False,False,FAST retries exhausted,0.2028834304220857,0.09603711904747536,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14048,right,True,True,True,True,True,,0.2409619409051629,0.09941524178697064,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14049,left,True,True,True,True,False,joint tracking,0.22774546005194524,0.16562669122652046,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14050,right,True,True,True,True,False,joint tracking,0.21296467902349708,0.17341300128209436,0.0,0
-tabletop,filament,droid-tamp-open_microwave-50,14051,left,True,True,True,False,False,FAST retries exhausted,0.2610151217241019,0.1093439422088339,0.0,5
-tabletop,filament,droid-tamp-open_microwave-50,14052,right,True,True,True,False,False,FAST retries exhausted,0.22546325613931179,0.11116691850406617,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14053,left,True,True,True,False,False,FAST retries exhausted,0.1486940495607103,0.09176844498026247,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14054,right,True,True,True,False,False,FAST retries exhausted,0.24423709758938106,0.16584948366828844,0.0,4
-tabletop,filament,droid-tamp-open_microwave-50,14055,left,True,True,True,True,False,joint tracking,0.22429146340508396,0.17383128018097804,0.0,6
-tabletop,filament,droid-tamp-open_microwave-50,14056,right,True,True,True,False,False,FAST retries exhausted,0.24588672670363068,0.17586659954037565,0.0,3
-tabletop,filament,droid-tamp-open_microwave-50,14057,left,True,True,True,False,False,FAST retries exhausted,0.2448663195131867,0.16978919851440022,0.0,6
-tabletop,filament,droid-tamp-open_microwave-50,14058,right,True,True,True,True,False,joint tracking,0.24855453911752168,0.1660460349824533,0.0,1
-tabletop,filament,droid-tamp-open_microwave-50,14059,left,True,True,False,False,False,joint tracking,0.11180060102726261,0.1662741505021199,0.0,2
+task,condition,run,seed,rig,close,lift,reached,pick_place,success,reason,decode_exhausted,decode_after_success,peak_z,peak_tracking_rad,penetration_m,retries
+tabletop,filament,untuned,14000,right,True,True,True,True,False,joint tracking,False,False,0.23467960829609494,0.16599963767551684,0.0,0
+tabletop,filament,untuned,14001,left,True,True,True,True,False,joint tracking,False,False,0.19841793195511773,0.16754256635940856,0.0,0
+tabletop,filament,untuned,14002,right,True,True,False,False,False,task goal,False,False,0.23892632895737181,0.0952702766469257,0.0,0
+tabletop,filament,untuned,14003,left,True,True,True,True,True,,False,False,0.2335709033028545,0.10235613897518447,0.0,0
+tabletop,filament,untuned,14004,right,True,True,True,True,False,joint tracking,False,False,0.2269010529937699,0.16785993032738933,0.0,0
+tabletop,filament,untuned,14005,left,True,True,True,True,False,joint tracking,False,False,0.21079753449597396,0.16374670558800397,0.0,0
+tabletop,filament,untuned,14006,right,True,True,True,True,True,,False,False,0.2649150740715834,0.14881515981084925,0.0,0
+tabletop,filament,untuned,14007,left,True,True,True,True,False,joint tracking,False,False,0.23255589391277737,0.16831600285691217,0.0,0
+tabletop,filament,untuned,14008,right,True,True,True,True,True,,False,False,0.2184143481858809,0.13661668108346126,0.0,0
+tabletop,filament,untuned,14009,left,True,True,True,True,False,joint tracking,False,False,0.22138583566433245,0.16754264553175324,0.0,0
+tabletop,filament,untuned,14010,right,True,True,True,True,True,,False,False,0.19147769411574478,0.12998040258743015,0.0,0
+tabletop,filament,untuned,14011,left,True,True,False,False,False,joint tracking,False,False,0.1547242856494876,0.1694218098403314,0.0,0
+tabletop,filament,untuned,14012,right,True,True,True,True,False,joint tracking,False,False,0.15729806664582582,0.17261205327217266,0.0,0
+tabletop,filament,untuned,14013,left,False,False,False,False,False,task goal,False,False,0.046022250827046675,0.08142486201569676,0.0,0
+tabletop,filament,untuned,14014,right,True,True,True,True,False,joint tracking,False,False,0.1574120956009195,0.16574417999664948,0.0,0
+tabletop,filament,untuned,14015,left,True,True,True,True,True,,False,False,0.2291718865101411,0.1485014589637328,0.0,0
+tabletop,filament,untuned,14016,right,True,True,True,True,False,joint tracking,False,False,0.24205926939765846,0.16841593137234612,0.0,0
+tabletop,filament,untuned,14017,left,True,True,False,False,False,joint tracking,False,False,0.18286517401615285,0.1644461488820068,0.0,0
+tabletop,filament,untuned,14018,right,True,True,True,True,False,joint tracking,False,False,0.30646570624401515,0.16796501385314677,0.0,0
+tabletop,filament,untuned,14019,left,True,True,True,True,False,joint tracking,False,False,0.20501325209006743,0.16941440583592904,0.0,0
+tabletop,filament,untuned,14020,right,True,True,False,False,False,task goal,False,False,0.2294164474578843,0.1231738535144195,0.0,0
+tabletop,filament,untuned,14021,left,True,True,True,True,False,joint tracking,False,False,0.2054121786191093,0.1668953693169024,0.0,0
+tabletop,filament,untuned,14022,right,True,True,True,True,False,joint tracking,False,False,0.27145731306924414,0.16635536873334522,0.0,0
+tabletop,filament,untuned,14023,left,True,True,True,True,False,joint tracking,False,False,0.25544704137109703,0.16607614062069487,0.0,1
+tabletop,filament,untuned,14024,right,True,True,False,False,False,joint tracking,False,False,0.20091411439993445,0.16361522883148477,0.0,0
+tabletop,filament,untuned,14025,left,True,True,True,True,False,joint tracking,False,False,0.22028128867832544,0.17104603112049732,0.0,2
+tabletop,filament,untuned,14026,right,True,True,True,True,True,,False,False,0.1774675365967375,0.13179764793274507,0.0,0
+tabletop,filament,untuned,14027,left,True,True,True,True,False,joint tracking,False,False,0.19358781320815,0.16549385518954696,0.0,0
+tabletop,filament,untuned,14028,right,True,True,True,True,False,joint tracking,False,False,0.27368339504811673,0.16448082772504713,0.0,0
+tabletop,filament,untuned,14029,left,True,True,True,True,False,joint tracking,False,False,0.24650661580953084,0.16957232142558132,0.0,0
+tabletop,filament,untuned,14030,right,True,True,True,True,False,joint tracking,False,False,0.2202590382302057,0.1692835702820108,0.0,0
+tabletop,filament,untuned,14031,left,True,True,True,True,False,joint tracking,False,False,0.20333838538267865,0.16823007677046653,0.0,0
+tabletop,filament,untuned,14032,right,True,True,True,True,True,,True,True,0.2474538154286446,0.13194128795082727,0.0,6
+tabletop,filament,untuned,14033,left,True,True,True,True,True,,False,False,0.27506867752671266,0.11721406650480273,0.0,0
+tabletop,filament,untuned,14034,right,True,True,True,True,False,joint tracking,False,False,0.2471498269971133,0.16719164459023927,0.0,0
+tabletop,filament,untuned,14035,left,True,False,False,False,False,task goal,False,False,0.041526996568483965,0.11750157697061847,0.0,0
+tabletop,filament,untuned,14036,right,True,True,True,True,False,joint tracking,False,False,0.20135823153279958,0.16413324688088887,0.0,0
+tabletop,filament,untuned,14037,left,True,True,True,True,False,joint tracking,False,False,0.24194560923304248,0.16961174487781405,0.0,0
+tabletop,filament,untuned,14038,right,True,True,False,False,False,joint tracking,False,False,0.2981181783662344,0.16704829660564302,0.0,0
+tabletop,filament,untuned,14039,left,True,True,True,True,False,joint tracking,False,False,0.25734364528852777,0.16435464597769855,0.0,0
+tabletop,filament,untuned,14040,right,True,True,True,True,False,joint tracking,True,True,0.21952280839001342,0.16775840694536015,0.0,3
+tabletop,filament,untuned,14041,left,True,True,True,True,False,joint tracking,False,False,0.19839435578192702,0.16538166230979623,0.0,0
+tabletop,filament,untuned,14042,right,True,True,False,False,False,task goal,False,False,0.27148570988919785,0.13677008234846189,0.0,0
+tabletop,filament,untuned,14043,left,True,True,True,True,False,joint tracking,False,False,0.2046320963591773,0.16812960848601066,0.0,0
+tabletop,filament,untuned,14044,right,True,True,True,True,False,joint tracking,False,False,0.19987907801769342,0.16687278459719201,0.0,0
+tabletop,filament,untuned,14045,left,True,True,True,True,False,joint tracking,False,False,0.2291877750413219,0.16655177996480575,0.0,0
+tabletop,filament,untuned,14046,right,True,True,True,True,False,joint tracking,False,False,0.24172271079742927,0.1704567803414273,0.0,0
+tabletop,filament,untuned,14047,left,True,True,True,True,False,joint tracking,False,False,0.19074343130524174,0.16944471742190537,0.0,0
+tabletop,filament,untuned,14048,right,True,True,True,True,False,joint tracking,False,False,0.22112817185334846,0.16984276077828575,0.0,0
+tabletop,filament,untuned,14049,left,True,True,True,True,False,joint tracking,False,False,0.21494935880749674,0.16603954645222152,0.0,0
+tabletop,filament,untuned,14050,right,True,True,True,True,False,joint tracking,False,False,0.2602758171976427,0.16820041322546264,0.0,0
+tabletop,filament,untuned,14051,left,True,True,True,True,False,joint tracking,False,False,0.24569832123065452,0.16820344362267958,0.0,0
+tabletop,filament,untuned,14052,right,True,True,True,True,False,joint tracking,False,False,0.22581445154392818,0.1676155881292214,0.0,0
+tabletop,filament,untuned,14053,left,True,False,False,False,False,task goal,False,False,0.041343574937976635,0.1268378063582984,0.0,1
+tabletop,filament,untuned,14054,right,True,True,True,True,False,joint tracking,False,False,0.21421893446423623,0.16720417763059225,0.0,1
+tabletop,filament,untuned,14055,left,True,True,True,True,True,,False,False,0.22360091774321125,0.11940939748808299,0.0,0
+tabletop,filament,untuned,14056,right,True,True,True,True,False,joint tracking,False,False,0.1848172435963118,0.16793250830515571,0.0,0
+tabletop,filament,untuned,14057,left,True,True,True,True,False,joint tracking,False,False,0.17942929517563513,0.16670956325765052,0.0,0
+tabletop,filament,untuned,14058,right,True,True,False,False,False,task goal,False,False,0.3012787167558211,0.14796592759881314,0.0,1
+tabletop,filament,untuned,14059,left,True,False,False,False,False,joint tracking,False,False,0.04722263174917256,0.1727923146021027,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14000,right,True,True,True,True,True,,False,False,0.2101447169827907,0.12966365205770314,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14001,left,True,True,True,True,False,joint tracking,False,False,0.21504988072479095,0.16691547718933353,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14002,right,True,False,False,False,False,FAST retries exhausted,True,False,0.08078498141281122,0.16613594952998628,0.0,5
+tabletop,filament,droid-ocbench-open_microwave-50,14003,left,True,True,True,True,False,joint tracking,False,False,0.18799724667824474,0.16829123020327574,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14004,right,True,True,True,True,False,joint tracking,True,True,0.26125668192865165,0.15470675863007882,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14005,left,True,True,True,True,True,,True,True,0.18466184557427046,0.11521994189544225,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14006,right,True,True,True,True,False,joint tracking,True,True,0.2695393336695812,0.16638478510181276,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14007,left,True,True,True,True,False,joint tracking,False,False,0.2718123369160391,0.16614657765198348,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14008,right,True,True,True,True,False,joint tracking,True,True,0.21898298658283902,0.1692438694170278,0.0,5
+tabletop,filament,droid-ocbench-open_microwave-50,14009,left,True,True,True,True,True,,True,True,0.23108995747024919,0.14978885700568045,0.0,7
+tabletop,filament,droid-ocbench-open_microwave-50,14010,right,True,True,True,True,False,joint tracking,False,False,0.16480609247923175,0.1687145157424399,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14011,left,True,True,True,True,False,joint tracking,True,True,0.19380248936697164,0.1682695889686081,0.0,4
+tabletop,filament,droid-ocbench-open_microwave-50,14012,right,True,True,True,True,False,joint tracking,False,False,0.303494556186818,0.16750575192976602,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14013,left,True,True,True,True,False,joint tracking,True,True,0.18260296658510436,0.16706687623699634,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14014,right,True,False,False,False,False,joint tracking,False,False,0.04846672941217651,0.17175358536900887,0.0,2
+tabletop,filament,droid-ocbench-open_microwave-50,14015,left,True,True,True,True,False,joint tracking,False,False,0.22036892550206993,0.16682957163272816,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14016,right,True,True,False,False,False,joint tracking,False,False,0.10561076216828225,0.16504574127847316,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14017,left,True,True,True,True,False,joint tracking,False,False,0.23482003210225774,0.17792771083855996,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14018,right,True,True,True,True,True,,True,True,0.2586527597151734,0.11206578392349532,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14019,left,True,True,True,True,True,,True,True,0.20908715838865496,0.11338520947856123,0.0,5
+tabletop,filament,droid-ocbench-open_microwave-50,14020,right,True,True,True,True,True,,True,True,0.18968924993903433,0.11246269650376517,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14021,left,True,True,True,True,False,joint tracking,True,True,0.21601332337722798,0.1548488857901562,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14022,right,True,True,True,True,False,joint tracking,True,True,0.21106990289610572,0.16580286798977817,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14023,left,True,True,True,True,True,,False,False,0.19746741349328292,0.1391420042570211,0.0,2
+tabletop,filament,droid-ocbench-open_microwave-50,14024,right,True,True,True,True,False,joint tracking,False,False,0.23655162101522517,0.16958980069721852,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14025,left,True,True,True,True,False,joint tracking,False,False,0.2073892683996567,0.16676858962433228,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14026,right,True,True,True,True,True,,True,True,0.179203602719021,0.10323413809355905,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14027,left,True,True,True,True,False,joint tracking,False,False,0.21746757894991495,0.16801637016193194,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14028,right,True,True,True,True,False,joint tracking,True,True,0.18239371298922855,0.1586131031417647,0.0,6
+tabletop,filament,droid-ocbench-open_microwave-50,14029,left,True,True,False,False,False,task goal,False,False,0.18274107320505426,0.14513289306523477,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14030,right,True,True,True,True,False,joint tracking,False,False,0.2264418658030859,0.16687694399196995,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14031,left,True,True,True,True,False,joint tracking,True,True,0.19125100003540826,0.15822362535857626,0.0,8
+tabletop,filament,droid-ocbench-open_microwave-50,14032,right,True,True,True,True,True,,True,True,0.19795433979277555,0.11228899591290206,0.0,4
+tabletop,filament,droid-ocbench-open_microwave-50,14033,left,True,True,True,True,False,joint tracking,False,False,0.20768477314430453,0.1669929527043824,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14034,right,True,False,False,False,False,task goal,False,False,0.05288248231258381,0.13890321971408215,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14035,left,True,True,True,True,False,joint tracking,True,True,0.22329661609899523,0.16697334940720404,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14036,right,True,True,True,True,True,,False,False,0.19399268724081753,0.13917611022465792,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14037,left,True,False,False,False,False,joint tracking,False,False,0.052679515524291225,0.15747335393162376,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14038,right,True,True,True,True,False,joint tracking,True,True,0.29141953710234236,0.16679312007375074,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14039,left,True,True,True,True,False,joint tracking,True,True,0.20911744648469408,0.15759416661266037,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14040,right,True,True,True,True,True,,True,True,0.22048454963455047,0.1137139624891092,0.0,6
+tabletop,filament,droid-ocbench-open_microwave-50,14041,left,True,True,True,True,False,joint tracking,True,True,0.2529602619031794,0.16691187038025368,0.0,4
+tabletop,filament,droid-ocbench-open_microwave-50,14042,right,True,True,False,False,False,task goal,False,False,0.11394260047658965,0.1415702803593104,0.0,7
+tabletop,filament,droid-ocbench-open_microwave-50,14043,left,True,True,True,True,False,joint tracking,False,False,0.19105183704098866,0.17301357663401995,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14044,right,True,True,True,True,False,joint tracking,False,False,0.19574013515787245,0.16784380071534044,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14045,left,True,True,False,False,False,joint tracking,False,False,0.26028847580905445,0.16174198248017801,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14046,right,True,True,True,True,True,,True,True,0.23034322230338689,0.14212900294141803,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14047,left,True,True,True,True,False,joint tracking,False,False,0.22241849490364876,0.16539829665636063,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14048,right,True,True,False,False,False,task goal,False,False,0.19689730695504717,0.12138305141984956,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14049,left,True,True,False,False,False,FAST retries exhausted,True,False,0.14473874024272618,0.16309532235204444,0.0,4
+tabletop,filament,droid-ocbench-open_microwave-50,14050,right,True,True,False,False,False,FAST retries exhausted,True,False,0.12085618262025138,0.10730104593098222,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14051,left,True,True,True,True,True,,False,False,0.24143274876003484,0.12127058396704288,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14052,right,True,True,True,True,True,,True,True,0.22055016266841984,0.14552462635398972,0.0,3
+tabletop,filament,droid-ocbench-open_microwave-50,14053,left,True,True,True,True,False,joint tracking,False,False,0.1652336883134725,0.16731886028806198,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14054,right,True,True,True,True,False,joint tracking,False,False,0.19577100984027135,0.16832142904014735,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14055,left,True,True,True,True,False,joint tracking,False,False,0.23362903780069555,0.16843381266171087,0.0,1
+tabletop,filament,droid-ocbench-open_microwave-50,14056,right,True,True,False,False,False,joint tracking,False,False,0.15136565844765257,0.17164577437715875,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14057,left,True,True,True,True,False,joint tracking,False,False,0.20989615283870972,0.16833279142403088,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14058,right,True,True,True,True,False,joint tracking,False,False,0.29454392675796204,0.16629640611008245,0.0,0
+tabletop,filament,droid-ocbench-open_microwave-50,14059,left,True,True,False,False,False,task goal,False,False,0.20785122265872874,0.13221386121544165,0.0,3
+tabletop,filament,droid-datafarm-open_microwave-50,14000,right,True,True,True,True,False,joint tracking,False,False,0.24495422955499513,0.1572608384381143,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14001,left,True,True,False,False,False,joint limits,False,False,0.14512148104017644,0.1620761182012087,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14002,right,True,True,False,False,False,task goal,False,False,0.16874666913570663,0.10807725293519696,0.0,2
+tabletop,filament,droid-datafarm-open_microwave-50,14003,left,True,True,True,True,False,joint tracking,False,False,0.25985700811026113,0.16878552319317186,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14004,right,True,True,True,True,True,,True,True,0.2677057188445582,0.1497441094995126,0.0,3
+tabletop,filament,droid-datafarm-open_microwave-50,14005,left,True,True,True,True,False,joint tracking,False,False,0.20425987172846463,0.16702367473004787,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14006,right,True,True,True,True,False,joint tracking,False,False,0.3204345915194724,0.16704824988399847,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14007,left,True,True,False,False,False,joint tracking,False,False,0.29430853646785043,0.1652817145688945,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14008,right,True,False,False,False,False,task goal,False,False,0.050531613633773814,0.12396250728209735,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14009,left,True,True,True,True,True,,False,False,0.2672727805566798,0.10936461376910067,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14010,right,True,True,True,True,False,joint tracking,True,True,0.24298525141653346,0.16469900563638928,0.0,4
+tabletop,filament,droid-datafarm-open_microwave-50,14011,left,True,True,True,True,False,joint tracking,True,True,0.19991008304568972,0.17843207275953304,0.0,4
+tabletop,filament,droid-datafarm-open_microwave-50,14012,right,True,True,True,True,True,,False,False,0.21611812025781144,0.1408359768509786,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14013,left,True,True,True,True,False,joint tracking,False,False,0.21361166475918777,0.17522923235222976,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14014,right,True,True,True,True,False,joint tracking,False,False,0.22358796461081407,0.18246303727047825,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14015,left,True,True,True,True,False,joint tracking,False,False,0.20050406821081698,0.16553209321585105,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14016,right,True,True,True,True,False,joint tracking,False,False,0.2373423492047508,0.1767810045651434,0.0,2
+tabletop,filament,droid-datafarm-open_microwave-50,14017,left,True,True,False,False,False,joint tracking,False,False,0.32079928721982487,0.1632977698825661,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14018,right,True,True,True,True,True,,False,False,0.2656669676666749,0.14866833282081765,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14019,left,True,True,False,False,False,joint tracking,False,False,0.1220556671030702,0.15443106493003467,0.0,3
+tabletop,filament,droid-datafarm-open_microwave-50,14020,right,True,True,True,True,False,joint tracking,False,False,0.24636080027271173,0.17650702417356445,0.0,2
+tabletop,filament,droid-datafarm-open_microwave-50,14021,left,True,True,False,False,False,FAST retries exhausted,True,False,0.32156186824767724,0.17728931867819275,0.0,3
+tabletop,filament,droid-datafarm-open_microwave-50,14022,right,True,True,True,True,False,joint tracking,False,False,0.249084285492835,0.17097818789553365,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14023,left,True,True,True,True,False,joint tracking,True,True,0.22332084068053626,0.1704303373028293,0.0,3
+tabletop,filament,droid-datafarm-open_microwave-50,14024,right,True,True,True,True,True,,False,False,0.24980798227701878,0.09886578169004837,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14025,left,True,True,True,True,True,,False,False,0.24342134415165417,0.14841391371994592,0.0,2
+tabletop,filament,droid-datafarm-open_microwave-50,14026,right,True,True,True,True,True,,False,False,0.3490776071628174,0.14487540372327928,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14027,left,True,True,False,False,False,task goal,False,False,0.22204054832582523,0.11576932828833097,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14028,right,True,True,True,True,True,,True,True,0.2717888486059738,0.12465043005502482,0.0,3
+tabletop,filament,droid-datafarm-open_microwave-50,14029,left,True,True,False,False,False,joint tracking,False,False,0.3392928426045233,0.1754434116146194,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14030,right,True,True,True,True,True,,False,False,0.23466128687583784,0.10812320105605888,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14031,left,True,True,False,False,False,joint tracking,False,False,0.1939439566013606,0.15589556453325415,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14032,right,True,True,True,True,False,joint tracking,False,False,0.23419213896637314,0.16914486602160395,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14033,left,True,True,True,True,False,joint tracking,False,False,0.24127208339443446,0.16507846050124142,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14034,right,True,True,True,True,False,joint tracking,False,False,0.25649497583277875,0.1698095160239701,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14035,left,True,True,True,True,False,joint tracking,False,False,0.2518084965367707,0.17192141508970105,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14036,right,True,True,True,True,False,joint tracking,False,False,0.2059809392379982,0.17097436886564532,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14037,left,True,True,True,True,False,joint tracking,False,False,0.2665031909414679,0.15008334334968154,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14038,right,True,True,True,True,False,joint tracking,False,False,0.28362447600462004,0.16933601517974406,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14039,left,True,True,True,True,False,joint tracking,False,False,0.20563440179313527,0.16920824339940754,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14040,right,True,True,True,True,False,joint tracking,False,False,0.27098083515168564,0.1682847878131133,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14041,left,True,True,True,True,False,joint tracking,False,False,0.21388017581065355,0.17356649561387494,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14042,right,True,True,True,True,False,joint tracking,False,False,0.2725406947206412,0.15855602586549633,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14043,left,True,True,True,True,True,,False,False,0.22934345483976262,0.13621645386533265,0.0,2
+tabletop,filament,droid-datafarm-open_microwave-50,14044,right,True,True,False,False,False,task goal,False,False,0.25360891891218984,0.0910975456383758,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14045,left,True,True,True,True,False,joint tracking,False,False,0.23114194163042515,0.16775851306631773,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14046,right,True,True,True,True,False,joint tracking,False,False,0.27219486527537984,0.1517837847933155,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14047,left,True,True,True,True,False,joint tracking,False,False,0.21244474475319633,0.16794665242133333,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14048,right,True,True,True,True,False,joint tracking,False,False,0.20673080836203772,0.16803917366069143,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14049,left,True,True,True,True,True,,False,False,0.23807643561896197,0.14300737813691367,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14050,right,True,True,True,True,False,joint tracking,False,False,0.24558198125566819,0.16767483784431336,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14051,left,True,True,False,False,False,task goal,False,False,0.3013045178561974,0.12859740165146966,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14052,right,True,True,True,True,True,,False,False,0.2846790528319431,0.14077091572120104,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14053,left,True,False,False,False,False,joint limits,False,False,0.04677514554244996,0.12988969409415785,0.0,2
+tabletop,filament,droid-datafarm-open_microwave-50,14054,right,False,False,False,False,False,joint limits,False,False,0.047143803908079936,0.16630373322280517,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14055,left,True,True,False,False,False,joint tracking,False,False,0.3135948826001229,0.16924938457242233,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14056,right,True,True,True,True,False,joint tracking,False,False,0.25836889654985956,0.16965904100467039,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14057,left,True,True,True,True,False,joint tracking,False,False,0.2619141695959774,0.16448391536026752,0.0,0
+tabletop,filament,droid-datafarm-open_microwave-50,14058,right,True,True,True,True,True,,False,False,0.2806983819937613,0.1295739654701502,0.0,1
+tabletop,filament,droid-datafarm-open_microwave-50,14059,left,True,True,True,True,True,,False,False,0.32043733364152055,0.14517323900630963,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14000,right,True,True,True,True,True,,True,True,0.27989728935295055,0.07870897516082946,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14001,left,True,True,False,False,False,task goal,False,False,0.27710834911005006,0.12803839541171103,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14002,right,True,True,True,True,True,,True,True,0.26103930934731207,0.10700030487133139,0.0,7
+tabletop,filament,droid-tamp-open_microwave-50,14003,left,True,True,False,False,False,joint tracking,False,False,0.20073292755722932,0.15503674548027474,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14004,right,True,True,True,True,True,,True,True,0.22192197270580147,0.11623983132943383,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14005,left,True,True,True,True,True,,True,True,0.1968259911624996,0.1493392455672682,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14006,right,True,True,True,True,True,,True,True,0.2687767182050163,0.12768084336440677,0.0,4
+tabletop,filament,droid-tamp-open_microwave-50,14007,left,True,True,True,True,False,joint tracking,False,False,0.26207802180220524,0.1652783205407653,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14008,right,True,True,False,False,False,task goal,False,False,0.17257077089727407,0.140956033467261,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14009,left,True,True,True,True,False,joint tracking,True,True,0.22704759293663485,0.17317232925847953,0.0,4
+tabletop,filament,droid-tamp-open_microwave-50,14010,right,True,True,True,True,True,,True,True,0.24582026469247104,0.11164084464794122,0.0,6
+tabletop,filament,droid-tamp-open_microwave-50,14011,left,True,True,True,True,False,joint tracking,True,True,0.22928254240684764,0.16709282768148198,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14012,right,True,True,False,False,False,task goal,False,False,0.219566381056587,0.10789624567909606,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14013,left,True,True,False,False,False,task goal,False,False,0.2042349099323777,0.10992412866714485,0.0,2
+tabletop,filament,droid-tamp-open_microwave-50,14014,right,True,True,True,True,True,,True,True,0.2101988029105602,0.07369266298244209,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14015,left,True,True,True,True,True,,True,True,0.21987004636706986,0.10035880383941866,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14016,right,True,True,True,True,True,,True,True,0.24354684628398257,0.1208096942911352,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14017,left,False,False,False,False,False,FAST retries exhausted,True,False,0.034990163913214266,0.05896120351817835,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14018,right,True,True,True,True,False,joint tracking,False,False,0.2966744574348104,0.17203604939035777,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14019,left,True,True,True,True,False,joint tracking,True,True,0.1760505494070233,0.15976448972785892,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14020,right,True,True,True,True,False,joint tracking,True,True,0.2616193039624446,0.16838602956392656,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14021,left,True,True,True,True,False,joint tracking,True,True,0.22210221986353926,0.16784769332245064,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14022,right,True,True,True,True,True,,True,True,0.17079746273369936,0.10949065034939531,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14023,left,True,True,True,True,False,joint tracking,True,True,0.2289921408034044,0.16769051335722973,0.0,8
+tabletop,filament,droid-tamp-open_microwave-50,14024,right,True,True,True,True,True,,True,True,0.2520420988947102,0.11802399717183165,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14025,left,True,True,True,True,True,,True,True,0.21743523351084212,0.08555272841304812,0.0,6
+tabletop,filament,droid-tamp-open_microwave-50,14026,right,True,True,True,True,True,,True,True,0.18236281405809096,0.12496622983785685,0.0,4
+tabletop,filament,droid-tamp-open_microwave-50,14027,left,True,True,True,True,True,,True,True,0.2454995507274467,0.14448895183303734,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14028,right,True,True,False,False,False,joint tracking,False,False,0.22955629559566,0.16508853846536242,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14029,left,True,True,True,True,True,,True,True,0.19858660242847423,0.1256524594221467,0.0,4
+tabletop,filament,droid-tamp-open_microwave-50,14030,right,True,True,False,False,False,task goal,False,False,0.2599792221359479,0.11802918483734073,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14031,left,True,True,False,False,False,FAST retries exhausted,True,False,0.12437560485580193,0.15755133009357594,0.0,4
+tabletop,filament,droid-tamp-open_microwave-50,14032,right,True,True,True,True,False,joint tracking,True,True,0.2485377106955201,0.1724163726198944,0.0,5
+tabletop,filament,droid-tamp-open_microwave-50,14033,left,True,True,False,False,False,FAST retries exhausted,True,False,0.23768120290554792,0.1677597335307714,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14034,right,True,True,True,True,False,joint tracking,True,True,0.26161911529674514,0.17565003010546065,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14035,left,True,True,True,True,False,joint tracking,False,False,0.26496283196536025,0.1738107312633268,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14036,right,True,True,True,True,False,joint tracking,False,False,0.2219102658459197,0.16978586168972964,0.0,1
+tabletop,filament,droid-tamp-open_microwave-50,14037,left,True,True,True,True,False,joint tracking,False,False,0.20097128277394383,0.15076750063121336,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14038,right,True,True,True,True,False,joint tracking,True,True,0.29201197279537733,0.16904485419059245,0.0,4
+tabletop,filament,droid-tamp-open_microwave-50,14039,left,True,True,True,True,True,,True,True,0.22958335820917997,0.10856364728234746,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14040,right,True,True,True,True,True,,True,True,0.2035765494090536,0.11917997465808328,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14041,left,True,True,True,True,False,joint tracking,False,False,0.1998227661793107,0.17039749700169682,0.0,1
+tabletop,filament,droid-tamp-open_microwave-50,14042,right,True,True,True,True,False,joint tracking,True,True,0.2584349047121971,0.1764030100814442,0.0,8
+tabletop,filament,droid-tamp-open_microwave-50,14043,left,True,True,False,False,False,FAST retries exhausted,True,False,0.211464642422669,0.09518203330312257,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14044,right,True,True,False,False,False,task goal,False,False,0.2506751685335557,0.14722089464903448,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14045,left,True,True,False,False,False,joint tracking,False,False,0.18427100322719642,0.16564935797358615,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14046,right,True,True,True,True,False,joint tracking,True,True,0.23573178414716944,0.17546287393211613,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14047,left,True,True,True,True,True,,True,True,0.2028834304220857,0.09603711904747536,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14048,right,True,True,True,True,True,,False,False,0.2409619409051629,0.09941524178697064,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14049,left,True,True,True,True,False,joint tracking,False,False,0.22774546005194524,0.16562669122652046,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14050,right,True,True,True,True,False,joint tracking,False,False,0.21296467902349708,0.17341300128209436,0.0,0
+tabletop,filament,droid-tamp-open_microwave-50,14051,left,True,True,True,False,False,FAST retries exhausted,True,False,0.2610151217241019,0.1093439422088339,0.0,5
+tabletop,filament,droid-tamp-open_microwave-50,14052,right,True,True,True,True,True,,True,True,0.22546325613931179,0.11116691850406617,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14053,left,True,True,True,True,True,,True,True,0.1486940495607103,0.09176844498026247,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14054,right,True,True,True,True,False,joint tracking,True,True,0.24423709758938106,0.16584948366828844,0.0,4
+tabletop,filament,droid-tamp-open_microwave-50,14055,left,True,True,True,True,False,joint tracking,False,False,0.22429146340508396,0.17383128018097804,0.0,6
+tabletop,filament,droid-tamp-open_microwave-50,14056,right,True,True,True,True,False,joint tracking,True,True,0.24588672670363068,0.17586659954037565,0.0,3
+tabletop,filament,droid-tamp-open_microwave-50,14057,left,True,True,True,True,False,joint tracking,True,True,0.2448663195131867,0.16978919851440022,0.0,6
+tabletop,filament,droid-tamp-open_microwave-50,14058,right,True,True,True,True,False,joint tracking,False,False,0.24855453911752168,0.1660460349824533,0.0,1
+tabletop,filament,droid-tamp-open_microwave-50,14059,left,True,True,False,False,False,joint tracking,False,False,0.11180060102726261,0.1662741505021199,0.0,2

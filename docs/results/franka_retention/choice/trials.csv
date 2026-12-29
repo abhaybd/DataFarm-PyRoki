@@ -1,481 +1,481 @@
-task,run,seed,rig,success,reached,first_color,reason,resamples
-two_red,untuned,12000,right,True,True,red,,0
-two_red,untuned,12001,left,False,False,blue,joint tracking,0
-two_red,untuned,12002,right,False,True,red,joint tracking,0
-two_red,untuned,12003,left,True,True,red,,0
-two_red,untuned,12004,right,True,True,red,,0
-two_red,untuned,12005,left,False,True,red,joint tracking,0
-two_red,untuned,12006,right,True,True,red,,0
-two_red,untuned,12007,left,True,True,red,,0
-two_red,untuned,12008,right,True,True,red,,0
-two_red,untuned,12009,left,True,True,red,,0
-two_red,untuned,12010,right,True,True,red,,0
-two_red,untuned,12011,left,True,True,red,,0
-two_red,untuned,12012,right,False,False,blue,joint tracking,0
-two_red,untuned,12013,left,False,False,blue,task goal,0
-two_red,untuned,12014,right,False,True,red,joint tracking,0
-two_red,untuned,12015,left,True,True,red,,0
-two_red,untuned,12016,right,True,True,red,,0
-two_red,untuned,12017,left,False,False,blue,task goal,0
-two_red,untuned,12018,right,True,True,red,,0
-two_red,untuned,12019,left,True,True,red,,0
-two_red,untuned,12020,right,False,False,,task goal,0
-two_red,untuned,12021,left,True,True,red,,0
-two_red,untuned,12022,right,True,True,red,,0
-two_red,untuned,12023,left,True,True,red,,0
-two_red,untuned,12024,right,False,False,blue,task goal,0
-two_red,untuned,12025,left,True,True,red,,0
-two_red,untuned,12026,right,True,True,red,,0
-two_red,untuned,12027,left,True,True,red,,0
-two_red,untuned,12028,right,True,True,red,,0
-two_red,untuned,12029,left,False,False,blue,joint tracking,0
-two_red,untuned,12030,right,False,True,red,joint tracking,0
-two_red,untuned,12031,left,True,True,red,,0
-two_red,untuned,12032,right,True,True,red,,0
-two_red,untuned,12033,left,True,True,red,,0
-two_red,untuned,12034,right,True,True,red,,0
-two_red,untuned,12035,left,True,True,red,,0
-two_red,untuned,12036,right,True,True,red,,0
-two_red,untuned,12037,left,False,False,blue,task goal,0
-two_red,untuned,12038,right,True,True,red,,0
-two_red,untuned,12039,left,True,True,red,,0
-two_red,untuned,12040,right,True,True,red,,0
-two_red,untuned,12041,left,False,False,blue,task goal,0
-two_red,untuned,12042,right,True,True,red,,0
-two_red,untuned,12043,left,True,True,red,,0
-two_red,untuned,12044,right,False,False,blue,task goal,0
-two_red,untuned,12045,left,False,False,blue,task goal,0
-two_red,untuned,12046,right,False,True,red,joint tracking,0
-two_red,untuned,12047,left,True,True,red,,0
-two_red,untuned,12048,right,False,False,blue,joint tracking,0
-two_red,untuned,12049,left,False,False,blue,joint tracking,0
-two_red,untuned,12050,right,True,True,red,,0
-two_red,untuned,12051,left,True,True,red,,0
-two_red,untuned,12052,right,False,False,blue,task goal,0
-two_red,untuned,12053,left,False,True,red,joint tracking,0
-two_red,untuned,12054,right,False,True,red,joint tracking,0
-two_red,untuned,12055,left,True,True,red,,0
-two_red,untuned,12056,right,False,False,blue,task goal,0
-two_red,untuned,12057,left,False,False,blue,task goal,0
-two_red,untuned,12058,right,True,True,red,,0
-two_red,untuned,12059,left,True,True,red,,0
-two_red,droid-ocbench-open_microwave-50,12000,right,False,False,,task goal,1
-two_red,droid-ocbench-open_microwave-50,12001,left,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12002,right,False,False,,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12003,left,False,False,blue,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12004,right,False,True,red,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12005,left,False,True,red,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12006,right,False,True,red,FAST retries exhausted,4
-two_red,droid-ocbench-open_microwave-50,12007,left,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12008,right,False,True,red,joint tracking,4
-two_red,droid-ocbench-open_microwave-50,12009,left,False,False,blue,FAST retries exhausted,6
-two_red,droid-ocbench-open_microwave-50,12010,right,False,False,blue,FAST retries exhausted,6
-two_red,droid-ocbench-open_microwave-50,12011,left,False,False,blue,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12012,right,False,True,red,FAST retries exhausted,4
-two_red,droid-ocbench-open_microwave-50,12013,left,False,True,red,joint tracking,3
-two_red,droid-ocbench-open_microwave-50,12014,right,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12015,left,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12016,right,False,False,,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12017,left,False,True,red,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12018,right,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12019,left,False,False,,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12020,right,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12021,left,True,True,red,,1
-two_red,droid-ocbench-open_microwave-50,12022,right,True,True,red,,0
-two_red,droid-ocbench-open_microwave-50,12023,left,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12024,right,False,False,,FAST retries exhausted,4
-two_red,droid-ocbench-open_microwave-50,12025,left,False,True,red,joint tracking,3
-two_red,droid-ocbench-open_microwave-50,12026,right,False,False,blue,joint tracking,4
-two_red,droid-ocbench-open_microwave-50,12027,left,False,False,,FAST retries exhausted,6
-two_red,droid-ocbench-open_microwave-50,12028,right,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12029,left,False,False,,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12030,right,False,True,red,joint tracking,1
-two_red,droid-ocbench-open_microwave-50,12031,left,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12032,right,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12033,left,False,True,red,joint limits,1
-two_red,droid-ocbench-open_microwave-50,12034,right,False,True,red,joint tracking,1
-two_red,droid-ocbench-open_microwave-50,12035,left,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12036,right,False,True,red,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12037,left,False,True,red,joint limits,1
-two_red,droid-ocbench-open_microwave-50,12038,right,False,True,red,joint tracking,1
-two_red,droid-ocbench-open_microwave-50,12039,left,False,False,blue,task goal,0
-two_red,droid-ocbench-open_microwave-50,12040,right,False,False,,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12041,left,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12042,right,False,False,blue,FAST retries exhausted,4
-two_red,droid-ocbench-open_microwave-50,12043,left,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12044,right,False,True,red,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12045,left,False,True,red,joint tracking,1
-two_red,droid-ocbench-open_microwave-50,12046,right,False,False,,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12047,left,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12048,right,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12049,left,False,True,red,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12050,right,False,False,,joint tracking,2
-two_red,droid-ocbench-open_microwave-50,12051,left,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12052,right,False,True,red,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12053,left,False,False,blue,joint tracking,3
-two_red,droid-ocbench-open_microwave-50,12054,right,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12055,left,False,True,red,FAST retries exhausted,3
-two_red,droid-ocbench-open_microwave-50,12056,right,False,True,red,FAST retries exhausted,5
-two_red,droid-ocbench-open_microwave-50,12057,left,False,True,red,joint tracking,0
-two_red,droid-ocbench-open_microwave-50,12058,right,False,True,red,joint tracking,1
-two_red,droid-ocbench-open_microwave-50,12059,left,False,True,red,FAST retries exhausted,4
-two_red,droid-datafarm-open_microwave-50,12000,right,False,True,red,joint limits,0
-two_red,droid-datafarm-open_microwave-50,12001,left,False,False,,joint tracking,2
-two_red,droid-datafarm-open_microwave-50,12002,right,False,True,red,joint tracking,6
-two_red,droid-datafarm-open_microwave-50,12003,left,False,False,blue,joint tracking,1
-two_red,droid-datafarm-open_microwave-50,12004,right,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12005,left,True,True,red,,0
-two_red,droid-datafarm-open_microwave-50,12006,right,False,True,red,joint tracking,2
-two_red,droid-datafarm-open_microwave-50,12007,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12008,right,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12009,left,False,False,blue,task goal,0
-two_red,droid-datafarm-open_microwave-50,12010,right,True,True,red,,1
-two_red,droid-datafarm-open_microwave-50,12011,left,False,True,red,joint tracking,1
-two_red,droid-datafarm-open_microwave-50,12012,right,False,False,blue,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12013,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12014,right,True,True,red,,1
-two_red,droid-datafarm-open_microwave-50,12015,left,True,True,red,,0
-two_red,droid-datafarm-open_microwave-50,12016,right,False,False,,task goal,0
-two_red,droid-datafarm-open_microwave-50,12017,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12018,right,True,True,red,,0
-two_red,droid-datafarm-open_microwave-50,12019,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12020,right,False,True,red,joint tracking,1
-two_red,droid-datafarm-open_microwave-50,12021,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12022,right,False,True,red,FAST retries exhausted,3
-two_red,droid-datafarm-open_microwave-50,12023,left,False,True,red,FAST retries exhausted,3
-two_red,droid-datafarm-open_microwave-50,12024,right,False,False,blue,task goal,0
-two_red,droid-datafarm-open_microwave-50,12025,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12026,right,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12027,left,False,True,red,joint tracking,4
-two_red,droid-datafarm-open_microwave-50,12028,right,False,True,red,joint tracking,3
-two_red,droid-datafarm-open_microwave-50,12029,left,False,False,blue,task goal,0
-two_red,droid-datafarm-open_microwave-50,12030,right,True,True,red,,0
-two_red,droid-datafarm-open_microwave-50,12031,left,False,True,red,joint tracking,3
-two_red,droid-datafarm-open_microwave-50,12032,right,False,False,blue,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12033,left,True,True,red,,2
-two_red,droid-datafarm-open_microwave-50,12034,right,True,True,red,,0
-two_red,droid-datafarm-open_microwave-50,12035,left,False,False,blue,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12036,right,True,True,red,,0
-two_red,droid-datafarm-open_microwave-50,12037,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12038,right,True,True,red,,0
-two_red,droid-datafarm-open_microwave-50,12039,left,False,False,blue,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12040,right,False,False,blue,task goal,0
-two_red,droid-datafarm-open_microwave-50,12041,left,True,True,red,,0
-two_red,droid-datafarm-open_microwave-50,12042,right,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12043,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12044,right,False,False,blue,joint tracking,1
-two_red,droid-datafarm-open_microwave-50,12045,left,False,True,red,joint tracking,2
-two_red,droid-datafarm-open_microwave-50,12046,right,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12047,left,False,False,blue,joint tracking,3
-two_red,droid-datafarm-open_microwave-50,12048,right,False,False,,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12049,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12050,right,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12051,left,False,True,red,FAST retries exhausted,5
-two_red,droid-datafarm-open_microwave-50,12052,right,True,True,red,,2
-two_red,droid-datafarm-open_microwave-50,12053,left,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12054,right,False,False,blue,task goal,0
-two_red,droid-datafarm-open_microwave-50,12055,left,True,True,red,,1
-two_red,droid-datafarm-open_microwave-50,12056,right,False,False,blue,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12057,left,False,True,red,joint tracking,1
-two_red,droid-datafarm-open_microwave-50,12058,right,False,True,red,joint tracking,0
-two_red,droid-datafarm-open_microwave-50,12059,left,False,False,blue,joint tracking,1
-two_red,droid-tamp-open_microwave-50,12000,right,False,True,red,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12001,left,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12002,right,False,True,red,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12003,left,False,False,blue,joint tracking,0
-two_red,droid-tamp-open_microwave-50,12004,right,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12005,left,False,True,red,joint tracking,1
-two_red,droid-tamp-open_microwave-50,12006,right,False,True,red,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12007,left,False,False,,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12008,right,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12009,left,False,False,blue,FAST retries exhausted,7
-two_red,droid-tamp-open_microwave-50,12010,right,False,False,blue,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12011,left,False,True,red,FAST retries exhausted,6
-two_red,droid-tamp-open_microwave-50,12012,right,False,False,blue,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12013,left,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12014,right,False,True,red,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12015,left,False,True,red,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12016,right,False,False,blue,FAST retries exhausted,5
-two_red,droid-tamp-open_microwave-50,12017,left,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12018,right,False,True,red,FAST retries exhausted,7
-two_red,droid-tamp-open_microwave-50,12019,left,False,False,,FAST retries exhausted,6
-two_red,droid-tamp-open_microwave-50,12020,right,False,False,blue,FAST retries exhausted,5
-two_red,droid-tamp-open_microwave-50,12021,left,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12022,right,True,True,red,,4
-two_red,droid-tamp-open_microwave-50,12023,left,False,True,red,FAST retries exhausted,4
-two_red,droid-tamp-open_microwave-50,12024,right,False,False,,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12025,left,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12026,right,False,False,,FAST retries exhausted,5
-two_red,droid-tamp-open_microwave-50,12027,left,False,True,red,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12028,right,False,True,red,joint tracking,0
-two_red,droid-tamp-open_microwave-50,12029,left,False,False,,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12030,right,False,False,blue,task goal,0
-two_red,droid-tamp-open_microwave-50,12031,left,False,True,red,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12032,right,False,False,blue,task goal,1
-two_red,droid-tamp-open_microwave-50,12033,left,False,False,,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12034,right,False,False,,FAST retries exhausted,4
-two_red,droid-tamp-open_microwave-50,12035,left,False,True,red,FAST retries exhausted,7
-two_red,droid-tamp-open_microwave-50,12036,right,False,True,red,joint tracking,0
-two_red,droid-tamp-open_microwave-50,12037,left,True,True,red,,2
-two_red,droid-tamp-open_microwave-50,12038,right,False,True,red,FAST retries exhausted,5
-two_red,droid-tamp-open_microwave-50,12039,left,False,False,blue,joint tracking,1
-two_red,droid-tamp-open_microwave-50,12040,right,False,True,red,joint tracking,1
-two_red,droid-tamp-open_microwave-50,12041,left,False,True,red,joint tracking,3
-two_red,droid-tamp-open_microwave-50,12042,right,True,True,red,,6
-two_red,droid-tamp-open_microwave-50,12043,left,False,False,blue,joint tracking,0
-two_red,droid-tamp-open_microwave-50,12044,right,False,False,blue,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12045,left,False,False,blue,FAST retries exhausted,6
-two_red,droid-tamp-open_microwave-50,12046,right,True,True,red,,2
-two_red,droid-tamp-open_microwave-50,12047,left,False,True,red,FAST retries exhausted,4
-two_red,droid-tamp-open_microwave-50,12048,right,False,False,blue,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12049,left,True,True,red,,1
-two_red,droid-tamp-open_microwave-50,12050,right,False,False,,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12051,left,False,True,red,FAST retries exhausted,3
-two_red,droid-tamp-open_microwave-50,12052,right,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12053,left,False,True,red,joint tracking,0
-two_red,droid-tamp-open_microwave-50,12054,right,False,False,blue,joint tracking,0
-two_red,droid-tamp-open_microwave-50,12055,left,False,True,red,FAST retries exhausted,7
-two_red,droid-tamp-open_microwave-50,12056,right,True,True,red,,0
-two_red,droid-tamp-open_microwave-50,12057,left,False,True,red,joint tracking,0
-two_red,droid-tamp-open_microwave-50,12058,right,False,False,blue,task goal,0
-two_red,droid-tamp-open_microwave-50,12059,left,False,True,red,FAST retries exhausted,3
-two_blue,untuned,12000,right,False,False,red,task goal,0
-two_blue,untuned,12001,left,False,True,blue,joint tracking,0
-two_blue,untuned,12002,right,False,False,red,task goal,0
-two_blue,untuned,12003,left,False,False,red,joint tracking,0
-two_blue,untuned,12004,right,False,False,red,task goal,0
-two_blue,untuned,12005,left,False,False,red,joint tracking,0
-two_blue,untuned,12006,right,False,False,red,joint tracking,0
-two_blue,untuned,12007,left,False,False,red,task goal,0
-two_blue,untuned,12008,right,False,False,red,task goal,0
-two_blue,untuned,12009,left,False,True,blue,joint tracking,0
-two_blue,untuned,12010,right,False,False,red,task goal,0
-two_blue,untuned,12011,left,False,False,red,task goal,0
-two_blue,untuned,12012,right,False,False,,task goal,0
-two_blue,untuned,12013,left,False,True,blue,joint tracking,0
-two_blue,untuned,12014,right,False,False,red,joint tracking,0
-two_blue,untuned,12015,left,False,False,red,task goal,0
-two_blue,untuned,12016,right,True,True,blue,,0
-two_blue,untuned,12017,left,False,True,blue,joint tracking,0
-two_blue,untuned,12018,right,True,True,blue,,0
-two_blue,untuned,12019,left,False,False,red,task goal,0
-two_blue,untuned,12020,right,True,True,blue,,0
-two_blue,untuned,12021,left,False,False,red,task goal,0
-two_blue,untuned,12022,right,False,False,red,task goal,0
-two_blue,untuned,12023,left,False,False,red,task goal,0
-two_blue,untuned,12024,right,False,True,blue,joint tracking,0
-two_blue,untuned,12025,left,False,False,red,task goal,0
-two_blue,untuned,12026,right,False,False,red,joint tracking,0
-two_blue,untuned,12027,left,False,False,red,task goal,0
-two_blue,untuned,12028,right,False,False,red,task goal,0
-two_blue,untuned,12029,left,False,False,red,task goal,0
-two_blue,untuned,12030,right,False,False,red,joint tracking,0
-two_blue,untuned,12031,left,False,False,red,task goal,0
-two_blue,untuned,12032,right,False,False,red,task goal,0
-two_blue,untuned,12033,left,False,False,red,task goal,0
-two_blue,untuned,12034,right,False,False,red,task goal,0
-two_blue,untuned,12035,left,False,False,red,task goal,0
-two_blue,untuned,12036,right,False,False,red,task goal,0
-two_blue,untuned,12037,left,False,False,red,task goal,0
-two_blue,untuned,12038,right,False,False,red,joint tracking,1
-two_blue,untuned,12039,left,True,True,blue,,0
-two_blue,untuned,12040,right,False,False,,task goal,0
-two_blue,untuned,12041,left,True,True,blue,,0
-two_blue,untuned,12042,right,False,False,red,task goal,0
-two_blue,untuned,12043,left,False,False,red,task goal,0
-two_blue,untuned,12044,right,False,False,red,task goal,0
-two_blue,untuned,12045,left,True,True,blue,,0
-two_blue,untuned,12046,right,False,False,red,joint tracking,0
-two_blue,untuned,12047,left,False,False,red,task goal,0
-two_blue,untuned,12048,right,True,True,blue,,0
-two_blue,untuned,12049,left,True,True,blue,,0
-two_blue,untuned,12050,right,False,False,red,joint tracking,0
-two_blue,untuned,12051,left,False,False,red,task goal,0
-two_blue,untuned,12052,right,True,True,blue,,0
-two_blue,untuned,12053,left,False,True,blue,joint tracking,0
-two_blue,untuned,12054,right,False,False,red,task goal,0
-two_blue,untuned,12055,left,False,False,red,task goal,0
-two_blue,untuned,12056,right,False,False,red,task goal,0
-two_blue,untuned,12057,left,True,True,blue,,0
-two_blue,untuned,12058,right,False,False,red,task goal,0
-two_blue,untuned,12059,left,False,False,red,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12000,right,False,False,red,task goal,0
-two_blue,droid-ocbench-open_microwave-50,12001,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12002,right,False,False,,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12003,left,False,True,blue,joint tracking,3
-two_blue,droid-ocbench-open_microwave-50,12004,right,False,False,red,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12005,left,False,False,red,task goal,1
-two_blue,droid-ocbench-open_microwave-50,12006,right,False,False,red,FAST retries exhausted,4
-two_blue,droid-ocbench-open_microwave-50,12007,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12008,right,False,False,red,joint tracking,2
-two_blue,droid-ocbench-open_microwave-50,12009,left,False,True,blue,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12010,right,False,True,blue,FAST retries exhausted,6
-two_blue,droid-ocbench-open_microwave-50,12011,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12012,right,False,False,red,joint tracking,2
-two_blue,droid-ocbench-open_microwave-50,12013,left,False,False,red,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12014,right,False,False,,task goal,0
-two_blue,droid-ocbench-open_microwave-50,12015,left,False,False,,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12016,right,False,False,red,joint tracking,1
-two_blue,droid-ocbench-open_microwave-50,12017,left,False,False,red,task goal,1
-two_blue,droid-ocbench-open_microwave-50,12018,right,False,False,red,FAST retries exhausted,8
-two_blue,droid-ocbench-open_microwave-50,12019,left,False,False,red,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12020,right,False,False,red,joint tracking,3
-two_blue,droid-ocbench-open_microwave-50,12021,left,False,False,red,joint tracking,1
-two_blue,droid-ocbench-open_microwave-50,12022,right,False,False,red,joint tracking,1
-two_blue,droid-ocbench-open_microwave-50,12023,left,False,False,red,joint tracking,7
-two_blue,droid-ocbench-open_microwave-50,12024,right,False,False,,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12025,left,False,False,red,task goal,3
-two_blue,droid-ocbench-open_microwave-50,12026,right,False,False,red,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12027,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12028,right,False,False,red,FAST retries exhausted,4
-two_blue,droid-ocbench-open_microwave-50,12029,left,False,True,blue,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12030,right,False,False,red,task goal,0
-two_blue,droid-ocbench-open_microwave-50,12031,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12032,right,False,False,red,task goal,0
-two_blue,droid-ocbench-open_microwave-50,12033,left,False,False,red,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12034,right,False,False,red,task goal,0
-two_blue,droid-ocbench-open_microwave-50,12035,left,False,False,red,joint tracking,4
-two_blue,droid-ocbench-open_microwave-50,12036,right,False,False,red,joint tracking,3
-two_blue,droid-ocbench-open_microwave-50,12037,left,False,False,red,joint tracking,2
-two_blue,droid-ocbench-open_microwave-50,12038,right,False,False,red,task goal,2
-two_blue,droid-ocbench-open_microwave-50,12039,left,False,False,red,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12040,right,False,False,,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12041,left,False,True,blue,joint tracking,1
-two_blue,droid-ocbench-open_microwave-50,12042,right,False,False,red,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12043,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12044,right,False,False,red,joint limits,0
-two_blue,droid-ocbench-open_microwave-50,12045,left,True,True,blue,,0
-two_blue,droid-ocbench-open_microwave-50,12046,right,False,False,,FAST retries exhausted,5
-two_blue,droid-ocbench-open_microwave-50,12047,left,False,True,blue,joint tracking,1
-two_blue,droid-ocbench-open_microwave-50,12048,right,False,False,red,joint tracking,4
-two_blue,droid-ocbench-open_microwave-50,12049,left,False,False,red,joint tracking,0
-two_blue,droid-ocbench-open_microwave-50,12050,right,False,False,red,FAST retries exhausted,5
-two_blue,droid-ocbench-open_microwave-50,12051,left,False,False,red,task goal,2
-two_blue,droid-ocbench-open_microwave-50,12052,right,False,False,red,task goal,5
-two_blue,droid-ocbench-open_microwave-50,12053,left,False,False,,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12054,right,False,False,,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12055,left,False,False,red,joint tracking,1
-two_blue,droid-ocbench-open_microwave-50,12056,right,False,False,red,FAST retries exhausted,3
-two_blue,droid-ocbench-open_microwave-50,12057,left,False,False,,task goal,0
-two_blue,droid-ocbench-open_microwave-50,12058,right,False,False,,joint limits,0
-two_blue,droid-ocbench-open_microwave-50,12059,left,False,False,red,task goal,3
-two_blue,droid-datafarm-open_microwave-50,12000,right,False,False,red,joint tracking,1
-two_blue,droid-datafarm-open_microwave-50,12001,left,False,False,red,task goal,0
-two_blue,droid-datafarm-open_microwave-50,12002,right,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12003,left,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12004,right,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12005,left,True,True,blue,,5
-two_blue,droid-datafarm-open_microwave-50,12006,right,False,False,red,task goal,1
-two_blue,droid-datafarm-open_microwave-50,12007,left,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12008,right,False,False,red,task goal,0
-two_blue,droid-datafarm-open_microwave-50,12009,left,True,True,blue,,0
-two_blue,droid-datafarm-open_microwave-50,12010,right,False,False,red,task goal,2
-two_blue,droid-datafarm-open_microwave-50,12011,left,False,True,blue,joint tracking,1
-two_blue,droid-datafarm-open_microwave-50,12012,right,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12013,left,False,False,red,task goal,0
-two_blue,droid-datafarm-open_microwave-50,12014,right,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12015,left,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12016,right,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12017,left,True,True,blue,,0
-two_blue,droid-datafarm-open_microwave-50,12018,right,False,False,red,task goal,1
-two_blue,droid-datafarm-open_microwave-50,12019,left,False,False,red,task goal,2
-two_blue,droid-datafarm-open_microwave-50,12020,right,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12021,left,False,False,red,task goal,0
-two_blue,droid-datafarm-open_microwave-50,12022,right,False,False,red,joint tracking,2
-two_blue,droid-datafarm-open_microwave-50,12023,left,False,False,red,joint tracking,1
-two_blue,droid-datafarm-open_microwave-50,12024,right,False,True,blue,joint tracking,1
-two_blue,droid-datafarm-open_microwave-50,12025,left,False,False,red,task goal,1
-two_blue,droid-datafarm-open_microwave-50,12026,right,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12027,left,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12028,right,False,False,red,task goal,0
-two_blue,droid-datafarm-open_microwave-50,12029,left,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12030,right,False,False,red,task goal,0
-two_blue,droid-datafarm-open_microwave-50,12031,left,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12032,right,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12033,left,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12034,right,False,False,red,joint tracking,1
-two_blue,droid-datafarm-open_microwave-50,12035,left,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12036,right,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12037,left,False,False,red,joint tracking,1
-two_blue,droid-datafarm-open_microwave-50,12038,right,False,False,red,FAST retries exhausted,3
-two_blue,droid-datafarm-open_microwave-50,12039,left,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12040,right,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12041,left,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12042,right,False,False,red,joint tracking,1
-two_blue,droid-datafarm-open_microwave-50,12043,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-datafarm-open_microwave-50,12044,right,False,True,blue,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12045,left,True,True,blue,,1
-two_blue,droid-datafarm-open_microwave-50,12046,right,False,False,red,task goal,2
-two_blue,droid-datafarm-open_microwave-50,12047,left,True,True,blue,,0
-two_blue,droid-datafarm-open_microwave-50,12048,right,False,True,blue,FAST retries exhausted,3
-two_blue,droid-datafarm-open_microwave-50,12049,left,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12050,right,False,False,red,task goal,1
-two_blue,droid-datafarm-open_microwave-50,12051,left,False,False,red,FAST retries exhausted,5
-two_blue,droid-datafarm-open_microwave-50,12052,right,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12053,left,True,True,blue,,0
-two_blue,droid-datafarm-open_microwave-50,12054,right,False,False,red,task goal,0
-two_blue,droid-datafarm-open_microwave-50,12055,left,False,False,red,joint tracking,0
-two_blue,droid-datafarm-open_microwave-50,12056,right,False,False,red,task goal,0
-two_blue,droid-datafarm-open_microwave-50,12057,left,False,True,blue,joint tracking,5
-two_blue,droid-datafarm-open_microwave-50,12058,right,False,False,red,joint tracking,1
-two_blue,droid-datafarm-open_microwave-50,12059,left,False,True,blue,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12000,right,False,False,,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12001,left,False,False,red,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12002,right,False,False,,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12003,left,True,True,blue,,0
-two_blue,droid-tamp-open_microwave-50,12004,right,False,False,red,task goal,1
-two_blue,droid-tamp-open_microwave-50,12005,left,False,True,blue,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12006,right,False,False,red,task goal,6
-two_blue,droid-tamp-open_microwave-50,12007,left,False,False,,FAST retries exhausted,5
-two_blue,droid-tamp-open_microwave-50,12008,right,False,False,,FAST retries exhausted,5
-two_blue,droid-tamp-open_microwave-50,12009,left,False,True,blue,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12010,right,False,True,blue,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12011,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12012,right,False,True,blue,joint tracking,2
-two_blue,droid-tamp-open_microwave-50,12013,left,False,False,red,task goal,0
-two_blue,droid-tamp-open_microwave-50,12014,right,False,False,red,task goal,0
-two_blue,droid-tamp-open_microwave-50,12015,left,False,False,red,FAST retries exhausted,6
-two_blue,droid-tamp-open_microwave-50,12016,right,False,True,blue,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12017,left,False,False,red,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12018,right,False,False,red,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12019,left,False,False,,joint tracking,3
-two_blue,droid-tamp-open_microwave-50,12020,right,True,True,blue,,5
-two_blue,droid-tamp-open_microwave-50,12021,left,False,False,red,FAST retries exhausted,4
-two_blue,droid-tamp-open_microwave-50,12022,right,False,False,red,task goal,0
-two_blue,droid-tamp-open_microwave-50,12023,left,False,False,red,joint tracking,5
-two_blue,droid-tamp-open_microwave-50,12024,right,True,True,blue,,5
-two_blue,droid-tamp-open_microwave-50,12025,left,False,False,red,task goal,0
-two_blue,droid-tamp-open_microwave-50,12026,right,False,False,red,joint tracking,1
-two_blue,droid-tamp-open_microwave-50,12027,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12028,right,False,False,red,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12029,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12030,right,False,True,blue,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12031,left,False,False,red,FAST retries exhausted,7
-two_blue,droid-tamp-open_microwave-50,12032,right,False,True,blue,FAST retries exhausted,5
-two_blue,droid-tamp-open_microwave-50,12033,left,False,False,red,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12034,right,False,False,,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12035,left,False,False,red,FAST retries exhausted,4
-two_blue,droid-tamp-open_microwave-50,12036,right,False,False,red,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12037,left,False,False,red,joint tracking,0
-two_blue,droid-tamp-open_microwave-50,12038,right,False,False,red,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12039,left,False,True,blue,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12040,right,False,False,red,task goal,0
-two_blue,droid-tamp-open_microwave-50,12041,left,False,True,blue,joint tracking,1
-two_blue,droid-tamp-open_microwave-50,12042,right,False,False,red,joint tracking,6
-two_blue,droid-tamp-open_microwave-50,12043,left,True,True,blue,,5
-two_blue,droid-tamp-open_microwave-50,12044,right,True,True,blue,,0
-two_blue,droid-tamp-open_microwave-50,12045,left,False,False,,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12046,right,False,False,red,joint tracking,4
-two_blue,droid-tamp-open_microwave-50,12047,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12048,right,False,False,,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12049,left,False,False,red,joint tracking,1
-two_blue,droid-tamp-open_microwave-50,12050,right,False,False,red,FAST retries exhausted,6
-two_blue,droid-tamp-open_microwave-50,12051,left,False,False,red,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12052,right,False,False,red,task goal,5
-two_blue,droid-tamp-open_microwave-50,12053,left,False,False,red,FAST retries exhausted,6
-two_blue,droid-tamp-open_microwave-50,12054,right,False,True,blue,joint tracking,1
-two_blue,droid-tamp-open_microwave-50,12055,left,False,False,red,FAST retries exhausted,4
-two_blue,droid-tamp-open_microwave-50,12056,right,False,False,red,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12057,left,False,True,blue,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12058,right,False,True,blue,FAST retries exhausted,3
-two_blue,droid-tamp-open_microwave-50,12059,left,False,False,red,FAST retries exhausted,5
+task,run,seed,rig,success,reached,first_color,reason,decode_exhausted,decode_after_success,resamples
+two_red,untuned,12000,right,True,True,red,,False,False,0
+two_red,untuned,12001,left,False,False,blue,joint tracking,False,False,0
+two_red,untuned,12002,right,False,True,red,joint tracking,False,False,0
+two_red,untuned,12003,left,True,True,red,,False,False,0
+two_red,untuned,12004,right,True,True,red,,False,False,0
+two_red,untuned,12005,left,False,True,red,joint tracking,False,False,0
+two_red,untuned,12006,right,True,True,red,,False,False,0
+two_red,untuned,12007,left,True,True,red,,False,False,0
+two_red,untuned,12008,right,True,True,red,,False,False,0
+two_red,untuned,12009,left,True,True,red,,False,False,0
+two_red,untuned,12010,right,True,True,red,,False,False,0
+two_red,untuned,12011,left,True,True,red,,False,False,0
+two_red,untuned,12012,right,False,False,blue,joint tracking,False,False,0
+two_red,untuned,12013,left,False,False,blue,task goal,False,False,0
+two_red,untuned,12014,right,False,True,red,joint tracking,False,False,0
+two_red,untuned,12015,left,True,True,red,,False,False,0
+two_red,untuned,12016,right,True,True,red,,False,False,0
+two_red,untuned,12017,left,False,False,blue,task goal,False,False,0
+two_red,untuned,12018,right,True,True,red,,False,False,0
+two_red,untuned,12019,left,True,True,red,,False,False,0
+two_red,untuned,12020,right,False,False,,task goal,False,False,0
+two_red,untuned,12021,left,True,True,red,,False,False,0
+two_red,untuned,12022,right,True,True,red,,False,False,0
+two_red,untuned,12023,left,True,True,red,,False,False,0
+two_red,untuned,12024,right,False,False,blue,task goal,False,False,0
+two_red,untuned,12025,left,True,True,red,,False,False,0
+two_red,untuned,12026,right,True,True,red,,False,False,0
+two_red,untuned,12027,left,True,True,red,,False,False,0
+two_red,untuned,12028,right,True,True,red,,False,False,0
+two_red,untuned,12029,left,False,False,blue,joint tracking,False,False,0
+two_red,untuned,12030,right,False,True,red,joint tracking,False,False,0
+two_red,untuned,12031,left,True,True,red,,False,False,0
+two_red,untuned,12032,right,True,True,red,,False,False,0
+two_red,untuned,12033,left,True,True,red,,False,False,0
+two_red,untuned,12034,right,True,True,red,,False,False,0
+two_red,untuned,12035,left,True,True,red,,False,False,0
+two_red,untuned,12036,right,True,True,red,,False,False,0
+two_red,untuned,12037,left,False,False,blue,task goal,False,False,0
+two_red,untuned,12038,right,True,True,red,,False,False,0
+two_red,untuned,12039,left,True,True,red,,False,False,0
+two_red,untuned,12040,right,True,True,red,,False,False,0
+two_red,untuned,12041,left,False,False,blue,task goal,False,False,0
+two_red,untuned,12042,right,True,True,red,,False,False,0
+two_red,untuned,12043,left,True,True,red,,False,False,0
+two_red,untuned,12044,right,False,False,blue,task goal,False,False,0
+two_red,untuned,12045,left,False,False,blue,task goal,False,False,0
+two_red,untuned,12046,right,False,True,red,joint tracking,False,False,0
+two_red,untuned,12047,left,True,True,red,,False,False,0
+two_red,untuned,12048,right,False,False,blue,joint tracking,False,False,0
+two_red,untuned,12049,left,False,False,blue,joint tracking,False,False,0
+two_red,untuned,12050,right,True,True,red,,False,False,0
+two_red,untuned,12051,left,True,True,red,,False,False,0
+two_red,untuned,12052,right,False,False,blue,task goal,False,False,0
+two_red,untuned,12053,left,False,True,red,joint tracking,False,False,0
+two_red,untuned,12054,right,False,True,red,joint tracking,False,False,0
+two_red,untuned,12055,left,True,True,red,,False,False,0
+two_red,untuned,12056,right,False,False,blue,task goal,False,False,0
+two_red,untuned,12057,left,False,False,blue,task goal,False,False,0
+two_red,untuned,12058,right,True,True,red,,False,False,0
+two_red,untuned,12059,left,True,True,red,,False,False,0
+two_red,droid-ocbench-open_microwave-50,12000,right,False,False,,task goal,False,False,1
+two_red,droid-ocbench-open_microwave-50,12001,left,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12002,right,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-ocbench-open_microwave-50,12003,left,False,False,blue,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12004,right,False,True,red,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12005,left,False,True,red,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12006,right,True,True,red,,True,True,4
+two_red,droid-ocbench-open_microwave-50,12007,left,True,True,red,,True,True,3
+two_red,droid-ocbench-open_microwave-50,12008,right,False,True,red,joint tracking,False,False,4
+two_red,droid-ocbench-open_microwave-50,12009,left,False,False,blue,FAST retries exhausted,True,False,6
+two_red,droid-ocbench-open_microwave-50,12010,right,False,False,blue,FAST retries exhausted,True,False,6
+two_red,droid-ocbench-open_microwave-50,12011,left,False,False,blue,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12012,right,False,True,red,joint tracking,True,True,4
+two_red,droid-ocbench-open_microwave-50,12013,left,False,True,red,joint tracking,False,False,3
+two_red,droid-ocbench-open_microwave-50,12014,right,False,True,red,joint tracking,True,True,3
+two_red,droid-ocbench-open_microwave-50,12015,left,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12016,right,False,False,,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12017,left,False,True,red,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12018,right,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12019,left,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-ocbench-open_microwave-50,12020,right,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12021,left,True,True,red,,False,False,1
+two_red,droid-ocbench-open_microwave-50,12022,right,True,True,red,,False,False,0
+two_red,droid-ocbench-open_microwave-50,12023,left,False,True,red,joint tracking,True,True,3
+two_red,droid-ocbench-open_microwave-50,12024,right,False,False,,FAST retries exhausted,True,False,4
+two_red,droid-ocbench-open_microwave-50,12025,left,False,True,red,joint tracking,False,False,3
+two_red,droid-ocbench-open_microwave-50,12026,right,False,False,blue,joint tracking,False,False,4
+two_red,droid-ocbench-open_microwave-50,12027,left,False,False,,FAST retries exhausted,True,False,6
+two_red,droid-ocbench-open_microwave-50,12028,right,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12029,left,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-ocbench-open_microwave-50,12030,right,False,True,red,joint tracking,False,False,1
+two_red,droid-ocbench-open_microwave-50,12031,left,True,True,red,,True,True,3
+two_red,droid-ocbench-open_microwave-50,12032,right,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12033,left,False,True,red,joint limits,False,False,1
+two_red,droid-ocbench-open_microwave-50,12034,right,False,True,red,joint tracking,False,False,1
+two_red,droid-ocbench-open_microwave-50,12035,left,True,True,red,,True,True,3
+two_red,droid-ocbench-open_microwave-50,12036,right,False,True,red,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12037,left,False,True,red,joint limits,False,False,1
+two_red,droid-ocbench-open_microwave-50,12038,right,False,True,red,joint tracking,False,False,1
+two_red,droid-ocbench-open_microwave-50,12039,left,False,False,blue,task goal,False,False,0
+two_red,droid-ocbench-open_microwave-50,12040,right,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-ocbench-open_microwave-50,12041,left,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12042,right,False,False,blue,FAST retries exhausted,True,False,4
+two_red,droid-ocbench-open_microwave-50,12043,left,False,True,red,collision,True,True,3
+two_red,droid-ocbench-open_microwave-50,12044,right,False,True,red,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12045,left,False,True,red,joint tracking,False,False,1
+two_red,droid-ocbench-open_microwave-50,12046,right,False,False,,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12047,left,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12048,right,True,True,red,,True,True,3
+two_red,droid-ocbench-open_microwave-50,12049,left,False,True,red,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12050,right,False,False,,joint tracking,False,False,2
+two_red,droid-ocbench-open_microwave-50,12051,left,True,True,red,,True,True,3
+two_red,droid-ocbench-open_microwave-50,12052,right,False,True,red,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12053,left,False,False,blue,joint tracking,False,False,3
+two_red,droid-ocbench-open_microwave-50,12054,right,True,True,red,,True,True,3
+two_red,droid-ocbench-open_microwave-50,12055,left,False,True,red,joint tracking,True,True,3
+two_red,droid-ocbench-open_microwave-50,12056,right,True,True,red,,True,True,5
+two_red,droid-ocbench-open_microwave-50,12057,left,False,True,red,joint tracking,False,False,0
+two_red,droid-ocbench-open_microwave-50,12058,right,False,True,red,joint tracking,False,False,1
+two_red,droid-ocbench-open_microwave-50,12059,left,True,True,red,,True,True,4
+two_red,droid-datafarm-open_microwave-50,12000,right,False,True,red,joint limits,False,False,0
+two_red,droid-datafarm-open_microwave-50,12001,left,False,False,,joint tracking,False,False,2
+two_red,droid-datafarm-open_microwave-50,12002,right,False,True,red,joint tracking,False,False,6
+two_red,droid-datafarm-open_microwave-50,12003,left,False,False,blue,joint tracking,False,False,1
+two_red,droid-datafarm-open_microwave-50,12004,right,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12005,left,True,True,red,,False,False,0
+two_red,droid-datafarm-open_microwave-50,12006,right,False,True,red,joint tracking,False,False,2
+two_red,droid-datafarm-open_microwave-50,12007,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12008,right,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12009,left,False,False,blue,task goal,False,False,0
+two_red,droid-datafarm-open_microwave-50,12010,right,True,True,red,,False,False,1
+two_red,droid-datafarm-open_microwave-50,12011,left,False,True,red,joint tracking,False,False,1
+two_red,droid-datafarm-open_microwave-50,12012,right,False,False,blue,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12013,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12014,right,True,True,red,,False,False,1
+two_red,droid-datafarm-open_microwave-50,12015,left,True,True,red,,False,False,0
+two_red,droid-datafarm-open_microwave-50,12016,right,False,False,,task goal,False,False,0
+two_red,droid-datafarm-open_microwave-50,12017,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12018,right,True,True,red,,False,False,0
+two_red,droid-datafarm-open_microwave-50,12019,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12020,right,False,True,red,joint tracking,False,False,1
+two_red,droid-datafarm-open_microwave-50,12021,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12022,right,True,True,red,,True,True,3
+two_red,droid-datafarm-open_microwave-50,12023,left,True,True,red,,True,True,3
+two_red,droid-datafarm-open_microwave-50,12024,right,False,False,blue,task goal,False,False,0
+two_red,droid-datafarm-open_microwave-50,12025,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12026,right,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12027,left,False,True,red,joint tracking,False,False,4
+two_red,droid-datafarm-open_microwave-50,12028,right,False,True,red,joint tracking,False,False,3
+two_red,droid-datafarm-open_microwave-50,12029,left,False,False,blue,task goal,False,False,0
+two_red,droid-datafarm-open_microwave-50,12030,right,True,True,red,,False,False,0
+two_red,droid-datafarm-open_microwave-50,12031,left,False,True,red,joint tracking,False,False,3
+two_red,droid-datafarm-open_microwave-50,12032,right,False,False,blue,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12033,left,True,True,red,,False,False,2
+two_red,droid-datafarm-open_microwave-50,12034,right,True,True,red,,False,False,0
+two_red,droid-datafarm-open_microwave-50,12035,left,False,False,blue,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12036,right,True,True,red,,False,False,0
+two_red,droid-datafarm-open_microwave-50,12037,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12038,right,True,True,red,,False,False,0
+two_red,droid-datafarm-open_microwave-50,12039,left,False,False,blue,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12040,right,False,False,blue,task goal,False,False,0
+two_red,droid-datafarm-open_microwave-50,12041,left,True,True,red,,False,False,0
+two_red,droid-datafarm-open_microwave-50,12042,right,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12043,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12044,right,False,False,blue,joint tracking,False,False,1
+two_red,droid-datafarm-open_microwave-50,12045,left,False,True,red,joint tracking,False,False,2
+two_red,droid-datafarm-open_microwave-50,12046,right,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12047,left,False,False,blue,joint tracking,False,False,3
+two_red,droid-datafarm-open_microwave-50,12048,right,False,False,,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12049,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12050,right,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12051,left,False,True,red,joint tracking,True,True,5
+two_red,droid-datafarm-open_microwave-50,12052,right,True,True,red,,False,False,2
+two_red,droid-datafarm-open_microwave-50,12053,left,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12054,right,False,False,blue,task goal,False,False,0
+two_red,droid-datafarm-open_microwave-50,12055,left,True,True,red,,False,False,1
+two_red,droid-datafarm-open_microwave-50,12056,right,False,False,blue,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12057,left,False,True,red,joint tracking,False,False,1
+two_red,droid-datafarm-open_microwave-50,12058,right,False,True,red,joint tracking,False,False,0
+two_red,droid-datafarm-open_microwave-50,12059,left,False,False,blue,joint tracking,False,False,1
+two_red,droid-tamp-open_microwave-50,12000,right,True,True,red,,True,True,3
+two_red,droid-tamp-open_microwave-50,12001,left,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12002,right,True,True,red,,True,True,3
+two_red,droid-tamp-open_microwave-50,12003,left,False,False,blue,joint tracking,False,False,0
+two_red,droid-tamp-open_microwave-50,12004,right,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12005,left,False,True,red,joint tracking,False,False,1
+two_red,droid-tamp-open_microwave-50,12006,right,True,True,red,,True,True,3
+two_red,droid-tamp-open_microwave-50,12007,left,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12008,right,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12009,left,False,False,blue,FAST retries exhausted,True,False,7
+two_red,droid-tamp-open_microwave-50,12010,right,False,False,blue,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12011,left,True,True,red,,True,True,6
+two_red,droid-tamp-open_microwave-50,12012,right,False,False,blue,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12013,left,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12014,right,True,True,red,,True,True,3
+two_red,droid-tamp-open_microwave-50,12015,left,True,True,red,,True,True,3
+two_red,droid-tamp-open_microwave-50,12016,right,False,False,blue,FAST retries exhausted,True,False,5
+two_red,droid-tamp-open_microwave-50,12017,left,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12018,right,True,True,red,,True,True,7
+two_red,droid-tamp-open_microwave-50,12019,left,False,False,,FAST retries exhausted,True,False,6
+two_red,droid-tamp-open_microwave-50,12020,right,False,False,blue,FAST retries exhausted,True,False,5
+two_red,droid-tamp-open_microwave-50,12021,left,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12022,right,True,True,red,,False,False,4
+two_red,droid-tamp-open_microwave-50,12023,left,True,True,red,,True,True,4
+two_red,droid-tamp-open_microwave-50,12024,right,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12025,left,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12026,right,False,False,,FAST retries exhausted,True,False,5
+two_red,droid-tamp-open_microwave-50,12027,left,True,True,red,,True,True,3
+two_red,droid-tamp-open_microwave-50,12028,right,False,True,red,joint tracking,False,False,0
+two_red,droid-tamp-open_microwave-50,12029,left,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12030,right,False,False,blue,task goal,False,False,0
+two_red,droid-tamp-open_microwave-50,12031,left,True,True,red,,True,True,3
+two_red,droid-tamp-open_microwave-50,12032,right,False,False,blue,task goal,False,False,1
+two_red,droid-tamp-open_microwave-50,12033,left,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12034,right,False,False,,FAST retries exhausted,True,False,4
+two_red,droid-tamp-open_microwave-50,12035,left,True,True,red,,True,True,7
+two_red,droid-tamp-open_microwave-50,12036,right,False,True,red,joint tracking,False,False,0
+two_red,droid-tamp-open_microwave-50,12037,left,True,True,red,,False,False,2
+two_red,droid-tamp-open_microwave-50,12038,right,True,True,red,,True,True,5
+two_red,droid-tamp-open_microwave-50,12039,left,False,False,blue,joint tracking,False,False,1
+two_red,droid-tamp-open_microwave-50,12040,right,False,True,red,joint tracking,False,False,1
+two_red,droid-tamp-open_microwave-50,12041,left,False,True,red,joint tracking,False,False,3
+two_red,droid-tamp-open_microwave-50,12042,right,True,True,red,,False,False,6
+two_red,droid-tamp-open_microwave-50,12043,left,False,False,blue,joint tracking,False,False,0
+two_red,droid-tamp-open_microwave-50,12044,right,False,False,blue,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12045,left,False,False,blue,FAST retries exhausted,True,False,6
+two_red,droid-tamp-open_microwave-50,12046,right,True,True,red,,False,False,2
+two_red,droid-tamp-open_microwave-50,12047,left,False,True,red,joint tracking,True,True,4
+two_red,droid-tamp-open_microwave-50,12048,right,False,False,blue,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12049,left,True,True,red,,False,False,1
+two_red,droid-tamp-open_microwave-50,12050,right,False,False,,FAST retries exhausted,True,False,3
+two_red,droid-tamp-open_microwave-50,12051,left,True,True,red,,True,True,3
+two_red,droid-tamp-open_microwave-50,12052,right,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12053,left,False,True,red,joint tracking,False,False,0
+two_red,droid-tamp-open_microwave-50,12054,right,False,False,blue,joint tracking,False,False,0
+two_red,droid-tamp-open_microwave-50,12055,left,True,True,red,,True,True,7
+two_red,droid-tamp-open_microwave-50,12056,right,True,True,red,,False,False,0
+two_red,droid-tamp-open_microwave-50,12057,left,False,True,red,joint tracking,False,False,0
+two_red,droid-tamp-open_microwave-50,12058,right,False,False,blue,task goal,False,False,0
+two_red,droid-tamp-open_microwave-50,12059,left,True,True,red,,True,True,3
+two_blue,untuned,12000,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12001,left,False,True,blue,joint tracking,False,False,0
+two_blue,untuned,12002,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12003,left,False,False,red,joint tracking,False,False,0
+two_blue,untuned,12004,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12005,left,False,False,red,joint tracking,False,False,0
+two_blue,untuned,12006,right,False,False,red,joint tracking,False,False,0
+two_blue,untuned,12007,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12008,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12009,left,False,True,blue,joint tracking,False,False,0
+two_blue,untuned,12010,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12011,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12012,right,False,False,,task goal,False,False,0
+two_blue,untuned,12013,left,False,True,blue,joint tracking,False,False,0
+two_blue,untuned,12014,right,False,False,red,joint tracking,False,False,0
+two_blue,untuned,12015,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12016,right,True,True,blue,,False,False,0
+two_blue,untuned,12017,left,False,True,blue,joint tracking,False,False,0
+two_blue,untuned,12018,right,True,True,blue,,False,False,0
+two_blue,untuned,12019,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12020,right,True,True,blue,,False,False,0
+two_blue,untuned,12021,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12022,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12023,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12024,right,False,True,blue,joint tracking,False,False,0
+two_blue,untuned,12025,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12026,right,False,False,red,joint tracking,False,False,0
+two_blue,untuned,12027,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12028,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12029,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12030,right,False,False,red,joint tracking,False,False,0
+two_blue,untuned,12031,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12032,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12033,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12034,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12035,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12036,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12037,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12038,right,False,False,red,joint tracking,False,False,1
+two_blue,untuned,12039,left,True,True,blue,,False,False,0
+two_blue,untuned,12040,right,False,False,,task goal,False,False,0
+two_blue,untuned,12041,left,True,True,blue,,False,False,0
+two_blue,untuned,12042,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12043,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12044,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12045,left,True,True,blue,,False,False,0
+two_blue,untuned,12046,right,False,False,red,joint tracking,False,False,0
+two_blue,untuned,12047,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12048,right,True,True,blue,,False,False,0
+two_blue,untuned,12049,left,True,True,blue,,False,False,0
+two_blue,untuned,12050,right,False,False,red,joint tracking,False,False,0
+two_blue,untuned,12051,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12052,right,True,True,blue,,False,False,0
+two_blue,untuned,12053,left,False,True,blue,joint tracking,False,False,0
+two_blue,untuned,12054,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12055,left,False,False,red,task goal,False,False,0
+two_blue,untuned,12056,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12057,left,True,True,blue,,False,False,0
+two_blue,untuned,12058,right,False,False,red,task goal,False,False,0
+two_blue,untuned,12059,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12000,right,False,False,red,task goal,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12001,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12002,right,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12003,left,False,True,blue,joint tracking,False,False,3
+two_blue,droid-ocbench-open_microwave-50,12004,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12005,left,False,False,red,task goal,False,False,1
+two_blue,droid-ocbench-open_microwave-50,12006,right,False,False,red,FAST retries exhausted,True,False,4
+two_blue,droid-ocbench-open_microwave-50,12007,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12008,right,False,False,red,joint tracking,False,False,2
+two_blue,droid-ocbench-open_microwave-50,12009,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12010,right,True,True,blue,,True,True,6
+two_blue,droid-ocbench-open_microwave-50,12011,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12012,right,False,False,red,joint tracking,False,False,2
+two_blue,droid-ocbench-open_microwave-50,12013,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12014,right,False,False,,task goal,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12015,left,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12016,right,False,False,red,joint tracking,False,False,1
+two_blue,droid-ocbench-open_microwave-50,12017,left,False,False,red,task goal,False,False,1
+two_blue,droid-ocbench-open_microwave-50,12018,right,False,False,red,FAST retries exhausted,True,False,8
+two_blue,droid-ocbench-open_microwave-50,12019,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12020,right,False,False,red,joint tracking,False,False,3
+two_blue,droid-ocbench-open_microwave-50,12021,left,False,False,red,joint tracking,False,False,1
+two_blue,droid-ocbench-open_microwave-50,12022,right,False,False,red,joint tracking,False,False,1
+two_blue,droid-ocbench-open_microwave-50,12023,left,False,False,red,joint tracking,False,False,7
+two_blue,droid-ocbench-open_microwave-50,12024,right,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12025,left,False,False,red,task goal,False,False,3
+two_blue,droid-ocbench-open_microwave-50,12026,right,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12027,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12028,right,False,False,red,FAST retries exhausted,True,False,4
+two_blue,droid-ocbench-open_microwave-50,12029,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12030,right,False,False,red,task goal,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12031,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12032,right,False,False,red,task goal,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12033,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12034,right,False,False,red,task goal,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12035,left,False,False,red,joint tracking,False,False,4
+two_blue,droid-ocbench-open_microwave-50,12036,right,False,False,red,joint tracking,False,False,3
+two_blue,droid-ocbench-open_microwave-50,12037,left,False,False,red,joint tracking,False,False,2
+two_blue,droid-ocbench-open_microwave-50,12038,right,False,False,red,task goal,False,False,2
+two_blue,droid-ocbench-open_microwave-50,12039,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12040,right,False,False,,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12041,left,False,True,blue,joint tracking,False,False,1
+two_blue,droid-ocbench-open_microwave-50,12042,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12043,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12044,right,False,False,red,joint limits,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12045,left,True,True,blue,,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12046,right,False,False,,FAST retries exhausted,True,False,5
+two_blue,droid-ocbench-open_microwave-50,12047,left,False,True,blue,joint tracking,False,False,1
+two_blue,droid-ocbench-open_microwave-50,12048,right,False,False,red,joint tracking,False,False,4
+two_blue,droid-ocbench-open_microwave-50,12049,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12050,right,False,False,red,FAST retries exhausted,True,False,5
+two_blue,droid-ocbench-open_microwave-50,12051,left,False,False,red,task goal,False,False,2
+two_blue,droid-ocbench-open_microwave-50,12052,right,False,False,red,task goal,False,False,5
+two_blue,droid-ocbench-open_microwave-50,12053,left,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12054,right,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12055,left,False,False,red,joint tracking,False,False,1
+two_blue,droid-ocbench-open_microwave-50,12056,right,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-ocbench-open_microwave-50,12057,left,False,False,,task goal,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12058,right,False,False,,joint limits,False,False,0
+two_blue,droid-ocbench-open_microwave-50,12059,left,False,False,red,task goal,False,False,3
+two_blue,droid-datafarm-open_microwave-50,12000,right,False,False,red,joint tracking,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12001,left,False,False,red,task goal,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12002,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12003,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12004,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12005,left,True,True,blue,,False,False,5
+two_blue,droid-datafarm-open_microwave-50,12006,right,False,False,red,task goal,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12007,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12008,right,False,False,red,task goal,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12009,left,True,True,blue,,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12010,right,False,False,red,task goal,False,False,2
+two_blue,droid-datafarm-open_microwave-50,12011,left,False,True,blue,joint tracking,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12012,right,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12013,left,False,False,red,task goal,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12014,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12015,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12016,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12017,left,True,True,blue,,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12018,right,False,False,red,task goal,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12019,left,False,False,red,task goal,False,False,2
+two_blue,droid-datafarm-open_microwave-50,12020,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12021,left,False,False,red,task goal,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12022,right,False,False,red,joint tracking,False,False,2
+two_blue,droid-datafarm-open_microwave-50,12023,left,False,False,red,joint tracking,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12024,right,False,True,blue,joint tracking,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12025,left,False,False,red,task goal,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12026,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12027,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12028,right,False,False,red,task goal,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12029,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12030,right,False,False,red,task goal,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12031,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12032,right,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12033,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12034,right,False,False,red,joint tracking,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12035,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12036,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12037,left,False,False,red,joint tracking,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12038,right,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-datafarm-open_microwave-50,12039,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12040,right,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12041,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12042,right,False,False,red,joint tracking,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12043,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-datafarm-open_microwave-50,12044,right,False,True,blue,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12045,left,True,True,blue,,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12046,right,False,False,red,task goal,False,False,2
+two_blue,droid-datafarm-open_microwave-50,12047,left,True,True,blue,,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12048,right,True,True,blue,,True,True,3
+two_blue,droid-datafarm-open_microwave-50,12049,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12050,right,False,False,red,task goal,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12051,left,False,False,red,FAST retries exhausted,True,False,5
+two_blue,droid-datafarm-open_microwave-50,12052,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12053,left,True,True,blue,,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12054,right,False,False,red,task goal,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12055,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12056,right,False,False,red,task goal,False,False,0
+two_blue,droid-datafarm-open_microwave-50,12057,left,False,True,blue,joint tracking,False,False,5
+two_blue,droid-datafarm-open_microwave-50,12058,right,False,False,red,joint tracking,False,False,1
+two_blue,droid-datafarm-open_microwave-50,12059,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12000,right,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12001,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12002,right,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12003,left,True,True,blue,,False,False,0
+two_blue,droid-tamp-open_microwave-50,12004,right,False,False,red,task goal,False,False,1
+two_blue,droid-tamp-open_microwave-50,12005,left,False,True,blue,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12006,right,False,False,red,task goal,False,False,6
+two_blue,droid-tamp-open_microwave-50,12007,left,False,False,,FAST retries exhausted,True,False,5
+two_blue,droid-tamp-open_microwave-50,12008,right,False,False,,FAST retries exhausted,True,False,5
+two_blue,droid-tamp-open_microwave-50,12009,left,True,True,blue,,True,True,3
+two_blue,droid-tamp-open_microwave-50,12010,right,False,True,blue,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12011,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12012,right,False,True,blue,joint tracking,False,False,2
+two_blue,droid-tamp-open_microwave-50,12013,left,False,False,red,task goal,False,False,0
+two_blue,droid-tamp-open_microwave-50,12014,right,False,False,red,task goal,False,False,0
+two_blue,droid-tamp-open_microwave-50,12015,left,False,False,red,FAST retries exhausted,True,False,6
+two_blue,droid-tamp-open_microwave-50,12016,right,True,True,blue,,True,True,3
+two_blue,droid-tamp-open_microwave-50,12017,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12018,right,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12019,left,False,False,,joint tracking,False,False,3
+two_blue,droid-tamp-open_microwave-50,12020,right,True,True,blue,,False,False,5
+two_blue,droid-tamp-open_microwave-50,12021,left,False,False,red,FAST retries exhausted,True,False,4
+two_blue,droid-tamp-open_microwave-50,12022,right,False,False,red,task goal,False,False,0
+two_blue,droid-tamp-open_microwave-50,12023,left,False,False,red,joint tracking,False,False,5
+two_blue,droid-tamp-open_microwave-50,12024,right,True,True,blue,,False,False,5
+two_blue,droid-tamp-open_microwave-50,12025,left,False,False,red,task goal,False,False,0
+two_blue,droid-tamp-open_microwave-50,12026,right,False,False,red,joint tracking,False,False,1
+two_blue,droid-tamp-open_microwave-50,12027,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12028,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12029,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12030,right,False,True,blue,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12031,left,False,False,red,FAST retries exhausted,True,False,7
+two_blue,droid-tamp-open_microwave-50,12032,right,True,True,blue,,True,True,5
+two_blue,droid-tamp-open_microwave-50,12033,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12034,right,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12035,left,False,False,red,FAST retries exhausted,True,False,4
+two_blue,droid-tamp-open_microwave-50,12036,right,False,False,red,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12037,left,False,False,red,joint tracking,False,False,0
+two_blue,droid-tamp-open_microwave-50,12038,right,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12039,left,False,True,blue,joint tracking,True,True,3
+two_blue,droid-tamp-open_microwave-50,12040,right,False,False,red,task goal,False,False,0
+two_blue,droid-tamp-open_microwave-50,12041,left,False,True,blue,joint tracking,False,False,1
+two_blue,droid-tamp-open_microwave-50,12042,right,False,False,red,joint tracking,False,False,6
+two_blue,droid-tamp-open_microwave-50,12043,left,True,True,blue,,False,False,5
+two_blue,droid-tamp-open_microwave-50,12044,right,True,True,blue,,False,False,0
+two_blue,droid-tamp-open_microwave-50,12045,left,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12046,right,False,False,red,joint tracking,False,False,4
+two_blue,droid-tamp-open_microwave-50,12047,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12048,right,False,False,,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12049,left,False,False,red,joint tracking,False,False,1
+two_blue,droid-tamp-open_microwave-50,12050,right,False,False,red,FAST retries exhausted,True,False,6
+two_blue,droid-tamp-open_microwave-50,12051,left,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12052,right,False,False,red,task goal,False,False,5
+two_blue,droid-tamp-open_microwave-50,12053,left,False,False,red,FAST retries exhausted,True,False,6
+two_blue,droid-tamp-open_microwave-50,12054,right,False,True,blue,joint tracking,False,False,1
+two_blue,droid-tamp-open_microwave-50,12055,left,False,False,red,FAST retries exhausted,True,False,4
+two_blue,droid-tamp-open_microwave-50,12056,right,False,False,red,FAST retries exhausted,True,False,3
+two_blue,droid-tamp-open_microwave-50,12057,left,True,True,blue,,True,True,3
+two_blue,droid-tamp-open_microwave-50,12058,right,True,True,blue,,True,True,3
+two_blue,droid-tamp-open_microwave-50,12059,left,False,False,red,FAST retries exhausted,True,False,5

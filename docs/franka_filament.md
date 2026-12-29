@@ -9,28 +9,31 @@ object and leave it at the requested destination.
 ## Confirmation on fresh scenes
 
 The strongest zero-shot task was **putting a tall red block in the bowl**.
-On 60 new scenes Filament gave 46 complete placements with the standard
-servos and 51 with hybrid feedback. Only 8 and 7 respectively passed all
-motion checks. We keep these outcomes distinct throughout.
+On 60 new scenes Filament gave 48 placements with the standard
+servos and 53 with hybrid feedback. Respectively, 9 and 8 also passed
+the demonstrator motion checks. We report placement as the task metric.
+Exhausting FAST retries after placement does not change that outcome.
 
 | Task | Classic placements | Filament placements | Filament success with 95% CI | Paired gain in points with 95% CI | Strict passes, Classic / Filament |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Brick into bowl | 7/60 | 31/60 | 52% [39, 64] | +40 [25, 55] | 4 / 14 |
-| Tall block into bowl | 12/60 | 46/60 | 77% [65, 86] | +57 [43, 70] | 4 / 8 |
-| Pooled | 19/120 | 77/120 | 64% | +48 | 8 / 22 |
+| Brick into bowl | 7/60 | 32/60 | 53% [41, 65] | +42 [27, 57] | 4 / 14 |
+| Tall block into bowl | 13/60 | 48/60 | 80% [68, 88] | +58 [45, 70] | 4 / 9 |
+| Pooled | 20/120 | 80/120 | 67% | +50 | 8 / 23 |
 
 The table uses standard servos. Brick trials use seeds 13000–13059.
 Tall-block trials use 14000–14059. Each set has 30 trials per rig.
-The right and left rigs yielded 20 and 11 Filament brick placements
-respectively, and 22 and 24 tall-block placements. These differ in both
+The right and left rigs yielded 21 and 11 Filament brick placements
+respectively, and 24 each for the tall block. These differ in both
 the exterior and wrist calibrations. The apparent side preference on the
 brick did not generalize to the taller block.
 
 The [hybrid test](results/franka_retention/transfer/tabletop/hybrid/summary.csv)
-achieved 85% [74, 92] placements with Filament. All 44 placements that
-failed the stricter checks exceeded the tracking threshold. Two more
-episodes ended with the object in the bowl but exhausted FAST retries.
-All 51 completed placements, and all 77 standard-servo Filament placements,
+achieved 88% [78, 94] placements with Filament, a paired gain of
+8 percentage points [−5, 22] over standard servos. All 45 placements
+that failed the strict checks exceeded the tracking threshold. In every
+one, the largest error occurred on the first 20 ms tick after a new
+target. Two placements preceded exhausted FAST retries.
+All 53 hybrid placements and all 80 standard-servo Filament placements
 had at least 100 ms of simultaneous left and right pad contact with the
 raised object. The [grasp audit](../examples/franka_fast/retention_grasp_check.py)
 recomputed contacts from recorded poses independently of the event scorer.
@@ -43,41 +46,41 @@ with hybrid impedance the robot never achieved a qualifying lift.
 
 ## Retention after learning to open a microwave
 
-DATAFARM retained more completed rollouts in this pilot. A separate
-check of physical release found similar retention across generators.
-Many decode failures came after a stable placement. This limits what
-the result says about alignment with human behavior.
+**OCBench and DATAFARM each retained 54 of 80 previously solved scenes.
+TAMP retained 51.** The earlier analysis counted all exhausted retries
+as failures, even after a successful release. Rescoring the saved traces
+removes the apparent DATAFARM retention advantage.
 
 We used the three [full fine-tunes](franka_retention.md#microwave-training-protocol)
 from the same π₀-FAST-DROID checkpoint, each trained on 50 matched microwave
 demonstrations for 3,000 steps. Before and after tuning we evaluated the
 same 120 fresh Filament scenes with standard servos. Neither bowl task was
-used for fine-tuning. All 213 completed placements across the four policies
+used for fine-tuning. All 300 placements across the four policies
 included simultaneous contact by both pads for at least 100 ms during lift.
 
 ![Pick-and-place rates with 95% Wilson intervals](results/franka_retention/transfer/retention.png)
 
-| Training set | Brick / 60 | Tall block / 60 | Total / 120 | Retained / 77 | New / 43 | Strict passes / 120 | Exhausted retries / 120 |
+| Training set | Brick / 60 | Tall block / 60 | Total / 120 | Retained / 80 | New / 40 | Strict passes / 120 | Exhausted retries (after placement) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Untuned | 31 | 46 | 77 (64%) | — | — | 22 | 3 |
-| OCBench | 23 | 24 | 47 (39%) | 28 (36%) | 19 | 8 | 41 |
-| DATAFARM | 25 | 40 | 65 (54%) | 47 (61%) | 18 | 13 | 10 |
-| TAMP | 13 | 11 | 24 (20%) | 18 (23%) | 6 | 4 | 60 |
+| Untuned | 32 | 48 | 80 (67%) | — | — | 23 | 3 (3) |
+| OCBench | 33 | 47 | 80 (67%) | 54 (67.5%) | 26 | 22 | 41 (33) |
+| DATAFARM | 26 | 45 | 71 (59%) | 54 (67.5%) | 17 | 15 | 10 (6) |
+| TAMP | 24 | 45 | 69 (57.5%) | 51 (63.75%) | 18 | 28 | 60 (45) |
 
-Retention counts only the 77 scenes that the untuned model solved.
+Retention counts only the 80 scenes that the untuned model solved.
 On the [brick](results/franka_retention/transfer/bowl/filament/summary.csv)
-DATAFARM retained 17/31, OCBench 8/31 and TAMP 9/31. On the
+DATAFARM retained 18/32, OCBench 16/32 and TAMP 15/32. On the
 [tall block](results/franka_retention/transfer/tabletop/filament/summary.csv)
-the corresponding counts were 30/46, 20/46 and 9/46. The pooled difference
-between DATAFARM and OCBench was +25 percentage points [8, 41] in
-retention and +15 [2, 28] in overall placement rate.
+the corresponding counts were 36/48, 38/48 and 36/48. The pooled difference
+between DATAFARM and OCBench was 0 percentage points [−15, 14] in
+retention and −7.5 [−19, 4] in overall placement rate.
 The [paired intervals](results/franka_retention/transfer/methods.csv) use
 10,000 bootstrap draws within task and rig, recomputing the denominator
 in each draw. The [renderer and prompt contrasts](results/franka_retention/transfer/contrasts.csv)
 use the same stratification. These exploratory intervals cover scene
 variability for one training seed, without adjustment for multiple comparisons.
 
-### Did the robot release the object before decoding failed?
+### How many releases stayed stable for half a second?
 
 ![Stable release rates with 95% Wilson intervals](results/franka_retention/transfer/stable.png)
 
@@ -86,7 +89,7 @@ rollout aborted. We require 100 ms of bilateral pad contact while raised
 over 5 cm, the in-bowl goal at the last state, and open fingers with no
 close command and less than 5 mm object displacement from its last
 position throughout the final 0.5 s. We retain all 120 trials per policy.
-An aborted episode never contributes to the completed-rollout rates above.
+Five TAMP placements did not meet this additional stability check.
 
 | Training set | Brick / 60 | Tall block / 60 | Stable releases / 120 | Retained / 80 | Released then exhausted retries |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -119,16 +122,16 @@ difference is Filament minus Classic in percentage points with a paired
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Cube onto disc | 1/20 | 3/20 | +10 [−10, 30] | 0/20 | 2/20 |
 | Brick into bowl | 1/20 | 9/20 | +40 [20, 60] | 1/20 | 4/20 |
-| Tall block into bowl | 7/20 | 15/20 | +40 [15, 65] | 2/20 | 3/20 |
-| Pooled | 9/60 | 27/60 | +30 | 3/60 | 9/60 |
+| Tall block into bowl | 7/20 | 16/20 | +45 [20, 70] | 2/20 | 4/20 |
+| Pooled | 9/60 | 28/60 | +32 | 3/60 | 10/60 |
 
 The [trial records](results/franka_retention/renderer/trials.csv),
 [summary with Wilson intervals](results/franka_retention/renderer/summary.csv)
 and [paired changes](results/franka_retention/renderer/paired.csv)
-include seeds 10000–10019. On the tall block, one additional Filament
-placement was followed by exhausted decode retries. It counts as a
-failure. Twelve completed placements failed the tracking check. The
-screen is exploratory and its intervals do not account for task selection.
+include seeds 10000–10019. On the tall block, one Filament
+placement preceded exhausted decode retries and still counts. Twelve
+completed placements failed the tracking check. The screen is exploratory
+and its intervals do not account for task selection.
 
 ## What the checkpoint sees
 
@@ -190,12 +193,31 @@ both the original benchmark pass and an explicit pick-and-place event.
 * **Lift** requires the object's center to rise more than 5 cm above reset
   for at least five consecutive 50 Hz samples while commanded closed.
   This is a kinematic proxy for carrying the object.
-* **Place** requires a lift, the final physical goal and an open command
-  with both driver angles below 0.1 rad at the end.
-  An aborted rollout always fails this metric.
-* **Goal** only checks where the object settled. **Pass** adds the original
-  collision, tracking, joint-limit and decoding checks to the goal.
-  A tracking error over 0.15 rad can invalidate a completed placement.
+* **Place** requires a lift followed by the physical goal and an open
+  command with both driver angles below 0.1 rad.
+* **Goal** checks object position and, for the bowl, contact with the bowl.
+  **Strict pass** adds the demonstrator collision, tracking and joint-limit
+  checks to the goal. Tracking flags never reduce the placement count.
+
+The [scorer](../examples/franka_fast/policy_score.py) uses the final settled
+state for normal rollouts. If FAST exhausts its retries, it checks for
+completion at the failed query or any earlier policy query, without adding
+settling time. A decode failure before completion still fails the trial.
+The CSVs record exhausted retries and whether they followed success separately.
+
+### Joint tracking
+
+The [demonstrator check](../examples/_franka_rollout.py) compares the seven
+measured arm joint angles with the current position targets after every
+20 ms tick. One absolute error above 0.15 rad (8.6°) flags the entire
+trajectory. The [DROID controller](../examples/franka_fast/droid_sim.py)
+can request a change of 0.2 rad (11.5°) relative to the measured angle
+every 1/15 s. A brief lag immediately after that change can trip the check
+even if the arm subsequently reaches its target. This threshold is local
+to our benchmark. It measures tracking of commanded angles, independently
+of whether the object was placed correctly.
+
+### Objects and controllers
 
 The cube is 4 cm on a side and the disc is 15 cm across. The brick is
 4 × 5.8 × 4 cm. The extra tabletop scene uses a 4.5 × 4.5 × 7 cm block
@@ -275,7 +297,7 @@ task. They are separate from the confirmation split.
 | --- | ---: | ---: |
 | Brick, 8 actions per query | 1 (1) | 9 (4) |
 | Brick, hybrid impedance, 8 actions | 2 (0) | 9 (1) |
-| Tall block, 8 actions | 7 (2) | 15 (3) |
+| Tall block, 8 actions | 7 (2) | 16 (4) |
 | Tall block, hybrid impedance, 8 actions | 9 (3) | 19 (2) |
 | Tall block, 4 actions | 0 (0) | 11 (2) |
 

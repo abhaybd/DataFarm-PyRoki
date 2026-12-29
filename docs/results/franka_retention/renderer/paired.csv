@@ -11,6 +11,6 @@ bowl,reached,20,0.4,0.2,0.6
 bowl,success,20,0.15,-0.05,0.35
 tabletop,close,20,0.15,0.0,0.3
 tabletop,lift,20,0.3,0.1,0.5
-tabletop,pick_place,20,0.4,0.15,0.65
+tabletop,pick_place,20,0.45,0.2,0.7
 tabletop,reached,20,0.45,0.2,0.7
-tabletop,success,20,0.05,-0.15000000000000002,0.25
+tabletop,success,20,0.1,-0.15,0.30124999999998187

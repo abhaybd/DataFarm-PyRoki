@@ -14,7 +14,7 @@ tabletop,filament-hybrid,untuned,14012,185,True,False,True
 tabletop,filament-hybrid,untuned,14013,105,True,False,True
 tabletop,filament-hybrid,untuned,14014,80,True,False,True
 tabletop,filament-hybrid,untuned,14015,115,True,False,True
-tabletop,filament-hybrid,untuned,14016,165,False,True,True
+tabletop,filament-hybrid,untuned,14016,165,True,True,True
 tabletop,filament-hybrid,untuned,14017,154,True,False,True
 tabletop,filament-hybrid,untuned,14018,154,True,False,True
 tabletop,filament-hybrid,untuned,14020,122,True,False,True
@@ -37,7 +37,7 @@ tabletop,filament-hybrid,untuned,14039,124,True,False,True
 tabletop,filament-hybrid,untuned,14040,164,True,False,True
 tabletop,filament-hybrid,untuned,14042,151,True,False,True
 tabletop,filament-hybrid,untuned,14043,219,True,False,True
-tabletop,filament-hybrid,untuned,14044,164,False,True,True
+tabletop,filament-hybrid,untuned,14044,164,True,True,True
 tabletop,filament-hybrid,untuned,14045,107,True,False,True
 tabletop,filament-hybrid,untuned,14046,191,True,False,True
 tabletop,filament-hybrid,untuned,14048,87,True,False,True

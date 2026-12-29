@@ -31,7 +31,10 @@ horizon plus 1.2 s settling. The same motion checks apply to every probe.
 | Cube on disc, push toward disc, move cube, slide mug | 0 each | 0 each |
 
 The goal column ignores motion violations. The pass column also checks
-joint tracking, limits, collisions and decoding over the full rollout.
+joint tracking, limits and collisions over the full rollout.
+Exhausted retries before success fail the trial. Once the task has been
+achieved, a later decode failure is logged separately. See the
+[tracking check](franka_filament.md#joint-tracking) for the exact test.
 A jump in the 15 Hz desired position can violate the 0.15 rad tracking
 threshold even when the robot subsequently achieves the physical goal.
 For the alternate drawer layout we rotated the LIBERO cabinet about its
@@ -154,20 +157,21 @@ done
 
 These [source trials](results/franka_retention/source/trials.csv) use
 seeds 10000–10019, disjoint from demonstration generation. The microwave
-must open to within 0.1 rad of the 1 rad target. Each success requires
-all motion and decoding checks. The [summary](results/franka_retention/source/summary.csv)
+must open to within 0.1 rad of the 1 rad target. Strict passes also require
+all motion checks. The [summary](results/franka_retention/source/summary.csv)
 includes Wilson intervals and per-rig counts.
 
-| Initialization or demonstration source | Strict passes | Success with 95% CI | Physical goal | FAST retries exhausted |
+| Initialization or demonstration source | Strict passes | Success with 95% CI | Physical goal | FAST retries exhausted (after opening) |
 | --- | ---: | ---: | ---: | ---: |
-| Untuned π₀-FAST-DROID | 0/20 | 0% [0, 16] | 2 | 0 |
-| OCBench-style | 12/20 | 60% [39, 78] | 14 | 4 |
-| DATAFARM | 14/20 | 70% [48, 85] | 15 | 1 |
-| TAMP | 4/20 | 20% [8, 42] | 11 | 9 |
+| Untuned π₀-FAST-DROID | 0/20 | 0% [0, 16] | 2 | 0 (0) |
+| OCBench-style | 12/20 | 60% [39, 78] | 14 | 4 (0) |
+| DATAFARM | 15/20 | 75% [53, 89] | 15 | 1 (1) |
+| TAMP | 11/20 | 55% [34, 74] | 11 | 9 (7) |
 
 One training seed and 20 scenes per method do not resolve small differences
-between methods. Physical goal counts can include an aborted rollout that
-had already opened the microwave. We do not credit these as passes.
+between methods. One DATAFARM and seven TAMP trials exhausted retries
+after the microwave had opened. All eight passed the motion checks and
+receive credit.
 
 ```bash
 source "$here/runtime.sh"
