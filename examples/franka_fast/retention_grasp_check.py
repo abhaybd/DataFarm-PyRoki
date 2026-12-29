@@ -8,11 +8,32 @@ import mujoco as mj
 import numpy as np
 from _pick_place_scene import fetch_assets
 from retention import Probe
+from retention_long import EARLY_STEPS, checkpoint_name
 
 
-def verify(root, folder):
+def placements(rows):
+    """Adapt completed early checkpoints to the per-renderer audit format."""
+    for row in rows:
+        step = int(row["step"])
+        if step not in EARLY_STEPS or row["task"] not in ("bowl", "tabletop"):
+            continue
+        run = checkpoint_name(f"droid-{row['method']}-open_microwave-50-early", step)
+        yield dict(
+            task=row["task"],
+            condition="filament",
+            run=run,
+            seed=row["seed"],
+            reached=row["completed"],
+            pick_place=row["completed"],
+            decode_exhausted=row["exhausted"],
+        )
+
+
+def verify(root, folder, *, early=False):
     with (folder / "trials.csv").open() as f:
         rows = list(csv.DictReader(f))
+    if early:
+        rows = placements(rows)
     checks = []
     for row in rows:
         if row["reached"] != "True":
@@ -88,10 +109,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("rgb"))
     p.add_argument("folders", type=Path, nargs="+")
+    p.add_argument("--early", action="store_true", help="Check completed early placements")
     p.add_argument("--transfer", type=Path, help="Report paired stable-release differences")
     args = p.parse_args()
     for folder in args.folders:
-        verify(args.root, folder)
+        verify(args.root, folder, early=args.early)
     if args.transfer:
         from retention_transfer import paired_methods
 
