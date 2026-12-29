@@ -423,3 +423,55 @@ def test_long_run_reports_only_complete_tasks_and_paired_changes(tmp_path, monke
     last.write_text("[]")
     with pytest.raises(ValueError, match="Unexpected evaluation seeds"):
         report.collect(tmp_path)
+
+
+def test_expanded_baseline_combines_pilot_and_fresh_scenes(tmp_path, monkeypatch):
+    import json
+
+    import retention_long_report as report
+
+    monkeypatch.setattr(report, "PILOT", ROOT / report.PILOT)
+    with pytest.raises(ValueError, match="Missing untuned"):
+        report.collect(tmp_path, expanded=True)
+
+    for task, (start, original) in report.TASKS.items():
+        source = task == "open_microwave"
+        root = tmp_path / ("retention" if source else "rgb/filament") / "untuned"
+        for first in range(start + original, start + 100, 20):
+            folder = root / f"{task}-{first}"
+            folder.mkdir(parents=True)
+            rows = [
+                dict(
+                    seed=seed,
+                    task=task,
+                    rig="left" if seed % 2 else "right",
+                    checkpoint="pi0_fast_droid",
+                    renderer="classic" if source else "filament",
+                    resolution=[320, 180] if source else [1280, 720],
+                    chunk=8,
+                    hybrid=False,
+                    seconds_budget=30,
+                    success=False,
+                    reached=True,
+                    pick_place=seed % 2 == 0,
+                    decode_after_success=False,
+                    decode_exhausted=False,
+                )
+                for seed in range(first, first + 20)
+            ]
+            path = folder / "results.json"
+            path.write_text(json.dumps(rows))
+
+    summary, trials = report.collect(tmp_path, early=True, expanded=True)
+    assert [(r["task"], r["wins"], r["n"]) for r in summary] == [
+        ("open_microwave", 82, 100),
+        ("bowl", 52, 100),
+        ("tabletop", 68, 100),
+        ("pooled", 120, 200),
+    ]
+    assert len({r["seed"] for r in trials}) == len(trials) == 300
+    assert len(report.collect(tmp_path)[1]) == 140
+    rows[0]["checkpoint"] = "wrong-policy"
+    path.write_text(json.dumps(rows))
+    with pytest.raises(ValueError, match="Mismatched evaluation"):
+        report.collect(tmp_path, expanded=True)

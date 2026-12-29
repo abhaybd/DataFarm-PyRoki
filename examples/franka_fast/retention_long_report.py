@@ -21,11 +21,15 @@ TITLES = {
 LABELS = {"ocbench": "OCBench", "datafarm": "DATAFARM", "tamp": "TAMP"}
 
 
-def read_task(root, run, task):
+def read_task(root, run, task, *, expanded=False):
     """Keep the same 20-scene inference batches and seed-to-rig assignments as the pilot."""
-    start, n = TASKS[task]
+    start, original = TASKS[task]
+    n = 100 if expanded else original
     source = task == "open_microwave"
     event = "reached" if source else "pick_place"
+    rows = []
+    first_seed = start
+    checkpoint = run
     if run == "untuned":
         folder = PILOT / "source" if source else PILOT / "transfer" / task / "filament"
         with (folder / "trials.csv").open() as f:
@@ -34,27 +38,28 @@ def read_task(root, run, task):
             row["seed"] = int(row["seed"])
             for field in (event, "success", "decode_exhausted", "decode_after_success"):
                 row[field] = row[field] == "True"
-    else:
-        folder = root / ("retention" if source else "rgb/filament") / run
-        rows = []
-        for first in range(start, start + n, 20):
-            path = folder / f"{task}-{first}" / "results.json"
-            if not path.is_file():
-                return None
-            shard = json.loads(path.read_text())
-            if sorted(r["seed"] for r in shard) != list(range(first, first + 20)):
-                raise ValueError(f"Unexpected evaluation seeds in {path}")
-            for r in shard:
-                if (
-                    r["checkpoint"] != run
-                    or r["renderer"] != ("classic" if source else "filament")
-                    or r["resolution"] != ([320, 180] if source else [1280, 720])
-                    or r["hybrid"]
-                    or r["chunk"] != 8
-                    or r["seconds_budget"] != 30
-                ):
-                    raise ValueError(f"Mismatched evaluation configuration in {path}")
-            rows.extend(shard)
+        # Only the original untuned trials live in the pilot CSVs.
+        first_seed += original
+        checkpoint = "pi0_fast_droid"
+    folder = root / ("retention" if source else "rgb/filament") / run
+    for first in range(first_seed, start + n, 20):
+        path = folder / f"{task}-{first}" / "results.json"
+        if not path.is_file():
+            return None
+        shard = json.loads(path.read_text())
+        if sorted(r["seed"] for r in shard) != list(range(first, first + 20)):
+            raise ValueError(f"Unexpected evaluation seeds in {path}")
+        for r in shard:
+            if (
+                r["checkpoint"] != checkpoint
+                or r["renderer"] != ("classic" if source else "filament")
+                or r["resolution"] != ([320, 180] if source else [1280, 720])
+                or r["hybrid"]
+                or r["chunk"] != 8
+                or r["seconds_budget"] != 30
+            ):
+                raise ValueError(f"Mismatched evaluation configuration in {path}")
+        rows.extend(shard)
     if sorted(r["seed"] for r in rows) != list(range(start, start + n)):
         raise ValueError(f"Missing or duplicate {task} seeds")
     trials = []
@@ -90,25 +95,27 @@ def difference(rows, reference):
     return bootstrap([[(a[k], b[k])] for k in sorted(a)])
 
 
-def read_checkpoint(root, method, step):
+def read_checkpoint(root, method, step, *, expanded=False):
     if step:
         suffix = "early" if step in EARLY_STEPS else "long"
         run = checkpoint_name(f"droid-{method}-open_microwave-50-{suffix}", step)
     else:
         run = "untuned"
-    data = {task: read_task(root, run, task) for task in TASKS}
+    data = {task: read_task(root, run, task, expanded=expanded) for task in TASKS}
     if data["bowl"] and data["tabletop"]:
         data["pooled"] = data["bowl"] + data["tabletop"]
     return data
 
 
-def collect(root, *, early=False):
+def collect(root, *, early=False, expanded=False):
     steps = (*EARLY_STEPS, STEPS[0]) if early else STEPS
     reference = STEPS[0] if early else REFERENCE_STEP
     summary, trials = [], []
-    baseline = read_checkpoint(root, None, 0)
+    baseline = read_checkpoint(root, None, 0, expanded=expanded)
+    if any(baseline[task] is None for task in TASKS):
+        raise ValueError("Missing untuned evaluation batches")
     for method in METHODS:
-        previous = read_checkpoint(root, method, reference)
+        previous = read_checkpoint(root, method, reference, expanded=expanded)
         for step in (0, *steps):
             if step == 0 and summary:
                 continue
@@ -118,7 +125,7 @@ def collect(root, *, early=False):
             elif step == reference:
                 data = previous
             else:
-                data = read_checkpoint(root, method, step)
+                data = read_checkpoint(root, method, step, expanded=expanded)
             # The long report uses step 3,000 only for the subsequent extension.
             # Early runs compare every export to the original step-1,500 endpoint.
             compare = previous if early or step >= reference else {}
@@ -211,8 +218,13 @@ if __name__ == "__main__":
         action="store_true",
         help="Compare replays with the original 1,500-step checkpoints",
     )
+    parser.add_argument(
+        "--expanded",
+        action="store_true",
+        help="Include retention_expand.sh batches and require 100 distinct scenes per task",
+    )
     args = parser.parse_args()
-    stats, records = collect(args.root, early=args.early)
+    stats, records = collect(args.root, early=args.early, expanded=args.expanded)
     args.out.mkdir(exist_ok=True, parents=True)
     for name, data in (("summary", stats), ("trials", records)):
         with (args.out / f"{name}.csv").open("w", newline="") as f:
