@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from paired import bootstrap, wilson
-from retention_long import REFERENCE_STEP, STEPS, checkpoint_name
+from retention_long import EARLY_STEPS, REFERENCE_STEP, STEPS, checkpoint_name
 from study import METHODS
 
 PILOT = Path("docs/results/franka_retention")
@@ -90,32 +90,43 @@ def difference(rows, reference):
     return bootstrap([[(a[k], b[k])] for k in sorted(a)])
 
 
-def collect(root):
+def read_checkpoint(root, method, step):
+    if step:
+        suffix = "early" if step in EARLY_STEPS else "long"
+        run = checkpoint_name(f"droid-{method}-open_microwave-50-{suffix}", step)
+    else:
+        run = "untuned"
+    data = {task: read_task(root, run, task) for task in TASKS}
+    if data["bowl"] and data["tabletop"]:
+        data["pooled"] = data["bowl"] + data["tabletop"]
+    return data
+
+
+def collect(root, *, early=False):
+    steps = (*EARLY_STEPS, STEPS[0]) if early else STEPS
+    reference = STEPS[0] if early else REFERENCE_STEP
     summary, trials = [], []
-    baseline = {}
+    baseline = read_checkpoint(root, None, 0)
     for method in METHODS:
-        previous = {}
-        for step in (0, *STEPS):
-            if step == 0 and baseline:
+        previous = read_checkpoint(root, method, reference)
+        for step in (0, *steps):
+            if step == 0 and summary:
                 continue
-            run = (
-                checkpoint_name(f"droid-{method}-open_microwave-50-long", step)
-                if step
-                else "untuned"
-            )
             key = dict(method=method if step else "untuned", step=step)
-            data = {task: read_task(root, run, task) for task in TASKS}
-            if data["bowl"] and data["tabletop"]:
-                data["pooled"] = data["bowl"] + data["tabletop"]
+            if step == 0:
+                data = baseline
+            elif step == reference:
+                data = previous
+            else:
+                data = read_checkpoint(root, method, step)
+            # The long report uses step 3,000 only for the subsequent extension.
+            # Early runs compare every export to the original step-1,500 endpoint.
+            compare = previous if early or step >= reference else {}
             for task, rows in data.items():
                 if rows is None:
                     continue
                 if task != "pooled":
                     trials.extend(dict(**key, **r) for r in rows)
-                if step == 0:
-                    baseline[task] = rows
-                if step == REFERENCE_STEP:
-                    previous[task] = rows
                 wins = sum(r["completed"] for r in rows)
                 rate, lo, hi = wilson(wins, len(rows))
                 stats = dict(
@@ -130,18 +141,20 @@ def collect(root):
                     exhausted=sum(r["exhausted"] for r in rows),
                     after_success=sum(r["after_success"] for r in rows),
                 )
-                for label, ref in (("untuned", baseline), (str(REFERENCE_STEP), previous)):
-                    values = difference(rows, ref[task]) if task in ref and step else (None,) * 3
+                for label, ref in (("untuned", baseline), (str(reference), compare)):
+                    values = difference(rows, ref[task]) if ref.get(task) and step else (None,) * 3
                     for field, value in zip(("delta", "lo95", "hi95"), values, strict=True):
                         stats[f"{field}_vs_{label}"] = value
                 summary.append(stats)
     return summary, trials
 
 
-def plot(summary, out):
+def plot(summary, out, *, early=False):
     from matplotlib import pyplot as plt
     from matplotlib.ticker import PercentFormatter
 
+    ticks = [0, *EARLY_STEPS, STEPS[0]] if early else [0, *STEPS]
+    margin = ticks[-1] / 30
     fig, axes = plt.subplots(2, 2, figsize=(11, 7), sharex=True, sharey=True)
     for ax, (task, title) in zip(axes.flat, TITLES.items(), strict=True):
         rows = [r for r in summary if r["task"] == task]
@@ -152,7 +165,7 @@ def plot(summary, out):
             x, y, lo, hi = np.array(
                 [[r[k] for k in ("step", "rate", "lo95", "hi95")] for r in curve]
             ).T
-            x[1:] += (i - 1) * 160
+            x[1:] += (i - 1) * margin * 0.4
             ax.plot(x, y, label=LABELS[method], color=color, lw=1.8)
             ax.errorbar(
                 x[1:],
@@ -168,7 +181,7 @@ def plot(summary, out):
             0, y[0], yerr=[[y[0] - lo[0]], [hi[0] - y[0]]], color="#273440", fmt="o", capsize=3
         )
         ax.set_title(f"{title}   ·   n = {rows[0]['n']}")
-        ax.set(ylim=(-0.02, 1.02), xlim=(-400, 12400), xticks=[0, *STEPS])
+        ax.set(ylim=(-0.02, 1.02), xlim=(-margin, ticks[-1] + margin), xticks=ticks)
         ax.tick_params(length=0, pad=6, labelbottom=True)
         ax.yaxis.set_major_formatter(PercentFormatter(1))
         ax.grid(axis="y", alpha=0.22)
@@ -185,8 +198,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--early",
+        action="store_true",
+        help="Compare replays with the original 1,500-step checkpoints",
+    )
     args = parser.parse_args()
-    stats, records = collect(args.root)
+    stats, records = collect(args.root, early=args.early)
     args.out.mkdir(exist_ok=True, parents=True)
     for name, data in (("summary", stats), ("trials", records)):
         with (args.out / f"{name}.csv").open("w", newline="") as f:
@@ -201,4 +219,4 @@ if __name__ == "__main__":
             f"{row['wins']}/{row['n']}",
             f"{row['rate']:.1%}",
         )
-    plot(stats, args.out)
+    plot(stats, args.out, early=args.early)

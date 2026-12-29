@@ -10,6 +10,6 @@ rsync -at --prune-empty-dirs \
     --exclude='/examples/' --include='*/' --include='results.json' --include='manifest.json' \
     --include='loss.jsonl' --include='complete' --include='*job' --include='/logs/*' \
     --exclude='*' "$remote/" "$local_root/"
-for log in "$local_root"/runs/*-long/loss.jsonl; do
+for log in "$local_root"/runs/*-{long,early}/loss.jsonl; do
     if [[ -f $log ]]; then echo "$log"; tail -1 "$log"; fi
 done

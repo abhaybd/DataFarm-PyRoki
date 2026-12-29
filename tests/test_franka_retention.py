@@ -362,8 +362,8 @@ def test_long_run_reports_only_complete_tasks_and_paired_changes(tmp_path, monke
 
     monkeypatch.setattr(report, "PILOT", ROOT / report.PILOT)
 
-    def write(task, start, step, wins):
-        run = checkpoint_name("droid-ocbench-open_microwave-50-long", step)
+    def write(task, start, step, wins, suffix="long"):
+        run = checkpoint_name(f"droid-ocbench-open_microwave-50-{suffix}", step)
         folder = tmp_path / "rgb/filament" / run / f"{task}-{start}"
         folder.mkdir(parents=True)
         rows = [
@@ -388,9 +388,20 @@ def test_long_run_reports_only_complete_tasks_and_paired_changes(tmp_path, monke
         path.write_text(json.dumps(rows))
         return path
 
+    for start in (13000, 13020, 13040):
+        write("bowl", start, 250, 8, "early")
+        write("bowl", start, 1500, 12)
+    early, _ = report.collect(tmp_path, early=True)
+    brick = [r for r in early if r["task"] == "bowl"]
+    assert [r["step"] for r in brick] == [0, 250, 1500]
+    assert brick[1]["wins"] == 24
+    assert brick[1]["delta_vs_1500"] == pytest.approx(-0.2)
+    assert brick[1]["delta_vs_untuned"] == pytest.approx(-8 / 60)
+    assert not any(r["step"] and r["task"] == "pooled" for r in early)
+
     write("bowl", 13000, 3000, 10)
     partial, _ = report.collect(tmp_path)
-    assert all(r["step"] == 0 for r in partial)
+    assert {r["step"] for r in partial} == {0, 1500}
     for step in (3000, 6000):
         for start in (13000, 13020, 13040, 14000, 14020, 14040):
             if start == 13000 and step == 3000:
@@ -408,7 +419,7 @@ def test_long_run_reports_only_complete_tasks_and_paired_changes(tmp_path, monke
     assert pooled[-1]["delta_vs_3000"] == pytest.approx(0.25)
     assert pooled[-1]["delta_vs_untuned"] == pytest.approx(10 / 120)
     assert pooled[-1]["after_success"] == 6
-    assert len(trials) == 140 + 2 * 120
+    assert len(trials) == 140 + 60 + 2 * 120
     last.write_text("[]")
     with pytest.raises(ValueError, match="Unexpected evaluation seeds"):
         report.collect(tmp_path)
