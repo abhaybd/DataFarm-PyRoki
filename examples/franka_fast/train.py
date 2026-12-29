@@ -15,7 +15,15 @@ import orbax.checkpoint as ocp
 from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, Demonstrations, human_batches
 from flax import nnx
 from openpi.models import model, pi0_fast
-from retention_long import CONSTANT_LR, INITIAL_LR, STEPS, WARMUP_STEPS, extended_schedule, snapshot
+from retention_long import (
+    CONSTANT_LR,
+    EARLY_STEPS,
+    INITIAL_LR,
+    STEPS,
+    WARMUP_STEPS,
+    extended_schedule,
+    snapshot,
+)
 from study import GRID, HORIZON
 
 
@@ -31,18 +39,19 @@ def initialize(length=LENGTH):
     return graph, params
 
 
-def train(run, smoke, *, droid=False, extended=False, submit_evals=False):
+def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=False):
     if jax.default_backend() != "gpu" or len(jax.devices()) != 1:
         raise RuntimeError(f"Expected one GPU, got {jax.devices()}")
     print(run, jax.devices(), flush=True)
     if droid and (INITIALIZATION != "pi0_fast_droid" or run.task == "all"):
         raise ValueError("Retention requires a single task and pi0_fast_droid")
     directory = Path("smoke" if smoke else "runs") / (("droid-" if droid else "") + run.name)
-    if extended:
+    snapshots = EARLY_STEPS if early else STEPS if extended else ()
+    if snapshots:
         if not droid or smoke or run.task != "open_microwave" or run.budget != 50:
             raise ValueError("Extended training requires the 50-demo DROID microwave pilot")
-        directory = directory.with_name(directory.name + "-long")
-    if submit_evals and not extended:
+        directory = directory.with_name(directory.name + ("-early" if early else "-long"))
+    if submit_evals and not snapshots:
         raise ValueError("Intermediate Slurm jobs require extended training")
     directory.mkdir(exist_ok=False, parents=True)
     if droid:
@@ -53,8 +62,8 @@ def train(run, smoke, *, droid=False, extended=False, submit_evals=False):
         codec = Codec()
     data = Demonstrations(run, codec, droid=droid)
     steps = 3 if smoke else 3000 * len(run.tasks)
-    if extended:
-        steps = STEPS[-1]
+    if snapshots:
+        steps = snapshots[-1]
     manifest = dict(
         run=run.name,
         initialization=INITIALIZATION,
@@ -65,18 +74,18 @@ def train(run, smoke, *, droid=False, extended=False, submit_evals=False):
     )
     if droid:
         manifest.update(protocol="droid", run=directory.name)
-    if extended:
+    if snapshots:
         manifest.update(
             schedule="warmup_constant",
             warmup_steps=WARMUP_STEPS,
             initial_lr=INITIAL_LR,
             constant_lr=CONSTANT_LR,
-            snapshots=STEPS,
+            snapshots=snapshots,
         )
     (directory / "manifest.json").write_text(json.dumps(manifest, indent=2))
     graph, params = initialize(droid_length if droid else LENGTH)
     # FP32 master weights. All SigLIP, projector and language weights receive gradients.
-    if extended:
+    if snapshots:
         lr = extended_schedule()
     else:
         lr = optax.warmup_cosine_decay_schedule(1e-7, 1e-5, min(150, steps // 3), steps, 1e-6)
@@ -127,16 +136,16 @@ def train(run, smoke, *, droid=False, extended=False, submit_evals=False):
                 if not np.isfinite(value):
                     raise ValueError(f"Nonfinite loss on step {i}")
                 record = dict(step=i, loss=value, elapsed=time.monotonic() - start)
-                if extended:
+                if snapshots:
                     # The optimizer counts updates from zero.
                     record["lr"] = float(lr(i - 1))
                 line = json.dumps(record)
                 print(line, flush=True)
                 print(line, file=metrics, flush=True)
-            if extended and i in STEPS:
+            if i in snapshots:
                 snapshot(directory, manifest, params, i, submit=submit_evals)
     del opt
-    if not smoke and not extended:
+    if not smoke and not snapshots:
         # Store a standard standalone OpenPI parameter tree. Score the same
         # bfloat16 snapshot that will be used by the rollout evaluator.
         params = jax.tree.map(lambda v: v.astype(jnp.bfloat16), params)
@@ -153,7 +162,11 @@ if __name__ == "__main__":
     parser.add_argument("index", type=int)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--retention", action="store_true")
-    parser.add_argument("--extended", action="store_true")
+    schedule = parser.add_mutually_exclusive_group()
+    schedule.add_argument("--extended", action="store_true")
+    schedule.add_argument(
+        "--early", action="store_true", help="Replay the first 1,000 constant-schedule steps"
+    )
     parser.add_argument("--submit-evals", action="store_true")
     args = parser.parse_args()
     train(
@@ -161,5 +174,6 @@ if __name__ == "__main__":
         args.smoke,
         droid=args.retention,
         extended=args.extended,
+        early=args.early,
         submit_evals=args.submit_evals,
     )

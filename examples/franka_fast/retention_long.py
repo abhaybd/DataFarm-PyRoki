@@ -5,6 +5,7 @@ import subprocess
 
 import numpy as np
 
+EARLY_STEPS = (250, 500, 750, 1000)
 STEPS = (1500, 3000, 6000, 9000, 12000)
 REFERENCE_STEP = 3000
 WARMUP_STEPS = 150
