@@ -168,3 +168,61 @@ here=examples/franka_fast
 "$PY" "$here/retention_rgb_video.py" bowl 10004 bowl_compare.mp4
 "$PY" "$here/retention_rgb_video.py" tabletop 10002 tabletop_compare.mp4
 ```
+
+## Controller sensitivity on the screening seeds
+
+Each entry gives completed placements and then passes in parentheses,
+out of 20 per setting. These runs reuse the original 20 scenes for each
+task. They are separate from the confirmation split.
+
+| Task and controller | Classic | Filament |
+| --- | ---: | ---: |
+| Brick, 8 actions per query | 1 (1) | 9 (4) |
+| Brick, hybrid impedance, 8 actions | 2 (0) | 9 (1) |
+| Tall block, 8 actions | 7 (2) | 15 (3) |
+| Tall block, hybrid impedance, 8 actions | 9 (3) | 19 (2) |
+| Tall block, 4 actions | 0 (0) | 11 (2) |
+
+[Replanning after four actions](results/franka_retention/shorter/summary.csv)
+reduced placements on this screen. With [hybrid feedback](results/franka_retention/hybrid/summary.csv)
+17 of 19 Filament tall-block placements exceeded the 0.15 rad joint
+tracking threshold. The controller can command up to 0.2 rad from the
+current measured joint angle at each update. Tracking is checked after
+each 20 ms of simulation, including the first tick after each new target.
+Consequently the threshold can flag compliant motion even when the final
+placement is accurate. We keep the same criterion in every condition.
+
+## Reproducing the fresh-scene test
+
+Use the checkpoints from the [microwave pilot](franka_retention.md#microwave-training-protocol).
+Both before and after tuning, target evaluations use the same Filament
+views and standard position servos. Source demonstrations and the source
+evaluation use Classic. The renderer change is shared across generators,
+and the paired target comparison holds it fixed. Hybrid is a zero-shot
+sensitivity check only. The control prompt changes the requested
+destination to **next to the bowl**. We keep scoring the in-bowl event.
+Under this prompt a positive result is an unrequested placement.
+
+```bash
+here=examples/franka_fast
+for task in bowl tabletop; do
+  start=13000
+  if [[ $task == tabletop ]]; then start=14000; fi
+  for seed in "$start" "$((start+20))" "$((start+40))"; do
+    for mode in classic filament; do
+      sbatch "$here/retention_rgb.sh" "$mode" "$task" --start "$seed"
+    done
+    sbatch "$here/retention_rgb.sh" filament "beside_$task" --start "$seed"
+    if [[ $task == tabletop ]]; then
+      for probe in tabletop beside_tabletop; do
+        sbatch "$here/retention_rgb.sh" filament "$probe" --start "$seed" --hybrid --output rgb/filament-hybrid
+      done
+    fi
+    for method in ocbench datafarm tamp; do
+      sbatch "$here/retention_rgb.sh" filament "$task" --start "$seed" --run "droid-$method-open_microwave-50"
+    done
+  done
+done
+# After all evaluations complete
+"$PY" "$here/retention_transfer.py" --out transfer
+```

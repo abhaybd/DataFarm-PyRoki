@@ -1,0 +1,41 @@
+task,condition,run,seed,rig,close,lift,reached,pick_place,success,reason,peak_z,peak_tracking_rad,penetration_m,retries
+tabletop,classic-4,untuned,10000,right,True,True,False,False,False,task goal,0.1998337218296184,0.10802299744124866,0.0,0
+tabletop,classic-4,untuned,10001,left,False,False,False,False,False,joint tracking,0.03499016391321455,0.16892934249243274,0.0,0
+tabletop,classic-4,untuned,10002,right,True,False,False,False,False,task goal,0.043750779508019276,0.10619530400476207,0.0,1
+tabletop,classic-4,untuned,10003,left,False,False,False,False,False,task goal,0.04153211577071556,0.12788707634025376,0.0,0
+tabletop,classic-4,untuned,10004,right,True,True,False,False,False,joint tracking,0.21087052712555066,0.182569225543056,0.0,0
+tabletop,classic-4,untuned,10005,left,True,False,False,False,False,task goal,0.046264096931055584,0.14234588953374372,0.0,1
+tabletop,classic-4,untuned,10006,right,True,False,False,False,False,task goal,0.04456330825160754,0.12518096952788582,0.0,0
+tabletop,classic-4,untuned,10007,left,False,False,False,False,False,joint tracking,0.03922372887035334,0.16501057187335666,0.0,0
+tabletop,classic-4,untuned,10008,right,True,False,False,False,False,task goal,0.042030995644484724,0.11266288978129069,0.0,0
+tabletop,classic-4,untuned,10009,left,False,False,False,False,False,joint tracking,0.03499016391321709,0.1643577999917072,0.0,0
+tabletop,classic-4,untuned,10010,right,True,True,False,False,False,task goal,0.21958997399180744,0.11431608233991941,0.0,0
+tabletop,classic-4,untuned,10011,left,True,False,False,False,False,joint tracking,0.04536939648756614,0.16959600520274432,0.0,0
+tabletop,classic-4,untuned,10012,right,True,False,False,False,False,task goal,0.041590070181146764,0.11653585471018935,0.0,0
+tabletop,classic-4,untuned,10013,left,False,False,False,False,False,joint tracking,0.04266434122977025,0.17045183312777112,0.0,0
+tabletop,classic-4,untuned,10014,right,True,False,False,False,False,task goal,0.04613346826767165,0.09248662824931397,0.0,0
+tabletop,classic-4,untuned,10015,left,True,False,False,False,False,joint tracking,0.05324674725256852,0.17733993364208223,0.0,0
+tabletop,classic-4,untuned,10016,right,True,True,False,False,False,task goal,0.15960150847549748,0.12231867680932285,0.0,0
+tabletop,classic-4,untuned,10017,left,True,False,False,False,False,task goal,0.041593242004415235,0.10619665154488,0.0,0
+tabletop,classic-4,untuned,10018,right,True,False,False,False,False,joint tracking,0.041737455326326826,0.15262118881297537,0.0,0
+tabletop,classic-4,untuned,10019,left,False,False,False,False,False,joint limits,0.04159916349312253,0.15941786809652886,0.0,1
+tabletop,filament-4,untuned,10000,right,True,True,True,True,False,joint tracking,0.26684969855590296,0.16599181962555498,0.0,0
+tabletop,filament-4,untuned,10001,left,True,True,False,False,False,task goal,0.18169993071580415,0.12154298082155435,0.0,0
+tabletop,filament-4,untuned,10002,right,True,True,True,True,False,joint tracking,0.18013107582036225,0.17147755476826165,0.0,0
+tabletop,filament-4,untuned,10003,left,True,False,False,False,False,joint tracking,0.04392810440254851,0.17186354044921304,0.0,0
+tabletop,filament-4,untuned,10004,right,True,True,False,False,False,joint limits,0.16291856327839033,0.16114674174801413,0.0,0
+tabletop,filament-4,untuned,10005,left,True,False,False,False,False,task goal,0.04158828129957304,0.09450510959155967,0.0,0
+tabletop,filament-4,untuned,10006,right,True,True,False,False,False,task goal,0.16513935738834903,0.1030662153366112,0.0,0
+tabletop,filament-4,untuned,10007,left,True,True,True,True,False,joint tracking,0.1961958057179857,0.16704471046398628,0.0,0
+tabletop,filament-4,untuned,10008,right,True,True,True,True,False,joint tracking,0.19748131965602084,0.1703804088047376,0.0,0
+tabletop,filament-4,untuned,10009,left,True,True,True,True,True,,0.24228329218144462,0.12764215599469975,0.0,2
+tabletop,filament-4,untuned,10010,right,True,True,False,False,False,task goal,0.19680193976120652,0.14339047353542345,0.0,1
+tabletop,filament-4,untuned,10011,left,True,True,True,True,True,,0.17306521721393459,0.1185776849642719,0.0,1
+tabletop,filament-4,untuned,10012,right,True,False,False,False,False,joint tracking,0.044489724684620084,0.17172334337780637,0.0,0
+tabletop,filament-4,untuned,10013,left,True,True,True,True,False,joint tracking,0.21412703692864987,0.16434228403092588,0.0,0
+tabletop,filament-4,untuned,10014,right,True,True,True,True,False,joint tracking,0.20603251378947585,0.1680017148054302,0.0,0
+tabletop,filament-4,untuned,10015,left,True,True,True,True,False,joint tracking,0.15849244723738887,0.16777648438562598,0.0,0
+tabletop,filament-4,untuned,10016,right,True,True,True,True,False,joint tracking,0.23259293671044487,0.16666620361707896,0.0,0
+tabletop,filament-4,untuned,10017,left,True,False,False,False,False,task goal,0.04316257032822534,0.09231579484275086,0.0,2
+tabletop,filament-4,untuned,10018,right,True,True,True,True,False,joint tracking,0.25283002495638357,0.17034337214843576,0.0,0
+tabletop,filament-4,untuned,10019,left,True,False,False,False,False,task goal,0.04448871286783562,0.11272061570655084,0.0,0
