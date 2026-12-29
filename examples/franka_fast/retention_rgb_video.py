@@ -43,9 +43,11 @@ def replay(root, task, seed, out, conditions, control=False):
         writer.init_video_stream("libx264", fps=25, pixel_format="yuv420p")
         font = ImageFont.truetype("DejaVuSans.ttf", 18)
         small = ImageFont.truetype("DejaVuSans.ttf", 15)
+        grid = len(traces) == 4
+        size = (1600, 602) if grid else (1152, 60 + 370 * len(traces))
         for frame in range(212):
             time = min(31.2, frame * 0.16)
-            canvas = Image.new("RGB", (1152, 60 + 370 * len(traces)), "#0e1926")
+            canvas = Image.new("RGB", size, "#0e1926")
             draw = ImageDraw.Draw(canvas)
             title = row["prompt"].capitalize()
             if control:
@@ -54,14 +56,17 @@ def replay(root, task, seed, out, conditions, control=False):
                     title += "   /   Hybrid impedance"
             draw.text((16, 12), title, font=font, fill="white")
             draw.text(
-                (1136, 12),
+                (size[0] - 16, 12),
                 f"Seed {seed}   /   {row['rig'].title()} exterior   /   {time:4.1f} s   /   4×",
                 anchor="ra",
                 font=font,
                 fill="#abcfe5",
             )
             for i, (q, r) in enumerate(traces):
-                y = 50 + i * 370
+                x = i % 2 * 800 if grid else 0
+                y = 50 + (i // 2 * 276 if grid else i * 370)
+                width, height = (800, 225) if grid else (1152, 324)
+                caption = y + height + 10
                 ep.data.qpos[:] = q[min(len(q) - 1, round(time / 0.02))]
                 mj.mj_forward(ep.model, ep.data)
                 rig = RIGS[r["rig"]]
@@ -70,28 +75,41 @@ def replay(root, task, seed, out, conditions, control=False):
                     if r["renderer"] == "filament"
                     else rig.views(classic, ep.data)
                 )
-                canvas.paste(Image.fromarray(np.hstack(pair)).resize((1152, 324)), (0, y))
+                canvas.paste(Image.fromarray(np.hstack(pair)).resize((width, height)), (x, y))
                 label = r["renderer"].title()
                 if r["checkpoint"] != "pi0_fast_droid":
                     label += "   /   " + r["checkpoint"]
+                if grid:
+                    label = {
+                        "pi0_fast_droid": "Untuned",
+                        "ocbench": "OCBench",
+                        "tamp": "TAMP",
+                        "datafarm": "DATAFARM",
+                    }[
+                        r["checkpoint"].split("-")[1]
+                        if r["checkpoint"].startswith("droid-")
+                        else r["checkpoint"]
+                    ]
                 if control:
                     label = r["prompt"].capitalize()
                 draw.text(
-                    (16, y + 334), label + "    /    ZED 2 exterior", font=small, fill="#bddbed"
+                    (x + 16, caption), label + "    /    ZED 2 exterior", font=small, fill="#bddbed"
                 )
-                draw.text((592, y + 334), "ZED Mini wrist", font=small, fill="#bddbed")
+                draw.text(
+                    (x + width // 2 + 16, caption), "ZED Mini wrist", font=small, fill="#bddbed"
+                )
                 if time >= 31.2:
                     verdict = (
                         "Pass"
                         if r["success"]
-                        else ("Placed, failed motion check" if r["reached"] else "No placement")
+                        else ("Placed · motion check failed" if r["pick_place"] else "No placement")
                     )
                     if r["reason"] == "FAST retries exhausted":
                         verdict = "FAST retries exhausted"
                     if control:
                         verdict = "In bowl" if r["pick_place"] else "No in-bowl placement"
                     draw.text(
-                        (1136, y + 334),
+                        (x + width - 16, caption),
                         verdict,
                         font=small,
                         fill="#bddbed" if control else ("#9befc3" if r["success"] else "#ffbcaf"),

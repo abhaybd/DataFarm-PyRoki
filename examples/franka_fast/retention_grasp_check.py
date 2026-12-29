@@ -15,7 +15,7 @@ def verify(root, folder):
         rows = list(csv.DictReader(f))
     checks = []
     for row in rows:
-        if row["pick_place"] != "True":
+        if row["reached"] != "True":
             continue
         seed = int(row["seed"])
         task = row["task"]
@@ -28,6 +28,17 @@ def verify(root, folder):
         with np.load(path) as trace:
             q = trace["qpos"]
             raised = np.where((q[1:, 17] - q[0, 17] > 0.05) & (trace["ctrl"][:, -1] > 127))[0] + 1
+            # A separate diagnostic for decode failures after a physical release.
+            # This does not override aborted rollouts in the benchmark.
+            stable = (
+                len(q) >= 26
+                and np.max(np.linalg.norm(q[-26:, 15:18] - q[-1, 15:18], axis=1)) < 0.005
+            )
+            released = (
+                len(q) >= 26
+                and np.max(q[-26:, [7, 11]]) < 0.1
+                and not np.any(trace["ctrl"][-25:, 7] > 127)
+            )
         longest = streak = last = 0
         for i in raised:
             d.qpos[:] = q[i]
@@ -48,12 +59,24 @@ def verify(root, folder):
                 run=row["run"],
                 seed=seed,
                 longest_bilateral_ticks=longest,
+                completed=row["pick_place"] == "True",
+                exhausted=row["reason"] == "FAST retries exhausted",
+                stable_release=bool(stable and released and longest >= 5),
             )
         )
     with (folder / "grasp.csv").open("w", newline="") as f:
         writer = csv.DictWriter(
             f,
-            fieldnames=["task", "condition", "run", "seed", "longest_bilateral_ticks"],
+            fieldnames=[
+                "task",
+                "condition",
+                "run",
+                "seed",
+                "longest_bilateral_ticks",
+                "completed",
+                "exhausted",
+                "stable_release",
+            ],
             lineterminator="\n",
         )
         writer.writeheader()
@@ -65,6 +88,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("rgb"))
     p.add_argument("folders", type=Path, nargs="+")
+    p.add_argument("--transfer", type=Path, help="Report paired stable-release differences")
     args = p.parse_args()
     for folder in args.folders:
         verify(args.root, folder)
+    if args.transfer:
+        from retention_transfer import paired_methods
+
+        paired_methods(args.transfer, stable=True)

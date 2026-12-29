@@ -94,21 +94,28 @@ def plot(folder):
         writer.writerows(diffs)
 
 
-def transfer_plot(folder):
+def transfer_plot(folder, *, stable=False):
     """One before/after curve per method, sharing the same initial checkpoint."""
     methods = ("OCBench", "DATAFARM", "TAMP")
     fig, axes = plt.subplots(1, 3, figsize=(11, 4.3), sharey=True)
     for task, color in (("bowl", "#006e79"), ("tabletop", "#8c4b2c")):
         with (folder / task / "filament" / "summary.csv").open() as f:
             stats = {r["run"]: r for r in csv.DictReader(f)}
+        if stable:
+            with (folder / task / "filament" / "grasp.csv").open() as f:
+                audit = list(csv.DictReader(f))
         for ax, method in zip(axes, methods, strict=True):
             pair = [stats["untuned"], stats[f"droid-{method.lower()}-open_microwave-50"]]
-            rate, lo, hi = np.array(
-                [
-                    [float(row["pick_place_" + key]) for key in ("rate", "lo95", "hi95")]
-                    for row in pair
-                ]
-            ).T
+
+            def bounds(row):
+                if stable:
+                    count = sum(
+                        r["run"] == row["run"] and r["stable_release"] == "True" for r in audit
+                    )
+                    return wilson(count, int(row["trials"]))
+                return tuple(float(row["pick_place_" + key]) for key in ("rate", "lo95", "hi95"))
+
+            rate, lo, hi = np.array([bounds(row) for row in pair]).T
             ax.errorbar(
                 np.arange(2) + (-0.03 if task == "bowl" else 0.03),
                 rate,
@@ -127,11 +134,11 @@ def transfer_plot(folder):
             ax.grid(axis="y", alpha=0.25)
             ax.spines[:].set_visible(False)
             ax.tick_params(length=0, pad=6)
-    axes[0].set_ylabel("Completed pick-and-place")
+    axes[0].set_ylabel("Stable release in bowl" if stable else "Completed pick-and-place")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, ncol=2, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1))
     fig.subplots_adjust(left=0.09, right=0.98, bottom=0.14, top=0.77, wspace=0.2)
-    fig.savefig(folder / "retention.png", dpi=150)
+    fig.savefig(folder / ("stable.png" if stable else "retention.png"), dpi=150)
     plt.close(fig)
 
 
@@ -140,4 +147,8 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("--transfer", action="store_true")
     args = p.parse_args()
-    (transfer_plot if args.transfer else plot)(args.folder)
+    if args.transfer:
+        transfer_plot(args.folder)
+        transfer_plot(args.folder, stable=True)
+    else:
+        plot(args.folder)

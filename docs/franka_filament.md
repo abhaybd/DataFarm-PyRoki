@@ -41,6 +41,70 @@ indicates instruction sensitivity. It does not show that the robot
 successfully placed the block beside the bowl. On the tall-block control
 with hybrid impedance the robot never achieved a qualifying lift.
 
+## Retention after learning to open a microwave
+
+DATAFARM retained more completed rollouts in this pilot. A separate
+check of physical release found similar retention across generators.
+Many decode failures came after a stable placement. This limits what
+the result says about alignment with human behavior.
+
+We used the three [full fine-tunes](franka_retention.md#microwave-training-protocol)
+from the same π₀-FAST-DROID checkpoint, each trained on 50 matched microwave
+demonstrations for 3,000 steps. Before and after tuning we evaluated the
+same 120 fresh Filament scenes with standard servos. Neither bowl task was
+used for fine-tuning. All 213 completed placements across the four policies
+included simultaneous contact by both pads for at least 100 ms during lift.
+
+![Pick-and-place rates with 95% Wilson intervals](results/franka_retention/transfer/retention.png)
+
+| Training set | Brick / 60 | Tall block / 60 | Total / 120 | Retained / 77 | New / 43 | Strict passes / 120 | Exhausted retries / 120 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untuned | 31 | 46 | 77 (64%) | — | — | 22 | 3 |
+| OCBench | 23 | 24 | 47 (39%) | 28 (36%) | 19 | 8 | 41 |
+| DATAFARM | 25 | 40 | 65 (54%) | 47 (61%) | 18 | 13 | 10 |
+| TAMP | 13 | 11 | 24 (20%) | 18 (23%) | 6 | 4 | 60 |
+
+Retention counts only the 77 scenes that the untuned model solved.
+On the [brick](results/franka_retention/transfer/bowl/filament/summary.csv)
+DATAFARM retained 17/31, OCBench 8/31 and TAMP 9/31. On the
+[tall block](results/franka_retention/transfer/tabletop/filament/summary.csv)
+the corresponding counts were 30/46, 20/46 and 9/46. The pooled difference
+between DATAFARM and OCBench was +25 percentage points [8, 41] in
+retention and +15 [2, 28] in overall placement rate.
+The [paired intervals](results/franka_retention/transfer/methods.csv) use
+10,000 bootstrap draws within task and rig, recomputing the denominator
+in each draw. The [renderer and prompt contrasts](results/franka_retention/transfer/contrasts.csv)
+use the same stratification. These exploratory intervals cover scene
+variability for one training seed, without adjustment for multiple comparisons.
+
+### Did the robot release the object before decoding failed?
+
+![Stable release rates with 95% Wilson intervals](results/franka_retention/transfer/stable.png)
+
+This secondary diagnostic checks the last available state even if the
+rollout aborted. We require 100 ms of bilateral pad contact while raised
+over 5 cm, the in-bowl goal at the last state, and open fingers with no
+close command and less than 5 mm object displacement from its last
+position throughout the final 0.5 s. We retain all 120 trials per policy.
+An aborted episode never contributes to the completed-rollout rates above.
+
+| Training set | Brick / 60 | Tall block / 60 | Stable releases / 120 | Retained / 80 | Released then exhausted retries |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Untuned | 32 | 48 | 80 | — | 3 |
+| OCBench | 33 | 47 | 80 | 54 | 33 |
+| DATAFARM | 26 | 45 | 71 | 54 | 6 |
+| TAMP | 22 | 42 | 64 | 50 | 40 |
+
+Under this definition DATAFARM and OCBench tied on previously solved scenes.
+Their [paired retention difference](results/franka_retention/transfer/stable_methods.csv)
+was 0 points [−15, 14]. The corresponding TAMP minus DATAFARM difference
+was −5 [−18, 8]. The [brick](results/franka_retention/transfer/bowl/filament/grasp.csv)
+and [tall-block](results/franka_retention/transfer/tabletop/filament/grasp.csv)
+audits list the final-goal trials, including those that exhausted retries.
+Pair them with the complete [brick](results/franka_retention/transfer/bowl/filament/trials.csv)
+and [tall-block](results/franka_retention/transfer/tabletop/filament/trials.csv)
+trial lists to recover the denominators.
+
 ## Paired zero-shot screen
 
 ![Close, lift and placement rates with 95% Wilson intervals](results/franka_retention/renderer/phases.png)
@@ -257,7 +321,7 @@ for task in bowl tabletop; do
 done
 # After all evaluations complete
 "$PY" "$here/retention_transfer.py" --out transfer
+"$PY" "$here/retention_grasp_check.py" transfer/{bowl,tabletop}/filament transfer/tabletop/hybrid --transfer transfer
 "$PY" "$here/retention_rgb_plot.py" transfer --transfer
-"$PY" "$here/retention_grasp_check.py" transfer/{bowl,tabletop}/filament transfer/tabletop/hybrid
 "$PY" "$here/retention_rgb_video.py" tabletop 14009 hybrid_prompt.mp4 --conditions filament-hybrid/untuned --control
 ```

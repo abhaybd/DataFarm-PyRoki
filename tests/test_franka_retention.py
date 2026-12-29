@@ -269,3 +269,31 @@ def test_rgb_phases_require_lift_and_release(tmp_path):
     row["reason"] = None
     ctrl[-1, 7] = 255
     assert not score()["pick_place"]
+
+
+def test_retention_method_contrast_preserves_matched_initial_successes(tmp_path):
+    import csv
+
+    from retention_transfer import RUNS, paired_methods
+
+    for task in ("bowl", "tabletop"):
+        path = tmp_path / task / "filament"
+        path.mkdir(parents=True)
+        with (path / "trials.csv").open("w") as f:
+            writer = csv.writer(f)
+            writer.writerow(["run", "seed", "rig", "pick_place"])
+            for i in range(60):
+                for run, success in zip(
+                    ["untuned", *RUNS], [i < 30, i < 30, i >= 30, False], strict=True
+                ):
+                    writer.writerow([run, i, ("right", "left")[i % 2], success])
+    paired_methods(tmp_path)
+    with (tmp_path / "methods.csv").open() as f:
+        contrasts = {
+            r["metric"]: r
+            for r in csv.DictReader(f)
+            if r["task"] == "pooled" and r["method"] == RUNS[1] and r["reference"] == RUNS[0]
+        }
+    assert float(contrasts["placements"]["difference"]) == 0
+    assert float(contrasts["retained"]["difference"]) == -1
+    assert float(contrasts["retained"]["hi95"]) == -1
