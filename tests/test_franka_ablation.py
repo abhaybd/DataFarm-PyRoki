@@ -80,3 +80,37 @@ def test_matching_requires_strict_control_and_all_variants():
     assert shared_seeds(rows, 2) == [2, 3]
     with pytest.raises(ValueError):
         shared_seeds(rows, 3)
+
+
+@pytest.mark.parametrize(
+    "step,seed,index,variant,task,start",
+    [
+        (3000, 42, 0, "intact", "", 10000),
+        (3000, 43, 284, "return", "filament tabletop", 14080),
+        (3000, 42, 20, "flip", "filament bowl", 13000),
+        (750, 43, 94, "return", "", 10080),
+    ],
+)
+def test_eval_job_layout(tmp_path, step, seed, index, variant, task, start):
+    import os
+    import subprocess
+
+    from _ocbench import ABLATIONS
+
+    source = Path(__file__).resolve().parents[1] / "examples/franka_fast/retention_regularized.sh"
+    staged = tmp_path / "examples/franka_fast"
+    staged.mkdir(parents=True)
+    for script in ["retention.sh", "retention_rgb.sh"]:
+        (staged / script).write_text('echo "$@"\n')
+    folder = tmp_path / "work/droid-replay"
+    folder.mkdir(parents=True)
+    (folder / "variants.txt").write_text("\n".join(("intact", *ABLATIONS)) + "\n")
+    suffix = "-s43" if seed == 43 else ""
+    run = f"droid-{variant}-open_microwave-50{suffix}-lora64-step{step}"
+    (tmp_path / "runs" / run).mkdir(parents=True)
+    (tmp_path / "runs" / run / "complete").touch()
+    cmd = ["bash", source, "ablation", str(step), str(seed)]
+    output = subprocess.check_output(
+        cmd, cwd=tmp_path, text=True, env=dict(os.environ, SLURM_ARRAY_TASK_ID=str(index))
+    )
+    assert output.strip() == f"{task} --start {start} --run {run}".strip()

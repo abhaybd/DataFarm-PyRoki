@@ -16,12 +16,28 @@ methods=(ocbench datafarm tamp)
 mixes=(0.25 0.5 0.75)
 ranks=(4 16 64)
 id=$SLURM_ARRAY_TASK_ID
-(( id >= 0 && id < 135 )) || exit 2
 step=${2:?Expected checkpoint step}
-policy=$((id / 15))
-shard=$((id % 15))
+batches=15
+if [[ $1 == ablation ]]; then
+    mapfile -t methods < work/droid-replay/variants.txt
+    if [[ $step == 750 ]]; then batches=5; else [[ $step == 3000 ]]; fi
+    policies=${#methods[@]}
+else
+    policies=9
+fi
+(( id >= 0 && id < policies * batches )) || exit 2
+policy=$((id / batches))
+shard=$((id % batches))
 base="droid-${methods[policy%3]}-open_microwave-50"
 case "$1" in
+    ablation)
+        case "${3:?Expected training seed}" in
+            42) suffix="" ;;
+            43) suffix="-s43" ;;
+            *) exit 2 ;;
+        esac
+        args=(--run "droid-${methods[policy]}-open_microwave-50${suffix}-lora64-step$step")
+        ;;
     soup)
         [[ $step == 1000 ]]
         args=(--run "$base-early-step$step" --mix "${mixes[policy/3]}")

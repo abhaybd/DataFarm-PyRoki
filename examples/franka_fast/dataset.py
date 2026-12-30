@@ -71,10 +71,10 @@ def batch(examples, *, droid=False):
 
 
 class Demonstrations:
-    def __init__(self, run, codec, *, droid=False):
+    def __init__(self, run, codec, *, droid=False, seed=42):
         self.codec = codec
         self.droid = droid
-        self.rng = np.random.default_rng(42)
+        self.rng = np.random.default_rng(seed)
         self.episodes = []
         self.seeds = {}
         for path in run.episodes(DROID_ROOT if droid else ROOT):

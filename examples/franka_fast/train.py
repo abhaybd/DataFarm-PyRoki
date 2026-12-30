@@ -40,13 +40,17 @@ def initialize(length=LENGTH):
     return graph, params
 
 
-def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=False, rank=None):
+def train(
+    run, smoke, *, droid=False, extended=False, early=False, submit_evals=False, rank=None, seed=42
+):
     if jax.default_backend() != "gpu" or len(jax.devices()) != 1:
         raise RuntimeError(f"Expected one GPU, got {jax.devices()}")
     print(run, jax.devices(), flush=True)
     if droid and (INITIALIZATION != "pi0_fast_droid" or run.task == "all"):
         raise ValueError("Retention requires a single task and pi0_fast_droid")
     directory = Path("smoke" if smoke else "runs") / (("droid-" if droid else "") + run.name)
+    if seed != 42:
+        directory = directory.with_name(f"{directory.name}-s{seed}")
     snapshots = EARLY_STEPS if early else STEPS if extended else ()
     if rank is not None:
         if snapshots or submit_evals:
@@ -66,7 +70,7 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
         codec = Codec(stats_path=BASE / "assets/droid/norm_stats.json", length=droid_length)
     else:
         codec = Codec()
-    data = Demonstrations(run, codec, droid=droid)
+    data = Demonstrations(run, codec, droid=droid, seed=seed)
     steps = 3 if smoke else 3000 * len(run.tasks)
     if snapshots:
         steps = snapshots[-1]
@@ -76,7 +80,7 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
         seeds=data.seeds,
         steps=steps,
         batch=BATCH,
-        seed=42,
+        seed=seed,
     )
     if droid:
         manifest.update(protocol="droid", run=directory.name)
@@ -92,7 +96,7 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
     frozen = None
     if rank is not None:
         frozen = params
-        params = init_adapters(frozen.to_pure_dict(), rank, jax.random.key(42))
+        params = init_adapters(frozen.to_pure_dict(), rank, jax.random.key(seed))
         count = sum(x.size for x in jax.tree.leaves(params))
         manifest.update(lora_rank=rank, lora_alpha=rank, trainable=count)
         print("Trainable LoRA parameters", count, flush=True)
@@ -139,7 +143,7 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
     if not droid:
         evaluate(params, "before")
     opt = jax.jit(optim.init)(params)
-    rng = jax.random.key(42)
+    rng = jax.random.key(seed)
     start = time.monotonic()
     with ThreadPoolExecutor(1) as pool, (directory / "loss.jsonl").open("w") as metrics:
         batch = pool.submit(data.next_batch)
@@ -188,13 +192,25 @@ if __name__ == "__main__":
     )
     schedule.add_argument("--lora", type=int, choices=RANKS)
     parser.add_argument("--submit-evals", action="store_true")
+    parser.add_argument("--ablation", action="store_true")
+    parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+    if args.ablation:
+        from study import Run
+
+        if not args.retention or args.lora != 64:
+            parser.error("Ablations require --retention --lora 64")
+        variants = Path("work/droid-replay/variants.txt").read_text().splitlines()
+        run = Run(50, "open_microwave", variants[args.index])
+    else:
+        run = GRID[args.index]
     train(
-        GRID[args.index],
+        run,
         args.smoke,
         droid=args.retention,
         extended=args.extended,
         early=args.early,
         submit_evals=args.submit_evals,
         rank=args.lora,
+        seed=args.seed,
     )
