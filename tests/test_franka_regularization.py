@@ -67,3 +67,84 @@ def test_adapter_gradients_and_checkpoint(tmp_path):
         assert bool(jnp.any(w != r)) == (w.ndim > 1)
     with pytest.raises(ValueError):
         merge_adapters(base, factors, 16)
+
+
+def test_report_compares_each_variant_to_the_matching_step(tmp_path, monkeypatch):
+    import regularization_report as report
+
+    variants = list(report.variants())
+    assert len(variants) == len({v[-1] for v in variants}) == 46
+    assert sum(v[2] == "lora" for v in variants) == sum(v[2] == "soup" for v in variants) == 18
+    selected = [v for v in variants if v[1] in (0, 3000) and v[0] in ("untuned", "ocbench")]
+    monkeypatch.setattr(report, "variants", lambda: iter(selected))
+
+    def fake_task(root, run, task, *, expanded, mix):
+        assert expanded
+        if run.endswith("mix75") and task == "tabletop":
+            return None
+        if mix is not None:
+            assert run.endswith(f"mix{int(mix * 100)}")
+        count = 3 if run == "untuned" else 1 if run.endswith("long-step3000") else 2
+        return [
+            dict(
+                task=task,
+                seed=seed,
+                rig="left" if seed % 2 else "right",
+                completed=seed < count,
+                exhausted=seed == 0,
+                after_success=seed == 0,
+            )
+            for seed in range(4)
+        ]
+
+    monkeypatch.setattr(report, "read_task", fake_task)
+    monkeypatch.setattr(report, "check_training", lambda *args: None)
+    summary, trials = report.collect(tmp_path, partial=True)
+    pooled = [r for r in summary if r["task"] == "pooled"]
+    assert len(pooled) == len(selected) - 1
+    assert len(trials) == len(selected) * 12 - 4
+    assert not any(r["mix"] == 0.75 for r in pooled)
+    for r in pooled[2:]:
+        assert r["delta_vs_untuned"] == -0.25
+        assert r["delta_vs_full"] == 0.25
+        assert r["after_success"] == 2
+    with pytest.raises(ValueError, match="Missing batches"):
+        report.collect(tmp_path)
+
+
+def test_validate_allocation_of_regularization_batches(tmp_path):
+    import os
+    import subprocess
+
+    from regularization_report import LORA_STEPS, SOUP_STEPS, full_name, variants
+
+    script = Path(__file__).resolve().parents[1] / "examples/franka_fast/retention_regularized.sh"
+    stub = tmp_path / "examples/franka_fast"
+    stub.mkdir(parents=True)
+    (stub / "retention.sh").write_text('echo "$SLURM_ARRAY_TASK_ID $*"')
+    (stub / "retention_rgb.sh").write_text('echo "$*"')
+    expected = set()
+    for method, step, kind, mix, _, run in variants():
+        if kind not in ("soup", "lora"):
+            continue
+        parent = full_name(method, step) if mix else run
+        folder = tmp_path / "runs" / parent
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "complete").touch()
+        args = f"--run {parent}" + (f" --mix {mix}" if mix else "")
+        for task, start in (("3", 10000), ("filament bowl", 13000), ("filament tabletop", 14000)):
+            for first in range(start, start + 100, 20):
+                expected.add(f"{task} --start {first} {args}")
+    actual = {
+        subprocess.check_output(
+            ["bash", script, kind, str(step)],
+            cwd=tmp_path,
+            env=dict(os.environ, SLURM_ARRAY_TASK_ID=str(index)),
+            text=True,
+        ).strip()
+        for kind, steps in (("soup", SOUP_STEPS), ("lora", LORA_STEPS))
+        for step in steps
+        for index in range(135)
+    }
+    assert len(expected) == 540
+    assert actual == expected

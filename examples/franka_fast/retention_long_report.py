@@ -21,7 +21,7 @@ TITLES = {
 LABELS = {"ocbench": "OCBench", "datafarm": "DATAFARM", "tamp": "TAMP"}
 
 
-def read_task(root, run, task, *, expanded=False):
+def read_task(root, run, task, *, expanded=False, mix=None):
     """Keep the same 20-scene inference batches and seed-to-rig assignments as the pilot."""
     start, original = TASKS[task]
     n = 100 if expanded else original
@@ -52,6 +52,7 @@ def read_task(root, run, task, *, expanded=False):
         for r in shard:
             if (
                 r["checkpoint"] != checkpoint
+                or r.get("mix") != mix
                 or r["renderer"] != ("classic" if source else "filament")
                 or r["resolution"] != ([320, 180] if source else [1280, 720])
                 or r["hybrid"]
