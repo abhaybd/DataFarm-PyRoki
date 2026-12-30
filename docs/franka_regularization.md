@@ -21,6 +21,9 @@ full fine-tune. These measurements test simulated transfer to two
 pick-and-place tasks. They cannot establish alignment with human behavior
 more broadly.
 
+For the effect of individual OCBench demonstration heuristics, see the
+[rank-64 ablations](franka_ablation.md).
+
 ## Mixing untuned DROID with the 1,000-step checkpoint
 
 **The 50/50 mix improved both observed rates for all three generators.**

@@ -1,0 +1,2737 @@
+variant,seed,passed_50hz,passed_both,physical,seconds,waits,failure_50hz,failure_15hz,index,changed
+intact,0,True,False,True,11.38,0,,joint tracking,,
+flip,0,True,False,True,11.38,0,,joint tracking,,
+yaw,0,True,False,True,11.4,0,,joint tracking,,
+tilt,0,True,False,True,11.38,0,,joint tracking,,
+drift,0,True,False,True,11.34,0,,joint tracking,,
+offset,0,True,False,True,11.38,0,,joint tracking,,
+depth,0,True,False,True,11.36,0,,joint tracking,,
+spacing,0,True,False,True,11.38,0,,joint tracking,,
+noise,0,True,False,True,11.38,0,,joint tracking,,
+arc,0,True,False,True,11.38,0,,joint tracking,,
+jitter,0,True,False,True,11.28,0,,joint tracking,,
+release,0,True,False,True,11.54,0,,joint tracking,,
+linear,0,True,False,True,11.38,0,,joint tracking,,
+ease,0,True,True,True,11.38,0,,,,
+stops,0,True,False,True,11.38,0,,joint tracking,,
+gate,0,True,False,True,11.38,0,,joint tracking,,
+speed,0,True,False,True,10.58,0,,joint tracking,,
+rotation,0,False,False,True,10.54,0,joint tracking,joint tracking,,
+return,0,True,True,True,10.54,0,,,,
+intact,1,True,True,True,11.52,0,,,0,False
+flip,1,True,True,True,11.52,0,,,0,False
+yaw,1,True,True,True,11.64,0,,,0,True
+tilt,1,True,True,True,11.5,0,,,0,True
+drift,1,True,True,True,11.5,0,,,0,True
+offset,1,True,True,True,11.42,0,,,0,True
+depth,1,True,True,True,11.56,0,,,0,True
+spacing,1,True,True,True,11.52,0,,,0,True
+noise,1,True,True,True,11.52,0,,,0,True
+arc,1,True,True,True,11.52,0,,,0,True
+jitter,1,True,True,True,11.44,0,,,0,True
+release,1,True,True,True,11.44,0,,,0,True
+linear,1,True,True,True,11.52,0,,,0,True
+ease,1,True,True,True,11.52,0,,,0,True
+stops,1,True,True,True,11.52,0,,,0,True
+gate,1,True,True,True,11.52,0,,,0,True
+speed,1,True,True,True,10.56,0,,,0,True
+rotation,1,False,False,True,10.86,0,joint tracking,joint tracking,0,True
+return,1,True,True,True,10.86,0,,,0,True
+intact,2,True,False,True,11.46,0,,joint tracking,,
+flip,2,True,False,True,11.46,0,,joint tracking,,
+yaw,2,True,False,True,11.36,0,,joint tracking,,
+tilt,2,True,False,True,11.46,0,,joint tracking,,
+drift,2,True,False,True,11.46,0,,joint tracking,,
+offset,2,True,False,True,11.4,0,,joint tracking,,
+depth,2,True,False,True,11.38,0,,joint tracking,,
+spacing,2,True,False,True,11.46,0,,joint tracking,,
+noise,2,True,False,True,11.46,0,,joint tracking,,
+arc,2,True,False,True,11.46,0,,joint tracking,,
+jitter,2,True,False,True,11.56,0,,joint tracking,,
+release,2,True,False,True,11.44,0,,joint tracking,,
+linear,2,True,False,True,11.46,0,,joint tracking,,
+ease,2,True,True,True,11.46,0,,,,
+stops,2,True,False,True,11.46,0,,joint tracking,,
+gate,2,True,False,True,11.46,0,,joint tracking,,
+speed,2,True,False,True,10.74,0,,joint tracking,,
+rotation,2,False,False,True,10.58,0,joint tracking,joint tracking,,
+return,2,True,False,True,10.56,0,,joint tracking,,
+intact,3,True,True,True,11.3,0,,,1,False
+flip,3,True,True,True,11.3,0,,,1,False
+yaw,3,True,True,True,11.44,0,,,1,True
+tilt,3,True,True,True,11.32,0,,,1,True
+drift,3,True,True,True,11.32,0,,,1,True
+offset,3,True,True,True,11.32,0,,,1,True
+depth,3,True,True,True,11.4,0,,,1,True
+spacing,3,True,True,True,11.3,0,,,1,True
+noise,3,True,False,True,11.3,0,,joint tracking,1,True
+arc,3,True,False,True,11.3,0,,joint tracking,1,True
+jitter,3,True,False,True,11.16,0,,joint tracking,1,True
+release,3,True,True,True,11.4,0,,,1,True
+linear,3,True,True,True,11.3,0,,,1,True
+ease,3,True,True,True,11.3,0,,,1,True
+stops,3,True,True,True,11.3,0,,,1,True
+gate,3,True,True,True,11.3,0,,,1,True
+speed,3,True,False,True,10.48,0,,joint tracking,1,True
+rotation,3,False,False,True,10.66,0,joint tracking,joint tracking,1,True
+return,3,True,True,True,10.66,0,,,1,True
+intact,4,True,True,True,11.44,0,,,2,False
+flip,4,True,True,True,11.44,0,,,2,False
+yaw,4,True,True,True,11.46,0,,,2,True
+tilt,4,True,True,True,11.44,0,,,2,True
+drift,4,True,True,True,11.4,0,,,2,True
+offset,4,True,True,True,11.38,0,,,2,True
+depth,4,True,True,True,11.48,0,,,2,True
+spacing,4,True,True,True,11.44,0,,,2,True
+noise,4,True,True,True,11.44,0,,,2,True
+arc,4,True,True,True,11.44,0,,,2,True
+jitter,4,True,False,True,11.4,0,,joint tracking,2,True
+release,4,True,True,True,11.48,0,,,2,True
+linear,4,True,True,True,11.44,0,,,2,True
+ease,4,True,True,True,11.44,0,,,2,True
+stops,4,True,True,True,11.44,0,,,2,True
+gate,4,True,True,True,11.44,0,,,2,True
+speed,4,True,True,True,10.62,0,,,2,True
+rotation,4,False,False,True,10.64,0,joint tracking,joint tracking,2,True
+return,4,True,True,True,10.64,0,,,2,True
+intact,5,True,True,True,11.46,0,,,3,False
+flip,5,True,True,True,11.46,0,,,3,False
+yaw,5,True,True,True,11.42,0,,,3,True
+tilt,5,True,True,True,11.5,0,,,3,True
+drift,5,True,True,True,11.44,0,,,3,True
+offset,5,True,True,True,11.36,0,,,3,True
+depth,5,True,True,True,11.38,0,,,3,True
+spacing,5,True,True,True,11.46,0,,,3,True
+noise,5,True,True,True,11.46,0,,,3,True
+arc,5,True,True,True,11.46,0,,,3,True
+jitter,5,True,True,True,11.5,0,,,3,True
+release,5,True,True,True,11.52,0,,,3,True
+linear,5,True,True,True,11.46,0,,,3,True
+ease,5,True,True,True,11.46,0,,,3,True
+stops,5,True,True,True,11.46,0,,,3,True
+gate,5,True,True,True,11.46,0,,,3,True
+speed,5,True,False,True,10.54,0,,joint tracking,3,True
+rotation,5,False,False,True,10.62,0,joint tracking,joint tracking,3,True
+return,5,True,True,True,10.62,0,,,3,True
+intact,6,True,False,True,11.58,0,,joint tracking,,
+flip,6,True,False,True,11.58,0,,joint tracking,,
+yaw,6,True,False,True,11.48,0,,joint tracking,,
+tilt,6,True,False,True,11.54,0,,joint tracking,,
+drift,6,True,False,True,11.56,0,,joint tracking,,
+offset,6,True,False,True,11.5,0,,joint tracking,,
+depth,6,True,False,True,11.6,0,,joint tracking,,
+spacing,6,True,False,True,11.58,0,,joint tracking,,
+noise,6,True,False,True,11.58,0,,joint tracking,,
+arc,6,True,False,True,11.58,0,,joint tracking,,
+jitter,6,True,False,True,11.64,0,,joint tracking,,
+release,6,True,False,True,11.54,0,,joint tracking,,
+linear,6,True,False,True,11.58,0,,joint tracking,,
+ease,6,True,True,True,11.58,0,,,,
+stops,6,True,False,True,11.58,0,,joint tracking,,
+gate,6,True,False,True,11.58,0,,joint tracking,,
+speed,6,True,False,True,10.8,0,,joint tracking,,
+rotation,6,False,False,True,10.7,0,joint tracking,joint tracking,,
+return,6,True,False,True,10.7,0,,joint tracking,,
+intact,7,True,True,True,11.34,0,,,4,False
+flip,7,True,True,True,11.34,0,,,4,False
+yaw,7,True,True,True,11.24,0,,,4,True
+tilt,7,True,True,True,11.34,0,,,4,True
+drift,7,True,True,True,11.32,0,,,4,True
+offset,7,True,False,True,11.34,0,,joint tracking,4,True
+depth,7,True,True,True,11.34,0,,,4,True
+spacing,7,True,True,True,11.34,0,,,4,True
+noise,7,True,True,True,11.34,0,,,4,True
+arc,7,True,True,True,11.34,0,,,4,True
+jitter,7,True,True,True,11.42,0,,,4,True
+release,7,True,True,True,11.5,0,,,4,True
+linear,7,True,True,True,11.34,0,,,4,True
+ease,7,True,True,True,11.34,0,,,4,True
+stops,7,True,True,True,11.34,0,,,4,True
+gate,7,True,True,True,11.34,0,,,4,True
+speed,7,True,True,True,10.54,0,,,4,True
+rotation,7,False,False,True,10.44,0,joint tracking,joint tracking,4,True
+return,7,True,True,True,10.44,0,,,4,True
+intact,8,True,False,True,11.24,0,,joint tracking,,
+flip,8,True,False,True,11.24,0,,joint tracking,,
+yaw,8,True,False,True,11.22,0,,joint tracking,,
+tilt,8,True,False,True,11.24,0,,joint tracking,,
+drift,8,True,False,True,11.16,0,,joint tracking,,
+offset,8,True,False,True,11.2,0,,joint tracking,,
+depth,8,True,False,True,11.16,0,,joint tracking,,
+spacing,8,True,False,True,11.24,0,,joint tracking,,
+noise,8,True,False,True,11.24,0,,joint tracking,,
+arc,8,True,False,True,11.24,0,,joint tracking,,
+jitter,8,True,False,True,11.22,0,,joint tracking,,
+release,8,True,False,True,11.42,0,,joint tracking,,
+linear,8,True,False,True,11.24,0,,joint tracking,,
+ease,8,True,True,True,11.24,0,,,,
+stops,8,True,False,True,11.24,0,,joint tracking,,
+gate,8,True,False,True,11.24,0,,joint tracking,,
+speed,8,True,False,True,10.56,0,,joint tracking,,
+rotation,8,False,False,True,10.38,0,joint tracking,joint tracking,,
+return,8,True,True,True,10.38,0,,,,
+intact,9,True,True,True,11.14,0,,,5,False
+flip,9,True,True,True,11.14,0,,,5,False
+yaw,9,True,True,True,11.2,0,,,5,True
+tilt,9,True,True,True,11.12,0,,,5,True
+drift,9,True,True,True,11.18,0,,,5,True
+offset,9,True,False,True,11.06,0,,joint tracking,5,True
+depth,9,True,True,True,11.26,0,,,5,True
+spacing,9,True,True,True,11.14,0,,,5,True
+noise,9,True,True,True,11.14,0,,,5,True
+arc,9,True,True,True,11.14,0,,,5,True
+jitter,9,True,True,True,11.28,0,,,5,True
+release,9,True,True,True,11.06,0,,,5,True
+linear,9,True,True,True,11.14,0,,,5,True
+ease,9,True,True,True,11.14,0,,,5,True
+stops,9,True,True,True,11.14,0,,,5,True
+gate,9,True,True,True,11.14,0,,,5,True
+speed,9,True,True,True,10.48,0,,,5,True
+rotation,9,False,False,True,10.46,0,joint tracking,joint tracking,5,True
+return,9,True,True,True,10.46,0,,,5,True
+intact,10,True,True,True,11.18,0,,,6,False
+flip,10,True,True,True,11.18,0,,,6,False
+yaw,10,True,True,True,11.24,0,,,6,True
+tilt,10,True,True,True,11.16,0,,,6,True
+drift,10,True,True,True,11.22,0,,,6,True
+offset,10,True,True,True,11.12,0,,,6,True
+depth,10,True,True,True,11.36,0,,,6,True
+spacing,10,True,True,True,11.18,0,,,6,True
+noise,10,True,True,True,11.18,0,,,6,True
+arc,10,True,True,True,11.18,0,,,6,True
+jitter,10,True,True,True,11.22,0,,,6,True
+release,10,True,True,True,11.32,0,,,6,True
+linear,10,True,True,True,11.18,0,,,6,True
+ease,10,True,True,True,11.18,0,,,6,True
+stops,10,True,True,True,11.18,0,,,6,True
+gate,10,True,True,True,11.18,0,,,6,True
+speed,10,True,True,True,10.3,0,,,6,True
+rotation,10,False,False,True,10.5,0,joint tracking,joint tracking,6,True
+return,10,True,True,True,10.5,0,,,6,True
+intact,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+flip,11,True,True,True,11.02,0,,,,
+yaw,11,True,True,True,17.14,0,,,,
+tilt,11,False,False,True,17.14,0,joint tracking,joint tracking,,
+drift,11,False,False,True,17.1,0,joint tracking,joint tracking,,
+offset,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+depth,11,False,False,True,17.18,0,joint tracking,joint tracking,,
+spacing,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+noise,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+arc,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+jitter,11,False,False,True,17.12,0,joint tracking,joint tracking,,
+release,11,False,False,True,17.32,0,joint tracking,joint tracking,,
+linear,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+ease,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+stops,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+gate,11,False,False,True,17.16,0,joint tracking,joint tracking,,
+speed,11,False,False,True,16.72,0,joint tracking,joint tracking,,
+rotation,11,False,False,True,10.44,0,joint tracking,joint tracking,,
+return,11,False,False,True,14.32,0,joint tracking,joint tracking,,
+intact,12,True,False,True,11.18,0,,joint tracking,,
+flip,12,True,False,True,11.18,0,,joint tracking,,
+yaw,12,True,False,True,11.18,0,,joint tracking,,
+tilt,12,True,False,True,11.16,0,,joint tracking,,
+drift,12,True,False,True,11.16,0,,joint tracking,,
+offset,12,True,False,True,10.94,0,,joint tracking,,
+depth,12,True,False,True,11.24,0,,joint tracking,,
+spacing,12,True,False,True,11.18,0,,joint tracking,,
+noise,12,True,False,True,11.18,0,,joint tracking,,
+arc,12,True,False,True,11.18,0,,joint tracking,,
+jitter,12,True,False,True,11.3,0,,joint tracking,,
+release,12,True,False,True,11.12,0,,joint tracking,,
+linear,12,True,False,True,11.18,0,,joint tracking,,
+ease,12,True,True,True,11.18,0,,,,
+stops,12,True,False,True,11.18,0,,joint tracking,,
+gate,12,True,False,True,11.18,0,,joint tracking,,
+speed,12,True,False,True,10.68,0,,joint tracking,,
+rotation,12,False,False,True,10.66,0,joint tracking,joint tracking,,
+return,12,True,True,True,10.36,0,,,,
+intact,13,True,True,True,11.38,0,,,7,False
+flip,13,True,True,True,11.38,0,,,7,False
+yaw,13,True,True,True,11.36,0,,,7,True
+tilt,13,True,True,True,11.38,0,,,7,True
+drift,13,True,True,True,11.4,0,,,7,True
+offset,13,True,True,True,11.32,0,,,7,True
+depth,13,True,True,True,11.4,0,,,7,True
+spacing,13,True,True,True,11.38,0,,,7,True
+noise,13,True,True,True,11.38,0,,,7,True
+arc,13,True,True,True,11.38,0,,,7,True
+jitter,13,True,True,True,11.38,0,,,7,True
+release,13,True,True,True,11.48,0,,,7,True
+linear,13,True,True,True,11.38,0,,,7,True
+ease,13,True,True,True,11.38,0,,,7,True
+stops,13,True,True,True,11.38,0,,,7,True
+gate,13,True,True,True,11.38,0,,,7,True
+speed,13,True,True,True,10.56,0,,,7,True
+rotation,13,False,False,True,10.62,0,joint tracking,joint tracking,7,True
+return,13,True,True,True,10.62,0,,,7,True
+intact,14,True,False,True,11.4,0,,joint tracking,,
+flip,14,True,False,True,11.4,0,,joint tracking,,
+yaw,14,True,False,True,11.5,0,,joint tracking,,
+tilt,14,True,False,True,11.42,0,,joint tracking,,
+drift,14,True,False,True,11.5,0,,joint tracking,,
+offset,14,True,False,True,11.36,0,,joint tracking,,
+depth,14,True,False,True,11.28,0,,joint tracking,,
+spacing,14,True,False,True,11.4,0,,joint tracking,,
+noise,14,True,False,True,11.4,0,,joint tracking,,
+arc,14,True,False,True,11.4,0,,joint tracking,,
+jitter,14,True,False,True,11.5,0,,joint tracking,,
+release,14,True,False,True,11.42,0,,joint tracking,,
+linear,14,True,False,True,11.4,0,,joint tracking,,
+ease,14,True,True,True,11.4,0,,,,
+stops,14,True,False,True,11.4,0,,joint tracking,,
+gate,14,True,False,True,11.4,0,,joint tracking,,
+speed,14,True,False,True,10.38,0,,joint tracking,,
+rotation,14,False,False,True,10.78,0,joint tracking,joint tracking,,
+return,14,True,False,True,10.78,0,,joint tracking,,
+intact,15,True,False,True,10.98,0,,joint tracking,,
+flip,15,True,False,True,10.98,0,,joint tracking,,
+yaw,15,True,False,True,11.12,0,,joint tracking,,
+tilt,15,True,False,True,10.98,0,,joint tracking,,
+drift,15,True,False,True,11.0,0,,joint tracking,,
+offset,15,True,False,True,10.88,0,,joint tracking,,
+depth,15,True,False,True,11.02,0,,joint tracking,,
+spacing,15,True,False,True,10.98,0,,joint tracking,,
+noise,15,True,False,True,10.98,0,,joint tracking,,
+arc,15,True,False,True,10.98,0,,joint tracking,,
+jitter,15,True,False,True,11.12,0,,joint tracking,,
+release,15,True,False,True,11.06,0,,joint tracking,,
+linear,15,True,False,True,10.98,0,,joint tracking,,
+ease,15,True,True,True,10.98,0,,,,
+stops,15,True,False,True,10.98,0,,joint tracking,,
+gate,15,True,False,True,10.98,0,,joint tracking,,
+speed,15,True,False,True,10.46,0,,joint tracking,,
+rotation,15,False,False,True,10.36,0,joint tracking,joint tracking,,
+return,15,True,True,True,10.36,0,,,,
+intact,16,True,True,True,11.44,0,,,8,False
+flip,16,True,True,True,11.44,0,,,8,False
+yaw,16,True,True,True,11.56,0,,,8,True
+tilt,16,True,True,True,11.4,0,,,8,True
+drift,16,True,True,True,11.44,0,,,8,True
+offset,16,True,True,True,11.24,0,,,8,True
+depth,16,True,True,True,11.44,0,,,8,True
+spacing,16,True,True,True,11.44,0,,,8,True
+noise,16,True,True,True,11.44,0,,,8,True
+arc,16,True,True,True,11.44,0,,,8,True
+jitter,16,True,True,True,11.36,0,,,8,True
+release,16,True,True,True,11.6,0,,,8,True
+linear,16,True,True,True,11.44,0,,,8,True
+ease,16,True,True,True,11.44,0,,,8,True
+stops,16,True,True,True,11.44,0,,,8,True
+gate,16,True,True,True,11.44,0,,,8,True
+speed,16,True,True,True,10.34,0,,,8,True
+rotation,16,False,False,True,10.8,0,joint tracking,joint tracking,8,True
+return,16,True,True,True,10.8,0,,,8,True
+intact,17,True,False,True,11.18,0,,joint tracking,,
+flip,17,True,False,True,11.18,0,,joint tracking,,
+yaw,17,True,False,True,11.26,0,,joint tracking,,
+tilt,17,True,False,True,11.18,0,,joint tracking,,
+drift,17,True,False,True,11.12,0,,joint tracking,,
+offset,17,True,True,True,11.12,0,,,,
+depth,17,True,False,True,11.22,0,,joint tracking,,
+spacing,17,True,False,True,11.18,0,,joint tracking,,
+noise,17,True,False,True,11.18,0,,joint tracking,,
+arc,17,True,False,True,11.18,0,,joint tracking,,
+jitter,17,True,False,True,11.18,0,,joint tracking,,
+release,17,True,False,True,11.18,0,,joint tracking,,
+linear,17,True,True,True,11.18,0,,,,
+ease,17,True,True,True,11.18,0,,,,
+stops,17,True,False,True,11.18,0,,joint tracking,,
+gate,17,True,False,True,11.18,0,,joint tracking,,
+speed,17,True,True,True,10.64,0,,,,
+rotation,17,False,False,True,10.42,0,joint tracking,joint tracking,,
+return,17,True,True,True,10.42,0,,,,
+intact,18,True,False,True,11.26,0,,joint tracking,,
+flip,18,True,False,True,11.26,0,,joint tracking,,
+yaw,18,True,False,True,11.28,0,,joint tracking,,
+tilt,18,True,False,True,11.26,0,,joint tracking,,
+drift,18,True,False,True,11.2,0,,joint tracking,,
+offset,18,True,False,True,11.28,0,,joint tracking,,
+depth,18,True,False,True,11.42,0,,joint tracking,,
+spacing,18,True,False,True,11.26,0,,joint tracking,,
+noise,18,True,False,True,11.26,0,,joint tracking,,
+arc,18,True,False,True,11.26,0,,joint tracking,,
+jitter,18,True,True,True,11.2,0,,,,
+release,18,True,False,True,11.14,0,,joint tracking,,
+linear,18,True,False,True,11.26,0,,joint tracking,,
+ease,18,True,True,True,11.26,0,,,,
+stops,18,True,False,True,11.26,0,,joint tracking,,
+gate,18,True,False,True,11.26,0,,joint tracking,,
+speed,18,True,False,True,10.62,0,,joint tracking,,
+rotation,18,False,False,True,10.46,0,joint tracking,joint tracking,,
+return,18,True,True,True,10.46,0,,,,
+intact,19,True,True,True,16.72,0,,,9,False
+flip,19,True,False,True,11.28,0,,joint tracking,9,True
+yaw,19,True,False,True,16.92,0,,joint tracking,9,True
+tilt,19,True,True,True,16.7,0,,,9,True
+drift,19,True,True,True,16.72,0,,,9,True
+offset,19,True,True,True,16.7,0,,,9,True
+depth,19,True,True,True,16.78,0,,,9,True
+spacing,19,True,True,True,16.72,0,,,9,True
+noise,19,True,True,True,16.72,0,,,9,True
+arc,19,True,True,True,16.72,0,,,9,True
+jitter,19,True,True,True,16.92,0,,,9,True
+release,19,True,True,True,16.82,0,,,9,True
+linear,19,True,True,True,16.72,0,,,9,True
+ease,19,True,True,True,16.72,0,,,9,True
+stops,19,True,True,True,16.72,0,,,9,True
+gate,19,True,True,True,16.72,0,,,9,True
+speed,19,True,True,True,16.54,0,,,9,True
+rotation,19,False,False,True,10.36,0,joint tracking,joint tracking,9,True
+return,19,True,True,True,14.16,0,,,9,True
+intact,20,True,True,True,11.76,0,,,10,False
+flip,20,True,True,True,11.76,0,,,10,False
+yaw,20,True,True,True,11.74,0,,,10,True
+tilt,20,True,True,True,11.76,0,,,10,True
+drift,20,True,True,True,11.7,0,,,10,True
+offset,20,True,True,True,11.7,0,,,10,True
+depth,20,True,True,True,11.76,0,,,10,True
+spacing,20,True,True,True,11.76,0,,,10,True
+noise,20,True,True,True,11.76,0,,,10,True
+arc,20,True,True,True,11.76,0,,,10,True
+jitter,20,True,False,True,11.56,0,,joint tracking,10,True
+release,20,True,True,True,11.6,0,,,10,True
+linear,20,True,True,True,11.76,0,,,10,True
+ease,20,True,True,True,11.76,0,,,10,True
+stops,20,True,True,True,11.76,0,,,10,True
+gate,20,True,True,True,11.76,0,,,10,True
+speed,20,True,True,True,10.9,0,,,10,True
+rotation,20,False,False,True,10.92,0,joint tracking,joint tracking,10,True
+return,20,True,True,True,10.92,0,,,10,True
+intact,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+flip,21,True,False,True,11.12,0,,joint tracking,,
+yaw,21,False,False,True,17.32,0,joint tracking,joint tracking,,
+tilt,21,False,False,False,17.34,0,joint tracking,,,
+drift,21,False,False,True,17.32,0,joint tracking,joint tracking,,
+offset,21,False,False,True,17.3,0,joint tracking,joint tracking,,
+depth,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+spacing,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+noise,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+arc,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+jitter,21,False,False,True,17.2,0,joint tracking,joint tracking,,
+release,21,False,False,True,17.52,0,joint tracking,joint tracking,,
+linear,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+ease,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+stops,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+gate,21,False,False,True,17.34,0,joint tracking,joint tracking,,
+speed,21,False,False,True,16.7,0,joint tracking,joint tracking,,
+rotation,21,False,False,True,10.52,0,joint tracking,joint tracking,,
+return,21,False,False,True,14.6,0,joint tracking,joint tracking,,
+intact,22,True,False,True,11.12,0,,joint tracking,,
+flip,22,True,False,True,11.12,0,,joint tracking,,
+yaw,22,True,False,True,11.22,0,,joint tracking,,
+tilt,22,True,False,True,11.12,0,,joint tracking,,
+drift,22,True,False,True,11.1,0,,joint tracking,,
+offset,22,True,False,True,11.06,0,,joint tracking,,
+depth,22,True,False,True,11.28,0,,joint tracking,,
+spacing,22,True,False,True,11.12,0,,joint tracking,,
+noise,22,True,False,True,11.12,0,,joint tracking,,
+arc,22,True,False,True,11.12,0,,joint tracking,,
+jitter,22,True,False,True,11.3,0,,joint tracking,,
+release,22,True,False,True,11.14,0,,joint tracking,,
+linear,22,True,False,True,11.12,0,,joint tracking,,
+ease,22,True,True,True,11.12,0,,,,
+stops,22,True,False,True,11.12,0,,joint tracking,,
+gate,22,True,False,True,11.12,0,,joint tracking,,
+speed,22,True,False,True,10.44,0,,joint tracking,,
+rotation,22,False,False,True,10.4,0,joint tracking,joint tracking,,
+return,22,True,True,True,10.4,0,,,,
+intact,23,True,True,True,11.48,0,,,11,False
+flip,23,True,True,True,11.48,0,,,11,False
+yaw,23,True,True,True,11.4,0,,,11,True
+tilt,23,True,True,True,11.46,0,,,11,True
+drift,23,True,True,True,11.48,0,,,11,True
+offset,23,True,False,True,11.46,0,,joint tracking,11,True
+depth,23,True,True,True,11.62,0,,,11,True
+spacing,23,True,True,True,11.48,0,,,11,True
+noise,23,True,True,True,11.48,0,,,11,True
+arc,23,True,True,True,11.48,0,,,11,True
+jitter,23,True,True,True,11.4,0,,,11,True
+release,23,True,True,True,11.48,0,,,11,True
+linear,23,True,True,True,11.48,0,,,11,True
+ease,23,True,True,True,11.48,0,,,11,True
+stops,23,True,True,True,11.48,0,,,11,True
+gate,23,True,True,True,11.48,0,,,11,True
+speed,23,True,True,True,10.76,0,,,11,True
+rotation,23,False,False,True,10.62,0,joint tracking,joint tracking,11,True
+return,23,True,True,True,10.62,0,,,11,True
+intact,24,True,False,True,11.42,0,,joint tracking,,
+flip,24,True,False,True,11.42,0,,joint tracking,,
+yaw,24,True,False,True,11.5,0,,joint tracking,,
+tilt,24,True,False,True,11.42,0,,joint tracking,,
+drift,24,True,False,True,11.32,0,,joint tracking,,
+offset,24,True,False,True,11.32,0,,joint tracking,,
+depth,24,True,False,True,11.28,0,,joint tracking,,
+spacing,24,True,False,True,11.42,0,,joint tracking,,
+noise,24,True,False,True,11.42,0,,joint tracking,,
+arc,24,True,False,True,11.42,0,,joint tracking,,
+jitter,24,True,False,True,11.36,0,,joint tracking,,
+release,24,True,False,True,11.54,0,,joint tracking,,
+linear,24,True,False,True,11.42,0,,joint tracking,,
+ease,24,True,True,True,11.42,0,,,,
+stops,24,True,False,True,11.42,0,,joint tracking,,
+gate,24,True,False,True,11.42,0,,joint tracking,,
+speed,24,True,False,True,10.46,0,,joint tracking,,
+rotation,24,False,False,True,10.64,0,joint tracking,joint tracking,,
+return,24,True,True,True,10.64,0,,,,
+intact,25,True,False,True,11.66,0,,joint tracking,,
+flip,25,True,False,True,11.66,0,,joint tracking,,
+yaw,25,True,False,True,11.74,0,,joint tracking,,
+tilt,25,True,False,True,11.66,0,,joint tracking,,
+drift,25,True,False,True,11.58,0,,joint tracking,,
+offset,25,True,False,True,11.6,0,,joint tracking,,
+depth,25,True,False,True,11.72,0,,joint tracking,,
+spacing,25,True,False,True,11.66,0,,joint tracking,,
+noise,25,True,False,True,11.66,0,,joint tracking,,
+arc,25,True,False,True,11.66,0,,joint tracking,,
+jitter,25,True,False,True,11.68,0,,joint tracking,,
+release,25,True,False,True,11.5,0,,joint tracking,,
+linear,25,True,False,True,11.66,0,,joint tracking,,
+ease,25,True,True,True,11.66,0,,,,
+stops,25,True,False,True,11.66,0,,joint tracking,,
+gate,25,True,False,True,11.66,0,,joint tracking,,
+speed,25,True,False,True,10.86,0,,joint tracking,,
+rotation,25,False,False,True,10.88,0,joint tracking,joint tracking,,
+return,25,True,True,True,10.88,0,,,,
+intact,26,True,True,True,11.54,0,,,12,False
+flip,26,True,True,True,11.54,0,,,12,False
+yaw,26,True,True,True,11.48,0,,,12,True
+tilt,26,True,True,True,11.5,0,,,12,True
+drift,26,True,True,True,11.5,0,,,12,True
+offset,26,True,True,True,11.52,0,,,12,True
+depth,26,True,True,True,11.64,0,,,12,True
+spacing,26,True,True,True,11.54,0,,,12,True
+noise,26,True,True,True,11.54,0,,,12,True
+arc,26,True,True,True,11.54,0,,,12,True
+jitter,26,True,True,True,11.38,0,,,12,True
+release,26,True,True,True,11.48,0,,,12,True
+linear,26,True,True,True,11.54,0,,,12,True
+ease,26,True,True,True,11.54,0,,,12,True
+stops,26,True,True,True,11.54,0,,,12,True
+gate,26,True,True,True,11.54,0,,,12,True
+speed,26,True,True,True,10.74,0,,,12,True
+rotation,26,False,False,True,10.68,0,joint tracking,joint tracking,12,True
+return,26,True,True,True,10.68,0,,,12,True
+intact,27,True,True,True,11.72,0,,,13,False
+flip,27,True,True,True,11.72,0,,,13,False
+yaw,27,True,True,True,11.7,0,,,13,True
+tilt,27,True,False,True,11.7,0,,joint tracking,13,True
+drift,27,True,False,True,11.7,0,,joint tracking,13,True
+offset,27,True,True,True,11.66,0,,,13,True
+depth,27,True,True,True,11.56,0,,,13,True
+spacing,27,True,True,True,11.72,0,,,13,True
+noise,27,True,True,True,11.72,0,,,13,True
+arc,27,True,True,True,11.72,0,,,13,True
+jitter,27,True,True,True,11.76,0,,,13,True
+release,27,True,True,True,11.72,0,,,13,True
+linear,27,True,True,True,11.72,0,,,13,True
+ease,27,True,True,True,11.72,0,,,13,True
+stops,27,True,True,True,11.72,0,,,13,True
+gate,27,True,True,True,11.72,0,,,13,True
+speed,27,True,True,True,10.62,0,,,13,True
+rotation,27,False,False,True,10.92,0,joint tracking,joint tracking,13,True
+return,27,True,True,True,10.92,0,,,13,True
+intact,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+flip,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+yaw,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+tilt,28,True,False,True,11.44,0,,joint tracking,,
+drift,28,False,False,True,11.4,0,joint tracking,joint tracking,,
+offset,28,False,False,True,11.4,0,joint tracking,joint tracking,,
+depth,28,False,False,True,11.44,0,joint tracking,joint tracking,,
+spacing,28,True,False,True,11.42,0,,joint tracking,,
+noise,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+arc,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+jitter,28,False,False,True,11.36,0,joint tracking,joint tracking,,
+release,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+linear,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+ease,28,True,False,True,11.42,0,,joint tracking,,
+stops,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+gate,28,False,False,True,11.42,0,joint tracking,joint tracking,,
+speed,28,False,False,True,10.68,0,joint tracking,joint tracking,,
+rotation,28,False,False,True,10.58,0,joint tracking,joint tracking,,
+return,28,False,False,True,10.58,0,joint tracking,joint tracking,,
+intact,29,True,False,True,11.14,0,,joint tracking,,
+flip,29,True,False,True,11.14,0,,joint tracking,,
+yaw,29,True,False,True,11.22,0,,joint tracking,,
+tilt,29,True,True,True,11.1,0,,,,
+drift,29,True,False,True,11.16,0,,joint tracking,,
+offset,29,True,False,True,11.06,0,,joint tracking,,
+depth,29,True,False,True,11.04,0,,joint tracking,,
+spacing,29,True,True,True,11.14,0,,,,
+noise,29,True,False,True,11.14,0,,joint tracking,,
+arc,29,True,False,True,11.14,0,,joint tracking,,
+jitter,29,True,False,True,11.08,0,,joint tracking,,
+release,29,True,False,True,11.3,0,,joint tracking,,
+linear,29,True,False,True,11.14,0,,joint tracking,,
+ease,29,True,True,True,11.14,0,,,,
+stops,29,True,False,True,11.14,0,,joint tracking,,
+gate,29,True,False,True,11.14,0,,joint tracking,,
+speed,29,False,False,True,10.3,0,joint tracking,joint tracking,,
+rotation,29,False,False,True,10.46,0,joint tracking,joint tracking,,
+return,29,True,False,True,10.46,0,,joint tracking,,
+intact,30,True,True,True,11.36,0,,,14,False
+flip,30,True,True,True,11.36,0,,,14,False
+yaw,30,True,True,True,11.32,0,,,14,True
+tilt,30,True,True,True,11.36,0,,,14,True
+drift,30,True,True,True,11.42,0,,,14,True
+offset,30,True,True,True,11.28,0,,,14,True
+depth,30,True,True,True,11.3,0,,,14,True
+spacing,30,True,True,True,11.36,0,,,14,True
+noise,30,True,True,True,11.36,0,,,14,True
+arc,30,True,True,True,11.36,0,,,14,True
+jitter,30,True,True,True,11.52,0,,,14,True
+release,30,True,True,True,11.44,0,,,14,True
+linear,30,True,True,True,11.36,0,,,14,True
+ease,30,True,True,True,11.36,0,,,14,True
+stops,30,True,True,True,11.36,0,,,14,True
+gate,30,True,True,True,11.36,0,,,14,True
+speed,30,True,True,True,10.52,0,,,14,True
+rotation,30,False,False,True,10.6,0,joint tracking,joint tracking,14,True
+return,30,True,True,True,10.6,0,,,14,True
+intact,31,True,False,True,11.1,0,,joint tracking,,
+flip,31,True,False,True,11.1,0,,joint tracking,,
+yaw,31,True,False,True,11.2,0,,joint tracking,,
+tilt,31,True,False,True,11.12,0,,joint tracking,,
+drift,31,True,False,True,11.06,0,,joint tracking,,
+offset,31,True,False,True,11.16,0,,joint tracking,,
+depth,31,True,False,True,11.08,0,,joint tracking,,
+spacing,31,True,False,True,11.1,0,,joint tracking,,
+noise,31,True,False,True,11.1,0,,joint tracking,,
+arc,31,True,False,True,11.1,0,,joint tracking,,
+jitter,31,True,False,True,11.26,0,,joint tracking,,
+release,31,True,False,True,11.24,0,,joint tracking,,
+linear,31,True,False,True,11.1,0,,joint tracking,,
+ease,31,True,True,True,11.1,0,,,,
+stops,31,True,False,True,11.1,0,,joint tracking,,
+gate,31,True,False,True,11.1,0,,joint tracking,,
+speed,31,True,False,True,10.36,0,,joint tracking,,
+rotation,31,False,False,True,10.34,0,joint tracking,joint tracking,,
+return,31,True,True,True,10.34,0,,,,
+intact,32,True,False,True,11.6,0,,joint tracking,,
+flip,32,True,False,True,11.6,0,,joint tracking,,
+yaw,32,True,False,True,11.68,0,,joint tracking,,
+tilt,32,True,False,True,11.6,0,,joint tracking,,
+drift,32,True,True,True,11.52,0,,,,
+offset,32,True,True,True,11.6,0,,,,
+depth,32,True,False,True,11.56,0,,joint tracking,,
+spacing,32,True,False,True,11.6,0,,joint tracking,,
+noise,32,True,False,True,11.6,0,,joint tracking,,
+arc,32,True,False,True,11.6,0,,joint tracking,,
+jitter,32,True,False,True,11.44,0,,joint tracking,,
+release,32,True,False,True,11.44,0,,joint tracking,,
+linear,32,True,False,True,11.6,0,,joint tracking,,
+ease,32,True,True,True,11.6,0,,,,
+stops,32,True,False,True,11.6,0,,joint tracking,,
+gate,32,True,False,True,11.6,0,,joint tracking,,
+speed,32,True,False,True,10.86,0,,joint tracking,,
+rotation,32,False,False,True,10.82,0,joint tracking,joint tracking,,
+return,32,True,True,True,10.82,0,,,,
+intact,33,True,True,True,11.6,0,,,15,False
+flip,33,True,True,True,11.6,0,,,15,False
+yaw,33,True,True,True,11.7,0,,,15,True
+tilt,33,True,True,True,11.58,0,,,15,True
+drift,33,True,True,True,11.66,0,,,15,True
+offset,33,True,False,True,11.54,0,,joint tracking,15,True
+depth,33,True,True,True,11.48,0,,,15,True
+spacing,33,True,True,True,11.6,0,,,15,True
+noise,33,True,True,True,11.6,0,,,15,True
+arc,33,True,True,True,11.6,0,,,15,True
+jitter,33,True,True,True,11.6,0,,,15,True
+release,33,True,True,True,11.44,0,,,15,True
+linear,33,True,True,True,11.6,0,,,15,True
+ease,33,True,True,True,11.6,0,,,15,True
+stops,33,True,True,True,11.6,0,,,15,True
+gate,33,True,True,True,11.6,0,,,15,True
+speed,33,True,False,True,10.52,0,,joint tracking,15,True
+rotation,33,False,False,True,10.98,0,joint tracking,joint tracking,15,True
+return,33,True,True,True,10.98,0,,,15,True
+intact,34,True,False,True,11.38,0,,joint tracking,,
+flip,34,True,False,True,11.38,0,,joint tracking,,
+yaw,34,True,False,True,11.44,0,,joint tracking,,
+tilt,34,True,False,True,11.38,0,,joint tracking,,
+drift,34,True,False,True,11.38,0,,joint tracking,,
+offset,34,True,False,True,11.32,0,,joint tracking,,
+depth,34,True,False,True,11.2,0,,joint tracking,,
+spacing,34,True,False,True,11.38,0,,joint tracking,,
+noise,34,True,False,True,11.38,0,,joint tracking,,
+arc,34,True,False,True,11.38,0,,joint tracking,,
+jitter,34,True,False,True,11.34,0,,joint tracking,,
+release,34,True,False,True,11.44,0,,joint tracking,,
+linear,34,True,False,True,11.38,0,,joint tracking,,
+ease,34,True,True,True,11.38,0,,,,
+stops,34,True,False,True,11.38,0,,joint tracking,,
+gate,34,True,False,True,11.38,0,,joint tracking,,
+speed,34,True,False,True,10.46,0,,joint tracking,,
+rotation,34,False,False,True,10.84,0,joint tracking,joint tracking,,
+return,34,True,True,True,10.66,0,,,,
+intact,35,True,False,True,11.58,0,,joint tracking,,
+flip,35,True,False,True,11.58,0,,joint tracking,,
+yaw,35,True,False,True,11.52,0,,joint tracking,,
+tilt,35,True,False,True,11.58,0,,joint tracking,,
+drift,35,True,False,True,11.5,0,,joint tracking,,
+offset,35,True,False,True,11.46,0,,joint tracking,,
+depth,35,True,False,True,11.54,0,,joint tracking,,
+spacing,35,True,False,True,11.58,0,,joint tracking,,
+noise,35,True,False,True,11.58,0,,joint tracking,,
+arc,35,True,False,True,11.58,0,,joint tracking,,
+jitter,35,True,False,True,11.68,0,,joint tracking,,
+release,35,True,False,True,11.38,0,,joint tracking,,
+linear,35,True,False,True,11.58,0,,joint tracking,,
+ease,35,True,True,True,11.58,0,,,,
+stops,35,True,False,True,11.58,0,,joint tracking,,
+gate,35,True,False,True,11.58,0,,joint tracking,,
+speed,35,True,False,True,10.88,0,,joint tracking,,
+rotation,35,False,False,True,10.8,0,joint tracking,joint tracking,,
+return,35,True,True,True,10.7,0,,,,
+intact,36,True,False,True,11.16,0,,joint tracking,,
+flip,36,True,False,True,11.16,0,,joint tracking,,
+yaw,36,True,False,True,11.18,0,,joint tracking,,
+tilt,36,True,False,True,11.16,0,,joint tracking,,
+drift,36,True,False,True,11.1,0,,joint tracking,,
+offset,36,True,False,True,11.08,0,,joint tracking,,
+depth,36,True,False,True,11.32,0,,joint tracking,,
+spacing,36,True,False,True,11.16,0,,joint tracking,,
+noise,36,True,False,True,11.16,0,,joint tracking,,
+arc,36,True,False,True,11.16,0,,joint tracking,,
+jitter,36,True,False,True,11.08,0,,joint tracking,,
+release,36,True,False,True,11.26,0,,joint tracking,,
+linear,36,True,False,True,11.16,0,,joint tracking,,
+ease,36,True,True,True,11.16,0,,,,
+stops,36,True,False,True,11.16,0,,joint tracking,,
+gate,36,True,False,True,11.16,0,,joint tracking,,
+speed,36,True,False,True,10.6,0,,joint tracking,,
+rotation,36,False,False,True,10.36,0,joint tracking,joint tracking,,
+return,36,True,True,True,10.36,0,,,,
+intact,37,True,True,True,11.62,0,,,16,False
+flip,37,True,True,True,11.62,0,,,16,False
+yaw,37,True,True,True,11.66,0,,,16,True
+tilt,37,True,True,True,11.6,0,,,16,True
+drift,37,True,False,True,11.64,0,,joint tracking,16,True
+offset,37,True,True,True,11.5,0,,,16,True
+depth,37,True,True,True,11.6,0,,,16,True
+spacing,37,True,True,True,11.62,0,,,16,True
+noise,37,True,True,True,11.62,0,,,16,True
+arc,37,True,True,True,11.62,0,,,16,True
+jitter,37,True,False,True,11.6,0,,joint tracking,16,True
+release,37,True,True,True,11.5,0,,,16,True
+linear,37,True,True,True,11.62,0,,,16,True
+ease,37,True,True,True,11.62,0,,,16,True
+stops,37,True,True,True,11.62,0,,,16,True
+gate,37,True,True,True,11.62,0,,,16,True
+speed,37,True,True,True,10.7,0,,,16,True
+rotation,37,False,False,True,10.9,0,joint tracking,joint tracking,16,True
+return,37,True,True,True,10.9,0,,,16,True
+intact,38,True,False,True,11.2,0,,joint tracking,,
+flip,38,True,False,True,11.2,0,,joint tracking,,
+yaw,38,True,False,True,11.26,0,,joint tracking,,
+tilt,38,True,False,True,11.22,0,,joint tracking,,
+drift,38,True,False,True,11.16,0,,joint tracking,,
+offset,38,True,False,True,11.14,0,,joint tracking,,
+depth,38,True,False,True,11.38,0,,joint tracking,,
+spacing,38,True,False,True,11.2,0,,joint tracking,,
+noise,38,True,False,True,11.2,0,,joint tracking,,
+arc,38,True,False,True,11.2,0,,joint tracking,,
+jitter,38,True,False,True,11.28,0,,joint tracking,,
+release,38,True,False,True,11.08,0,,joint tracking,,
+linear,38,True,False,True,11.2,0,,joint tracking,,
+ease,38,True,True,True,11.2,0,,,,
+stops,38,True,False,True,11.2,0,,joint tracking,,
+gate,38,True,False,True,11.2,0,,joint tracking,,
+speed,38,True,False,True,10.72,0,,joint tracking,,
+rotation,38,False,False,True,10.5,0,joint tracking,joint tracking,,
+return,38,True,True,True,10.48,0,,,,
+intact,39,True,True,True,11.56,0,,,17,False
+flip,39,True,True,True,11.56,0,,,17,False
+yaw,39,True,True,True,11.48,0,,,17,True
+tilt,39,True,True,True,11.56,0,,,17,True
+drift,39,True,True,True,11.56,0,,,17,True
+offset,39,True,True,True,11.46,0,,,17,True
+depth,39,True,True,True,11.56,0,,,17,True
+spacing,39,True,False,True,11.56,0,,joint tracking,17,True
+noise,39,True,True,True,11.56,0,,,17,True
+arc,39,True,True,True,11.56,0,,,17,True
+jitter,39,True,False,True,11.36,0,,joint tracking,17,True
+release,39,True,True,True,11.62,0,,,17,True
+linear,39,True,True,True,11.56,0,,,17,True
+ease,39,True,True,True,11.56,0,,,17,True
+stops,39,True,True,True,11.56,0,,,17,True
+gate,39,True,True,True,11.56,0,,,17,True
+speed,39,True,True,True,10.76,0,,,17,True
+rotation,39,False,False,True,10.66,0,joint tracking,joint tracking,17,True
+return,39,True,True,True,10.66,0,,,17,True
+intact,40,True,False,True,11.12,0,,joint tracking,,
+flip,40,True,False,True,11.12,0,,joint tracking,,
+yaw,40,True,False,True,11.22,0,,joint tracking,,
+tilt,40,True,False,True,11.12,0,,joint tracking,,
+drift,40,True,False,True,11.18,0,,joint tracking,,
+offset,40,True,False,True,11.14,0,,joint tracking,,
+depth,40,True,False,True,11.18,0,,joint tracking,,
+spacing,40,True,False,True,11.12,0,,joint tracking,,
+noise,40,True,False,True,11.12,0,,joint tracking,,
+arc,40,True,False,True,11.12,0,,joint tracking,,
+jitter,40,True,False,True,11.22,0,,joint tracking,,
+release,40,True,False,True,10.98,0,,joint tracking,,
+linear,40,True,False,True,11.12,0,,joint tracking,,
+ease,40,True,True,True,11.12,0,,,,
+stops,40,True,False,True,11.12,0,,joint tracking,,
+gate,40,True,False,True,11.12,0,,joint tracking,,
+speed,40,True,False,True,10.6,0,,joint tracking,,
+rotation,40,False,False,True,10.52,0,joint tracking,joint tracking,,
+return,40,True,True,True,10.52,0,,,,
+intact,41,True,False,True,11.58,0,,joint tracking,,
+flip,41,True,False,True,11.58,0,,joint tracking,,
+yaw,41,True,True,True,11.7,0,,,,
+tilt,41,True,True,True,11.58,0,,,,
+drift,41,True,False,True,11.6,0,,joint tracking,,
+offset,41,True,True,True,11.6,0,,,,
+depth,41,True,True,True,11.52,0,,,,
+spacing,41,True,False,True,11.58,0,,joint tracking,,
+noise,41,True,False,True,11.58,0,,joint tracking,,
+arc,41,True,False,True,11.58,0,,joint tracking,,
+jitter,41,True,False,True,11.3,0,,joint tracking,,
+release,41,True,True,True,11.52,0,,,,
+linear,41,True,True,True,11.58,0,,,,
+ease,41,True,True,True,11.58,0,,,,
+stops,41,True,True,True,11.58,0,,,,
+gate,41,True,False,True,11.58,0,,joint tracking,,
+speed,41,True,True,True,10.66,0,,,,
+rotation,41,False,False,True,10.88,0,joint tracking,joint tracking,,
+return,41,True,True,True,10.88,0,,,,
+intact,42,True,False,True,10.98,0,,joint tracking,,
+flip,42,True,False,True,10.98,0,,joint tracking,,
+yaw,42,True,False,True,11.06,0,,joint tracking,,
+tilt,42,True,False,True,10.96,0,,joint tracking,,
+drift,42,True,False,True,11.04,0,,joint tracking,,
+offset,42,True,False,True,10.9,0,,joint tracking,,
+depth,42,True,False,True,11.1,0,,joint tracking,,
+spacing,42,True,False,True,10.98,0,,joint tracking,,
+noise,42,True,False,True,10.98,0,,joint tracking,,
+arc,42,True,False,True,10.98,0,,joint tracking,,
+jitter,42,True,False,True,10.94,0,,joint tracking,,
+release,42,True,False,True,11.04,0,,joint tracking,,
+linear,42,True,False,True,10.98,0,,joint tracking,,
+ease,42,True,True,True,10.98,0,,,,
+stops,42,True,False,True,10.98,0,,joint tracking,,
+gate,42,True,False,True,10.98,0,,joint tracking,,
+speed,42,True,False,True,10.48,0,,joint tracking,,
+rotation,42,False,False,True,10.34,0,joint tracking,joint tracking,,
+return,42,True,False,True,10.34,0,,joint tracking,,
+intact,43,True,True,True,11.32,0,,,18,False
+flip,43,True,True,True,11.32,0,,,18,False
+yaw,43,True,True,True,11.3,0,,,18,True
+tilt,43,True,True,True,11.32,0,,,18,True
+drift,43,True,False,True,11.36,0,,joint tracking,18,True
+offset,43,True,False,True,11.24,0,,joint tracking,18,True
+depth,43,True,True,True,11.42,0,,,18,True
+spacing,43,True,True,True,11.32,0,,,18,True
+noise,43,True,True,True,11.32,0,,,18,True
+arc,43,True,True,True,11.32,0,,,18,True
+jitter,43,True,False,True,11.34,0,,joint tracking,18,True
+release,43,True,True,True,11.22,0,,,18,True
+linear,43,True,True,True,11.32,0,,,18,True
+ease,43,True,True,True,11.32,0,,,18,True
+stops,43,True,True,True,11.32,0,,,18,True
+gate,43,True,True,True,11.32,0,,,18,True
+speed,43,True,True,True,10.8,0,,,18,True
+rotation,43,False,False,True,10.54,0,joint tracking,joint tracking,18,True
+return,43,True,True,True,10.54,0,,,18,True
+intact,44,True,False,True,11.54,0,,joint tracking,,
+flip,44,True,False,True,11.54,0,,joint tracking,,
+yaw,44,True,False,True,11.62,0,,joint tracking,,
+tilt,44,True,True,True,11.54,0,,,,
+drift,44,True,False,True,11.5,0,,joint tracking,,
+offset,44,True,False,True,11.46,0,,joint tracking,,
+depth,44,True,False,True,11.54,0,,joint tracking,,
+spacing,44,True,True,True,11.54,0,,,,
+noise,44,True,False,True,11.54,0,,joint tracking,,
+arc,44,True,False,True,11.54,0,,joint tracking,,
+jitter,44,True,False,True,11.44,0,,joint tracking,,
+release,44,True,False,True,11.48,0,,joint tracking,,
+linear,44,True,False,True,11.54,0,,joint tracking,,
+ease,44,True,True,True,11.54,0,,,,
+stops,44,True,False,True,11.54,0,,joint tracking,,
+gate,44,True,False,True,11.54,0,,joint tracking,,
+speed,44,True,False,True,10.7,0,,joint tracking,,
+rotation,44,False,False,True,10.8,0,joint tracking,joint tracking,,
+return,44,True,False,True,10.8,0,,joint tracking,,
+intact,45,True,False,True,11.46,0,,joint tracking,,
+flip,45,True,False,True,11.46,0,,joint tracking,,
+yaw,45,True,False,True,11.52,0,,joint tracking,,
+tilt,45,True,False,True,11.46,0,,joint tracking,,
+drift,45,True,False,True,11.42,0,,joint tracking,,
+offset,45,True,False,True,11.42,0,,joint tracking,,
+depth,45,True,False,True,11.34,0,,joint tracking,,
+spacing,45,True,False,True,11.46,0,,joint tracking,,
+noise,45,True,False,True,11.46,0,,joint tracking,,
+arc,45,True,False,True,11.46,0,,joint tracking,,
+jitter,45,True,False,True,11.3,0,,joint tracking,,
+release,45,True,False,True,11.46,0,,joint tracking,,
+linear,45,True,False,True,11.46,0,,joint tracking,,
+ease,45,True,True,True,11.46,0,,,,
+stops,45,True,False,True,11.46,0,,joint tracking,,
+gate,45,True,False,True,11.46,0,,joint tracking,,
+speed,45,True,False,True,10.66,0,,joint tracking,,
+rotation,45,False,False,True,10.68,0,joint tracking,joint tracking,,
+return,45,True,True,True,10.68,0,,,,
+intact,46,True,True,True,11.46,0,,,19,False
+flip,46,True,True,True,11.46,0,,,19,False
+yaw,46,True,True,True,11.36,0,,,19,True
+tilt,46,True,False,True,11.46,0,,joint tracking,19,True
+drift,46,True,True,True,11.48,0,,,19,True
+offset,46,True,True,True,11.4,0,,,19,True
+depth,46,True,True,True,11.44,0,,,19,True
+spacing,46,True,True,True,11.46,0,,,19,True
+noise,46,True,True,True,11.46,0,,,19,True
+arc,46,True,True,True,11.46,0,,,19,True
+jitter,46,True,False,True,11.3,0,,joint tracking,19,True
+release,46,True,True,True,11.56,0,,,19,True
+linear,46,True,True,True,11.46,0,,,19,True
+ease,46,True,True,True,11.46,0,,,19,True
+stops,46,True,True,True,11.46,0,,,19,True
+gate,46,True,True,True,11.46,0,,,19,True
+speed,46,True,True,True,10.6,0,,,19,True
+rotation,46,False,False,True,10.62,0,joint tracking,joint tracking,19,True
+return,46,True,True,True,10.62,0,,,19,True
+intact,47,True,False,True,11.0,0,,joint tracking,,
+flip,47,True,False,True,11.0,0,,joint tracking,,
+yaw,47,True,False,True,11.1,0,,joint tracking,,
+tilt,47,True,False,True,10.98,0,,joint tracking,,
+drift,47,True,False,True,11.02,0,,joint tracking,,
+offset,47,True,False,True,10.94,0,,joint tracking,,
+depth,47,True,False,True,11.08,0,,joint tracking,,
+spacing,47,True,False,True,11.0,0,,joint tracking,,
+noise,47,True,False,True,11.0,0,,joint tracking,,
+arc,47,True,False,True,11.0,0,,joint tracking,,
+jitter,47,True,False,True,11.02,0,,joint tracking,,
+release,47,True,False,True,10.96,0,,joint tracking,,
+linear,47,True,False,True,11.0,0,,joint tracking,,
+ease,47,True,True,True,11.0,0,,,,
+stops,47,True,False,True,11.0,0,,joint tracking,,
+gate,47,True,False,True,11.0,0,,joint tracking,,
+speed,47,True,False,True,10.48,0,,joint tracking,,
+rotation,47,False,False,True,10.5,0,joint tracking,joint tracking,,
+return,47,True,True,True,10.34,0,,,,
+intact,48,False,False,True,17.34,0,joint tracking,joint tracking,,
+flip,48,True,True,True,11.6,0,,,,
+yaw,48,True,False,True,17.54,0,,joint tracking,,
+tilt,48,False,False,True,17.36,0,joint tracking,joint tracking,,
+drift,48,False,False,True,17.32,0,joint tracking,joint tracking,,
+offset,48,False,False,True,17.28,0,joint tracking,joint tracking,,
+depth,48,False,False,True,17.34,0,joint tracking,joint tracking,,
+spacing,48,False,False,True,17.34,0,joint tracking,joint tracking,,
+noise,48,False,False,True,17.34,0,joint tracking,joint tracking,,
+arc,48,False,False,True,17.34,0,joint tracking,joint tracking,,
+jitter,48,False,False,True,17.16,0,joint tracking,joint tracking,,
+release,48,False,False,True,17.36,0,joint tracking,joint tracking,,
+linear,48,True,False,True,17.34,0,,joint tracking,,
+ease,48,False,False,True,17.34,0,joint tracking,joint tracking,,
+stops,48,True,False,True,17.34,0,,joint tracking,,
+gate,48,False,False,True,17.34,0,joint tracking,joint tracking,,
+speed,48,False,False,True,16.76,0,joint tracking,joint tracking,,
+rotation,48,False,False,True,10.76,0,joint tracking,joint tracking,,
+return,48,False,False,True,14.74,0,joint tracking,joint tracking,,
+intact,49,True,False,True,11.0,0,,joint tracking,,
+flip,49,True,False,True,11.0,0,,joint tracking,,
+yaw,49,True,False,True,10.94,0,,joint tracking,,
+tilt,49,True,False,True,11.0,0,,joint tracking,,
+drift,49,True,False,True,11.06,0,,joint tracking,,
+offset,49,True,False,True,10.94,0,,joint tracking,,
+depth,49,True,False,True,10.9,0,,joint tracking,,
+spacing,49,True,False,True,11.0,0,,joint tracking,,
+noise,49,True,False,True,11.0,0,,joint tracking,,
+arc,49,True,False,True,11.0,0,,joint tracking,,
+jitter,49,True,False,True,11.1,0,,joint tracking,,
+release,49,True,False,True,11.18,0,,joint tracking,,
+linear,49,True,False,True,11.0,0,,joint tracking,,
+ease,49,True,True,True,11.0,0,,,,
+stops,49,True,False,True,11.0,0,,joint tracking,,
+gate,49,True,False,True,11.0,0,,joint tracking,,
+speed,49,True,False,True,10.4,0,,joint tracking,,
+rotation,49,False,False,True,10.18,0,joint tracking,joint tracking,,
+return,49,True,True,True,10.18,0,,,,
+intact,50,False,False,True,17.68,0,joint tracking,joint tracking,,
+flip,50,True,True,True,11.72,0,,,,
+yaw,50,True,True,True,17.66,0,,,,
+tilt,50,False,False,True,17.7,0,joint tracking,joint tracking,,
+drift,50,False,False,True,17.7,0,joint tracking,joint tracking,,
+offset,50,False,False,True,17.64,0,joint tracking,joint tracking,,
+depth,50,False,False,True,17.72,0,joint tracking,joint tracking,,
+spacing,50,False,False,True,17.68,0,joint tracking,joint tracking,,
+noise,50,False,False,True,17.68,0,joint tracking,joint tracking,,
+arc,50,False,False,True,17.68,0,joint tracking,joint tracking,,
+jitter,50,False,False,True,17.44,0,joint tracking,joint tracking,,
+release,50,False,False,True,17.52,0,joint tracking,joint tracking,,
+linear,50,False,False,True,17.68,0,joint tracking,joint tracking,,
+ease,50,False,False,True,17.68,0,joint tracking,joint tracking,,
+stops,50,False,False,True,17.68,0,joint tracking,joint tracking,,
+gate,50,False,False,True,17.68,0,joint tracking,joint tracking,,
+speed,50,False,False,True,16.98,0,joint tracking,joint tracking,,
+rotation,50,False,False,True,10.94,0,joint tracking,joint tracking,,
+return,50,False,False,True,14.98,0,joint tracking,joint tracking,,
+intact,51,False,False,True,17.22,0,joint tracking,joint tracking,,
+flip,51,True,True,True,11.48,0,,,,
+yaw,51,False,False,True,17.22,0,joint tracking,joint tracking,,
+tilt,51,False,False,False,17.2,0,joint tracking,,,
+drift,51,False,False,True,17.26,0,joint tracking,joint tracking,,
+offset,51,False,False,True,17.16,0,joint tracking,joint tracking,,
+depth,51,False,False,True,17.44,0,joint tracking,joint tracking,,
+spacing,51,False,False,True,17.22,0,joint tracking,joint tracking,,
+noise,51,False,False,True,17.22,0,joint tracking,joint tracking,,
+arc,51,False,False,False,17.22,0,joint tracking,,,
+jitter,51,False,False,True,17.2,0,joint tracking,joint tracking,,
+release,51,False,False,True,17.08,0,joint tracking,joint tracking,,
+linear,51,False,False,True,17.22,0,joint tracking,joint tracking,,
+ease,51,False,False,True,17.22,0,joint tracking,joint tracking,,
+stops,51,False,False,True,17.22,0,joint tracking,joint tracking,,
+gate,51,False,False,True,17.22,0,joint tracking,joint tracking,,
+speed,51,False,False,True,16.92,0,joint tracking,joint tracking,,
+rotation,51,False,False,True,10.72,0,joint tracking,joint tracking,,
+return,51,False,False,True,14.54,0,joint tracking,joint tracking,,
+intact,52,True,True,True,11.16,0,,,20,False
+flip,52,True,True,True,11.16,0,,,20,False
+yaw,52,True,True,True,11.22,0,,,20,True
+tilt,52,True,True,True,11.14,0,,,20,True
+drift,52,True,True,True,11.12,0,,,20,True
+offset,52,True,True,True,11.16,0,,,20,True
+depth,52,True,True,True,11.16,0,,,20,True
+spacing,52,True,True,True,11.16,0,,,20,True
+noise,52,True,True,True,11.16,0,,,20,True
+arc,52,True,True,True,11.16,0,,,20,True
+jitter,52,True,True,True,11.28,0,,,20,True
+release,52,True,True,True,11.28,0,,,20,True
+linear,52,True,True,True,11.16,0,,,20,True
+ease,52,True,True,True,11.16,0,,,20,True
+stops,52,True,True,True,11.16,0,,,20,True
+gate,52,True,True,True,11.16,0,,,20,True
+speed,52,True,True,True,10.4,0,,,20,True
+rotation,52,False,False,True,10.42,0,joint tracking,joint tracking,20,True
+return,52,True,True,True,10.42,0,,,20,True
+intact,53,True,True,True,11.58,0,,,21,False
+flip,53,True,True,True,11.58,0,,,21,False
+yaw,53,True,True,True,11.58,0,,,21,True
+tilt,53,True,True,True,11.6,0,,,21,True
+drift,53,True,True,True,11.58,0,,,21,True
+offset,53,True,True,True,11.5,0,,,21,True
+depth,53,True,True,True,11.58,0,,,21,True
+spacing,53,True,True,True,11.58,0,,,21,True
+noise,53,True,True,True,11.58,0,,,21,True
+arc,53,True,True,True,11.58,0,,,21,True
+jitter,53,True,True,True,11.54,0,,,21,True
+release,53,True,True,True,11.56,0,,,21,True
+linear,53,True,True,True,11.58,0,,,21,True
+ease,53,True,True,True,11.58,0,,,21,True
+stops,53,True,True,True,11.58,0,,,21,True
+gate,53,True,True,True,11.58,0,,,21,True
+speed,53,True,True,True,10.74,0,,,21,True
+rotation,53,False,False,True,10.78,0,joint tracking,joint tracking,21,True
+return,53,True,True,True,10.78,0,,,21,True
+intact,54,True,True,True,11.38,0,,,22,False
+flip,54,True,True,True,11.38,0,,,22,False
+yaw,54,True,True,True,11.36,0,,,22,True
+tilt,54,True,True,True,11.38,0,,,22,True
+drift,54,True,True,True,11.36,0,,,22,True
+offset,54,True,True,True,11.42,0,,,22,True
+depth,54,True,True,True,11.36,0,,,22,True
+spacing,54,True,True,True,11.38,0,,,22,True
+noise,54,True,True,True,11.38,0,,,22,True
+arc,54,True,True,True,11.38,0,,,22,True
+jitter,54,True,False,True,11.12,0,,joint tracking,22,True
+release,54,True,True,True,11.46,0,,,22,True
+linear,54,True,True,True,11.38,0,,,22,True
+ease,54,True,True,True,11.38,0,,,22,True
+stops,54,True,True,True,11.38,0,,,22,True
+gate,54,True,True,True,11.38,0,,,22,True
+speed,54,True,True,True,10.62,0,,,22,True
+rotation,54,False,False,True,10.58,0,joint tracking,joint tracking,22,True
+return,54,True,True,True,10.58,0,,,22,True
+intact,55,True,False,True,11.32,0,,joint tracking,,
+flip,55,True,False,True,11.32,0,,joint tracking,,
+yaw,55,True,False,True,11.44,0,,joint tracking,,
+tilt,55,True,False,True,11.34,0,,joint tracking,,
+drift,55,True,False,True,11.3,0,,joint tracking,,
+offset,55,True,False,True,11.2,0,,joint tracking,,
+depth,55,True,False,True,11.22,0,,joint tracking,,
+spacing,55,True,False,True,11.32,0,,joint tracking,,
+noise,55,True,False,True,11.32,0,,joint tracking,,
+arc,55,True,False,True,11.32,0,,joint tracking,,
+jitter,55,True,False,True,11.42,0,,joint tracking,,
+release,55,True,False,True,11.3,0,,joint tracking,,
+linear,55,True,False,True,11.32,0,,joint tracking,,
+ease,55,True,True,True,11.32,0,,,,
+stops,55,True,False,True,11.32,0,,joint tracking,,
+gate,55,True,False,True,11.32,0,,joint tracking,,
+speed,55,True,False,True,10.46,0,,joint tracking,,
+rotation,55,False,False,True,10.68,0,joint tracking,joint tracking,,
+return,55,True,True,True,10.66,0,,,,
+intact,56,False,False,True,17.72,0,joint tracking,joint tracking,,
+flip,56,True,False,True,11.7,0,,joint tracking,,
+yaw,56,True,True,True,17.7,0,,,,
+tilt,56,False,False,True,17.72,0,joint tracking,joint tracking,,
+drift,56,False,False,True,17.66,0,joint tracking,joint tracking,,
+offset,56,False,False,True,17.68,0,joint tracking,joint tracking,,
+depth,56,False,False,True,17.6,0,joint tracking,joint tracking,,
+spacing,56,False,False,True,17.72,0,joint tracking,joint tracking,,
+noise,56,False,False,True,17.72,0,joint tracking,joint tracking,,
+arc,56,False,False,False,17.72,0,joint tracking,,,
+jitter,56,False,False,True,17.66,0,joint tracking,joint tracking,,
+release,56,False,False,True,17.6,0,joint tracking,joint tracking,,
+linear,56,False,False,True,17.72,0,joint tracking,joint tracking,,
+ease,56,False,False,False,17.72,0,joint tracking,,,
+stops,56,False,False,True,17.72,0,joint tracking,joint tracking,,
+gate,56,False,False,True,17.72,0,joint tracking,joint tracking,,
+speed,56,False,False,True,17.12,0,joint tracking,joint tracking,,
+rotation,56,False,False,True,11.0,0,joint tracking,joint tracking,,
+return,56,False,False,True,14.94,0,joint tracking,joint tracking,,
+intact,57,True,False,True,11.42,0,,joint tracking,,
+flip,57,True,False,True,11.42,0,,joint tracking,,
+yaw,57,True,False,True,11.34,0,,joint tracking,,
+tilt,57,True,False,True,11.42,0,,joint tracking,,
+drift,57,True,False,True,11.44,0,,joint tracking,,
+offset,57,True,False,True,11.3,0,,joint tracking,,
+depth,57,True,False,True,11.52,0,,joint tracking,,
+spacing,57,True,False,True,11.42,0,,joint tracking,,
+noise,57,True,False,True,11.42,0,,joint tracking,,
+arc,57,True,False,True,11.42,0,,joint tracking,,
+jitter,57,True,False,True,11.38,0,,joint tracking,,
+release,57,True,False,True,11.3,0,,joint tracking,,
+linear,57,True,False,True,11.42,0,,joint tracking,,
+ease,57,True,True,True,11.42,0,,,,
+stops,57,True,False,True,11.42,0,,joint tracking,,
+gate,57,True,False,True,11.42,0,,joint tracking,,
+speed,57,True,False,True,10.88,0,,joint tracking,,
+rotation,57,False,False,True,10.64,0,joint tracking,joint tracking,,
+return,57,True,True,True,10.58,0,,,,
+intact,58,True,True,True,11.62,0,,,23,False
+flip,58,True,True,True,11.62,0,,,23,False
+yaw,58,True,True,True,11.7,0,,,23,True
+tilt,58,True,True,True,11.64,0,,,23,True
+drift,58,True,False,True,11.68,0,,joint tracking,23,True
+offset,58,True,True,True,11.6,0,,,23,True
+depth,58,True,True,True,11.58,0,,,23,True
+spacing,58,True,True,True,11.62,0,,,23,True
+noise,58,True,True,True,11.62,0,,,23,True
+arc,58,True,True,True,11.62,0,,,23,True
+jitter,58,True,False,True,11.5,0,,joint tracking,23,True
+release,58,True,True,True,11.54,0,,,23,True
+linear,58,True,True,True,11.62,0,,,23,True
+ease,58,True,True,True,11.62,0,,,23,True
+stops,58,True,True,True,11.62,0,,,23,True
+gate,58,True,True,True,11.62,0,,,23,True
+speed,58,True,False,True,10.58,0,,joint tracking,23,True
+rotation,58,False,False,True,10.94,0,joint tracking,joint tracking,23,True
+return,58,True,True,True,10.94,0,,,23,True
+intact,59,True,False,True,11.72,0,,joint tracking,,
+flip,59,True,False,True,11.72,0,,joint tracking,,
+yaw,59,True,False,True,11.64,0,,joint tracking,,
+tilt,59,True,True,True,11.74,0,,,,
+drift,59,True,False,True,11.64,0,,joint tracking,,
+offset,59,True,False,True,11.66,0,,joint tracking,,
+depth,59,True,False,True,11.74,0,,joint tracking,,
+spacing,59,True,False,True,11.72,0,,joint tracking,,
+noise,59,True,False,True,11.72,0,,joint tracking,,
+arc,59,True,False,True,11.72,0,,joint tracking,,
+jitter,59,True,False,True,11.62,0,,joint tracking,,
+release,59,True,False,True,11.7,0,,joint tracking,,
+linear,59,True,False,True,11.72,0,,joint tracking,,
+ease,59,True,True,True,11.72,0,,,,
+stops,59,True,False,True,11.72,0,,joint tracking,,
+gate,59,True,False,True,11.72,0,,joint tracking,,
+speed,59,True,False,True,10.72,0,,joint tracking,,
+rotation,59,False,False,True,10.76,0,joint tracking,joint tracking,,
+return,59,True,True,True,10.76,0,,,,
+intact,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+flip,60,True,False,True,10.92,0,,joint tracking,,
+yaw,60,False,False,True,17.12,0,joint tracking,joint tracking,,
+tilt,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+drift,60,False,False,True,17.04,0,joint tracking,joint tracking,,
+offset,60,False,False,True,17.06,0,joint tracking,joint tracking,,
+depth,60,False,False,True,17.06,0,joint tracking,joint tracking,,
+spacing,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+noise,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+arc,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+jitter,60,False,False,True,17.32,0,joint tracking,joint tracking,,
+release,60,False,False,True,17.16,0,joint tracking,joint tracking,,
+linear,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+ease,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+stops,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+gate,60,False,False,True,17.1,0,joint tracking,joint tracking,,
+speed,60,False,False,True,16.72,0,joint tracking,joint tracking,,
+rotation,60,False,False,True,10.46,0,joint tracking,joint tracking,,
+return,60,False,False,True,14.38,0,joint tracking,joint tracking,,
+intact,61,True,False,True,17.36,0,,joint tracking,,
+flip,61,False,False,True,11.84,0,joint tracking,joint tracking,,
+yaw,61,True,False,True,17.6,0,,joint tracking,,
+tilt,61,False,False,True,17.36,0,joint tracking,joint tracking,,
+drift,61,True,False,True,17.38,0,,joint tracking,,
+offset,61,False,False,True,17.32,0,joint tracking,joint tracking,,
+depth,61,True,False,True,17.26,0,,joint tracking,,
+spacing,61,True,False,True,17.36,0,,joint tracking,,
+noise,61,True,False,True,17.36,0,,joint tracking,,
+arc,61,True,False,True,17.36,0,,joint tracking,,
+jitter,61,True,False,True,17.26,0,,joint tracking,,
+release,61,True,False,True,17.26,0,,joint tracking,,
+linear,61,True,False,True,17.36,0,,joint tracking,,
+ease,61,True,False,True,17.36,0,,joint tracking,,
+stops,61,True,False,True,17.36,0,,joint tracking,,
+gate,61,True,False,True,17.36,0,,joint tracking,,
+speed,61,False,False,True,16.7,0,joint tracking,joint tracking,,
+rotation,61,False,False,True,10.96,0,joint tracking,joint tracking,,
+return,61,True,False,True,14.84,0,,joint tracking,,
+intact,62,True,False,True,11.72,0,,joint tracking,,
+flip,62,True,False,True,11.72,0,,joint tracking,,
+yaw,62,True,False,True,11.8,0,,joint tracking,,
+tilt,62,True,False,True,11.72,0,,joint tracking,,
+drift,62,True,False,True,11.78,0,,joint tracking,,
+offset,62,True,False,True,11.7,0,,joint tracking,,
+depth,62,True,False,True,11.58,0,,joint tracking,,
+spacing,62,True,False,True,11.72,0,,joint tracking,,
+noise,62,True,False,True,11.72,0,,joint tracking,,
+arc,62,True,False,True,11.72,0,,joint tracking,,
+jitter,62,True,False,True,11.64,0,,joint tracking,,
+release,62,True,False,True,11.58,0,,joint tracking,,
+linear,62,True,False,True,11.72,0,,joint tracking,,
+ease,62,True,True,True,11.72,0,,,,
+stops,62,True,False,True,11.72,0,,joint tracking,,
+gate,62,True,False,True,11.72,0,,joint tracking,,
+speed,62,True,False,True,10.6,0,,joint tracking,,
+rotation,62,False,False,True,11.06,0,joint tracking,joint tracking,,
+return,62,True,True,True,11.06,0,,,,
+intact,63,True,False,True,11.36,0,,joint tracking,,
+flip,63,True,False,True,11.36,0,,joint tracking,,
+yaw,63,True,False,True,11.3,0,,joint tracking,,
+tilt,63,True,True,True,11.36,0,,,,
+drift,63,True,False,True,11.38,0,,joint tracking,,
+offset,63,True,False,True,11.38,0,,joint tracking,,
+depth,63,True,False,True,11.46,0,,joint tracking,,
+spacing,63,True,False,True,11.36,0,,joint tracking,,
+noise,63,True,False,True,11.36,0,,joint tracking,,
+arc,63,True,False,True,11.36,0,,joint tracking,,
+jitter,63,True,True,True,11.28,0,,,,
+release,63,True,False,True,11.22,0,,joint tracking,,
+linear,63,True,False,True,11.36,0,,joint tracking,,
+ease,63,True,True,True,11.36,0,,,,
+stops,63,True,False,True,11.36,0,,joint tracking,,
+gate,63,True,False,True,11.36,0,,joint tracking,,
+speed,63,True,False,True,10.74,0,,joint tracking,,
+rotation,63,False,False,True,10.52,0,joint tracking,joint tracking,,
+return,63,True,True,True,10.52,0,,,,
+intact,64,True,False,True,11.28,0,,joint tracking,,
+flip,64,True,False,True,11.28,0,,joint tracking,,
+yaw,64,True,False,True,11.36,0,,joint tracking,,
+tilt,64,True,True,True,11.28,0,,,,
+drift,64,True,False,True,11.26,0,,joint tracking,,
+offset,64,True,False,True,11.24,0,,joint tracking,,
+depth,64,True,False,True,11.34,0,,joint tracking,,
+spacing,64,True,False,True,11.28,0,,joint tracking,,
+noise,64,True,False,True,11.28,0,,joint tracking,,
+arc,64,True,False,True,11.28,0,,joint tracking,,
+jitter,64,True,False,True,11.22,0,,joint tracking,,
+release,64,True,False,True,11.2,0,,joint tracking,,
+linear,64,True,False,True,11.28,0,,joint tracking,,
+ease,64,True,True,True,11.28,0,,,,
+stops,64,True,False,True,11.28,0,,joint tracking,,
+gate,64,True,False,True,11.28,0,,joint tracking,,
+speed,64,True,False,True,10.7,0,,joint tracking,,
+rotation,64,False,False,True,10.52,0,joint tracking,joint tracking,,
+return,64,True,False,True,10.52,0,,joint tracking,,
+intact,65,False,False,True,11.2,0,joint tracking,joint tracking,,
+flip,65,False,False,True,11.2,0,joint tracking,joint tracking,,
+yaw,65,False,False,True,11.26,0,joint tracking,joint tracking,,
+tilt,65,True,False,True,11.2,0,,joint tracking,,
+drift,65,False,False,True,11.16,0,joint tracking,joint tracking,,
+offset,65,False,False,True,11.16,0,joint tracking,joint tracking,,
+depth,65,False,False,True,11.12,0,joint tracking,joint tracking,,
+spacing,65,True,False,True,11.2,0,,joint tracking,,
+noise,65,True,False,True,11.2,0,,joint tracking,,
+arc,65,False,False,True,11.2,0,joint tracking,joint tracking,,
+jitter,65,True,False,True,11.24,0,,joint tracking,,
+release,65,False,False,True,11.38,0,joint tracking,joint tracking,,
+linear,65,False,False,True,11.2,0,joint tracking,joint tracking,,
+ease,65,True,True,True,11.2,0,,,,
+stops,65,False,False,True,11.2,0,joint tracking,joint tracking,,
+gate,65,False,False,True,11.2,0,joint tracking,joint tracking,,
+speed,65,False,False,True,10.32,0,joint tracking,joint tracking,,
+rotation,65,False,False,True,10.44,0,joint tracking,joint tracking,,
+return,65,False,False,True,10.44,0,joint tracking,joint tracking,,
+intact,66,True,False,True,11.0,0,,joint tracking,,
+flip,66,True,False,True,11.0,0,,joint tracking,,
+yaw,66,True,False,True,11.1,0,,joint tracking,,
+tilt,66,True,False,True,11.0,0,,joint tracking,,
+drift,66,True,False,True,11.06,0,,joint tracking,,
+offset,66,True,False,True,10.96,0,,joint tracking,,
+depth,66,True,False,True,10.98,0,,joint tracking,,
+spacing,66,True,False,True,11.0,0,,joint tracking,,
+noise,66,True,False,True,11.0,0,,joint tracking,,
+arc,66,True,False,True,11.0,0,,joint tracking,,
+jitter,66,True,True,True,11.12,0,,,,
+release,66,True,False,True,11.08,0,,joint tracking,,
+linear,66,True,False,True,11.0,0,,joint tracking,,
+ease,66,True,True,True,11.0,0,,,,
+stops,66,True,False,True,11.0,0,,joint tracking,,
+gate,66,True,False,True,11.0,0,,joint tracking,,
+speed,66,True,False,True,10.38,0,,joint tracking,,
+rotation,66,False,False,True,10.36,0,joint tracking,joint tracking,,
+return,66,True,True,True,10.36,0,,,,
+intact,67,True,False,True,11.66,0,,joint tracking,,
+flip,67,True,False,True,11.66,0,,joint tracking,,
+yaw,67,True,False,True,11.6,0,,joint tracking,,
+tilt,67,True,False,True,11.66,0,,joint tracking,,
+drift,67,True,False,True,11.64,0,,joint tracking,,
+offset,67,True,False,True,11.56,0,,joint tracking,,
+depth,67,True,False,True,11.54,0,,joint tracking,,
+spacing,67,True,False,True,11.66,0,,joint tracking,,
+noise,67,True,False,True,11.66,0,,joint tracking,,
+arc,67,True,False,True,11.66,0,,joint tracking,,
+jitter,67,True,False,True,11.68,0,,joint tracking,,
+release,67,True,False,True,11.6,0,,joint tracking,,
+linear,67,True,False,True,11.66,0,,joint tracking,,
+ease,67,True,True,True,11.66,0,,,,
+stops,67,True,False,True,11.66,0,,joint tracking,,
+gate,67,True,False,True,11.66,0,,joint tracking,,
+speed,67,True,False,True,10.84,0,,joint tracking,,
+rotation,67,False,False,True,10.82,0,joint tracking,joint tracking,,
+return,67,True,True,True,10.8,0,,,,
+intact,68,True,False,True,11.18,0,,joint tracking,,
+flip,68,True,False,True,11.18,0,,joint tracking,,
+yaw,68,True,False,True,11.1,0,,joint tracking,,
+tilt,68,True,True,True,11.2,0,,,,
+drift,68,True,False,True,11.26,0,,joint tracking,,
+offset,68,True,False,True,11.18,0,,joint tracking,,
+depth,68,True,False,True,11.2,0,,joint tracking,,
+spacing,68,True,False,True,11.18,0,,joint tracking,,
+noise,68,True,False,True,11.18,0,,joint tracking,,
+arc,68,True,False,True,11.18,0,,joint tracking,,
+jitter,68,True,True,True,11.34,0,,,,
+release,68,True,False,True,11.08,0,,joint tracking,,
+linear,68,True,False,True,11.18,0,,joint tracking,,
+ease,68,True,True,True,11.18,0,,,,
+stops,68,True,False,True,11.18,0,,joint tracking,,
+gate,68,True,False,True,11.18,0,,joint tracking,,
+speed,68,True,False,True,10.76,0,,joint tracking,,
+rotation,68,False,False,True,10.4,0,joint tracking,joint tracking,,
+return,68,True,True,True,10.4,0,,,,
+intact,69,True,False,True,11.32,0,,joint tracking,,
+flip,69,True,False,True,11.32,0,,joint tracking,,
+yaw,69,True,False,True,11.22,0,,joint tracking,,
+tilt,69,True,False,True,11.34,0,,joint tracking,,
+drift,69,True,False,True,11.38,0,,joint tracking,,
+offset,69,True,False,True,11.28,0,,joint tracking,,
+depth,69,True,False,True,11.26,0,,joint tracking,,
+spacing,69,True,False,True,11.32,0,,joint tracking,,
+noise,69,True,False,True,11.32,0,,joint tracking,,
+arc,69,True,False,True,11.32,0,,joint tracking,,
+jitter,69,True,False,True,11.3,0,,joint tracking,,
+release,69,True,False,True,11.48,0,,joint tracking,,
+linear,69,True,False,True,11.32,0,,joint tracking,,
+ease,69,True,True,True,11.32,0,,,,
+stops,69,True,False,True,11.32,0,,joint tracking,,
+gate,69,True,False,True,11.32,0,,joint tracking,,
+speed,69,True,False,True,10.44,0,,joint tracking,,
+rotation,69,False,False,True,10.46,0,joint tracking,joint tracking,,
+return,69,True,True,True,10.46,0,,,,
+intact,70,True,True,True,11.18,0,,,24,False
+flip,70,True,True,True,11.18,0,,,24,False
+yaw,70,True,True,True,11.26,0,,,24,True
+tilt,70,True,True,True,11.18,0,,,24,True
+drift,70,True,True,True,11.12,0,,,24,True
+offset,70,True,True,True,11.16,0,,,24,True
+depth,70,True,True,True,11.2,0,,,24,True
+spacing,70,True,True,True,11.18,0,,,24,True
+noise,70,True,True,True,11.18,0,,,24,True
+arc,70,True,True,True,11.18,0,,,24,True
+jitter,70,True,False,True,11.16,0,,joint tracking,24,True
+release,70,True,True,True,11.3,0,,,24,True
+linear,70,True,True,True,11.18,0,,,24,True
+ease,70,True,True,True,11.18,0,,,24,True
+stops,70,True,True,True,11.18,0,,,24,True
+gate,70,True,True,True,11.18,0,,,24,True
+speed,70,True,True,True,10.56,0,,,24,True
+rotation,70,False,False,True,10.44,0,joint tracking,joint tracking,24,True
+return,70,True,True,True,10.44,0,,,24,True
+intact,71,True,True,True,11.52,0,,,25,False
+flip,71,True,True,True,11.52,0,,,25,False
+yaw,71,True,True,True,11.62,0,,,25,True
+tilt,71,True,True,True,11.52,0,,,25,True
+drift,71,True,True,True,11.56,0,,,25,True
+offset,71,True,True,True,11.36,0,,,25,True
+depth,71,True,True,True,11.54,0,,,25,True
+spacing,71,True,True,True,11.52,0,,,25,True
+noise,71,True,True,True,11.52,0,,,25,True
+arc,71,True,True,True,11.52,0,,,25,True
+jitter,71,True,True,True,11.58,0,,,25,True
+release,71,True,True,True,11.5,0,,,25,True
+linear,71,True,True,True,11.52,0,,,25,True
+ease,71,True,True,True,11.52,0,,,25,True
+stops,71,True,True,True,11.52,0,,,25,True
+gate,71,True,True,True,11.52,0,,,25,True
+speed,71,True,True,True,10.54,0,,,25,True
+rotation,71,False,False,True,10.9,0,joint tracking,joint tracking,25,True
+return,71,True,True,True,10.9,0,,,25,True
+intact,72,True,False,True,11.7,0,,joint tracking,,
+flip,72,True,False,True,11.7,0,,joint tracking,,
+yaw,72,True,False,True,11.78,0,,joint tracking,,
+tilt,72,True,True,True,11.7,0,,,,
+drift,72,True,False,True,11.66,0,,joint tracking,,
+offset,72,True,False,True,11.6,0,,joint tracking,,
+depth,72,True,False,True,11.78,0,,joint tracking,,
+spacing,72,True,True,True,11.7,0,,,,
+noise,72,True,False,True,11.7,0,,joint tracking,,
+arc,72,True,False,True,11.7,0,,joint tracking,,
+jitter,72,True,True,True,11.66,0,,,,
+release,72,True,False,True,11.64,0,,joint tracking,,
+linear,72,True,False,True,11.7,0,,joint tracking,,
+ease,72,True,True,True,11.7,0,,,,
+stops,72,True,False,True,11.7,0,,joint tracking,,
+gate,72,True,False,True,11.7,0,,joint tracking,,
+speed,72,True,False,True,10.64,0,,joint tracking,,
+rotation,72,False,False,True,10.94,0,joint tracking,joint tracking,,
+return,72,True,False,True,10.94,0,,joint tracking,,
+intact,73,True,True,True,11.14,0,,,26,False
+flip,73,True,True,True,11.14,0,,,26,False
+yaw,73,True,True,True,11.1,0,,,26,True
+tilt,73,True,True,True,11.14,0,,,26,True
+drift,73,True,True,True,11.12,0,,,26,True
+offset,73,True,True,True,11.14,0,,,26,True
+depth,73,True,True,True,11.18,0,,,26,True
+spacing,73,True,True,True,11.14,0,,,26,True
+noise,73,True,True,True,11.14,0,,,26,True
+arc,73,True,True,True,11.14,0,,,26,True
+jitter,73,True,True,True,11.08,0,,,26,True
+release,73,True,True,True,11.3,0,,,26,True
+linear,73,True,True,True,11.14,0,,,26,True
+ease,73,True,True,True,11.14,0,,,26,True
+stops,73,True,True,True,11.14,0,,,26,True
+gate,73,True,True,True,11.14,0,,,26,True
+speed,73,True,True,True,10.56,0,,,26,True
+rotation,73,False,False,True,10.28,0,joint tracking,joint tracking,26,True
+return,73,True,True,True,10.28,0,,,26,True
+intact,74,False,False,True,17.24,0,joint tracking,joint tracking,,
+flip,74,True,False,True,11.62,0,,joint tracking,,
+yaw,74,True,False,True,17.5,0,,joint tracking,,
+tilt,74,True,False,True,17.28,0,,joint tracking,,
+drift,74,False,False,True,17.2,0,joint tracking,joint tracking,,
+offset,74,False,False,True,17.14,0,joint tracking,joint tracking,,
+depth,74,True,False,True,17.42,0,,joint tracking,,
+spacing,74,False,False,True,17.24,0,joint tracking,joint tracking,,
+noise,74,False,False,True,17.24,0,joint tracking,joint tracking,,
+arc,74,False,False,True,17.24,0,joint tracking,joint tracking,,
+jitter,74,False,False,True,17.12,0,joint tracking,joint tracking,,
+release,74,False,False,True,17.14,0,joint tracking,joint tracking,,
+linear,74,True,False,True,17.24,0,,joint tracking,,
+ease,74,False,False,True,17.24,0,joint tracking,joint tracking,,
+stops,74,False,False,True,17.24,0,joint tracking,joint tracking,,
+gate,74,False,False,True,17.24,0,joint tracking,joint tracking,,
+speed,74,False,False,True,16.74,0,joint tracking,joint tracking,,
+rotation,74,False,False,True,10.72,0,joint tracking,joint tracking,,
+return,74,False,False,True,14.66,0,joint tracking,joint tracking,,
+intact,75,True,False,True,17.26,0,,joint tracking,,
+flip,75,True,False,True,11.72,0,,joint tracking,,
+yaw,75,False,False,True,17.48,0,joint tracking,joint tracking,,
+tilt,75,True,False,True,17.24,0,,joint tracking,,
+drift,75,True,False,True,17.22,0,,joint tracking,,
+offset,75,True,False,True,17.24,0,,joint tracking,,
+depth,75,True,False,True,17.18,0,,joint tracking,,
+spacing,75,True,False,True,17.26,0,,joint tracking,,
+noise,75,True,False,True,17.26,0,,joint tracking,,
+arc,75,True,False,True,17.26,0,,joint tracking,,
+jitter,75,True,False,True,17.32,0,,joint tracking,,
+release,75,True,False,True,17.16,0,,joint tracking,,
+linear,75,True,True,True,17.26,0,,,,
+ease,75,True,False,True,17.26,0,,joint tracking,,
+stops,75,True,True,True,17.26,0,,,,
+gate,75,True,False,True,17.26,0,,joint tracking,,
+speed,75,False,False,True,16.82,0,joint tracking,joint tracking,,
+rotation,75,False,False,True,10.8,0,joint tracking,joint tracking,,
+return,75,True,False,True,14.66,0,,joint tracking,,
+intact,76,True,False,True,11.28,0,,joint tracking,,
+flip,76,True,False,True,11.28,0,,joint tracking,,
+yaw,76,True,False,True,11.4,0,,joint tracking,,
+tilt,76,True,False,True,11.28,0,,joint tracking,,
+drift,76,True,False,True,11.3,0,,joint tracking,,
+offset,76,True,False,True,11.28,0,,joint tracking,,
+depth,76,True,False,True,11.32,0,,joint tracking,,
+spacing,76,True,False,True,11.28,0,,joint tracking,,
+noise,76,True,False,True,11.28,0,,joint tracking,,
+arc,76,True,False,True,11.28,0,,joint tracking,,
+jitter,76,True,False,True,11.36,0,,joint tracking,,
+release,76,True,False,True,11.08,0,,joint tracking,,
+linear,76,True,False,True,11.28,0,,joint tracking,,
+ease,76,True,True,True,11.28,0,,,,
+stops,76,True,False,True,11.28,0,,joint tracking,,
+gate,76,True,False,True,11.28,0,,joint tracking,,
+speed,76,True,False,True,10.56,0,,joint tracking,,
+rotation,76,False,False,True,10.66,0,joint tracking,joint tracking,,
+return,76,True,True,True,10.66,0,,,,
+intact,77,True,False,True,11.64,0,,joint tracking,,
+flip,77,True,False,True,11.64,0,,joint tracking,,
+yaw,77,True,False,True,11.62,0,,joint tracking,,
+tilt,77,True,False,True,11.64,0,,joint tracking,,
+drift,77,True,False,True,11.66,0,,joint tracking,,
+offset,77,True,False,True,11.5,0,,joint tracking,,
+depth,77,True,False,True,11.68,0,,joint tracking,,
+spacing,77,True,False,True,11.64,0,,joint tracking,,
+noise,77,True,False,True,11.64,0,,joint tracking,,
+arc,77,True,False,True,11.64,0,,joint tracking,,
+jitter,77,True,False,True,11.66,0,,joint tracking,,
+release,77,True,False,True,11.54,0,,joint tracking,,
+linear,77,True,False,True,11.64,0,,joint tracking,,
+ease,77,True,True,True,11.64,0,,,,
+stops,77,True,False,True,11.64,0,,joint tracking,,
+gate,77,True,False,True,11.64,0,,joint tracking,,
+speed,77,True,False,True,10.68,0,,joint tracking,,
+rotation,77,False,False,True,10.84,0,joint tracking,joint tracking,,
+return,77,True,True,True,10.84,0,,,,
+intact,78,True,True,True,11.2,0,,,27,False
+flip,78,True,True,True,11.2,0,,,27,False
+yaw,78,True,True,True,11.08,0,,,27,True
+tilt,78,True,True,True,11.16,0,,,27,True
+drift,78,True,True,True,11.22,0,,,27,True
+offset,78,True,True,True,11.18,0,,,27,True
+depth,78,True,True,True,11.28,0,,,27,True
+spacing,78,True,True,True,11.2,0,,,27,True
+noise,78,True,True,True,11.2,0,,,27,True
+arc,78,True,False,True,11.2,0,,joint tracking,27,True
+jitter,78,True,True,True,11.4,0,,,27,True
+release,78,True,True,True,11.16,0,,,27,True
+linear,78,True,True,True,11.2,0,,,27,True
+ease,78,True,True,True,11.2,0,,,27,True
+stops,78,True,True,True,11.2,0,,,27,True
+gate,78,True,True,True,11.2,0,,,27,True
+speed,78,True,True,True,10.68,0,,,27,True
+rotation,78,False,False,True,10.32,0,joint tracking,joint tracking,27,True
+return,78,True,True,True,10.32,0,,,27,True
+intact,79,True,True,True,11.24,0,,,28,False
+flip,79,True,True,True,11.24,0,,,28,False
+yaw,79,True,True,True,11.18,0,,,28,True
+tilt,79,True,True,True,11.2,0,,,28,True
+drift,79,True,True,True,11.28,0,,,28,True
+offset,79,True,True,True,11.18,0,,,28,True
+depth,79,True,True,True,11.32,0,,,28,True
+spacing,79,True,True,True,11.24,0,,,28,True
+noise,79,True,True,True,11.24,0,,,28,True
+arc,79,True,True,True,11.24,0,,,28,True
+jitter,79,True,True,True,11.28,0,,,28,True
+release,79,True,True,True,11.26,0,,,28,True
+linear,79,True,True,True,11.24,0,,,28,True
+ease,79,True,True,True,11.24,0,,,28,True
+stops,79,True,True,True,11.24,0,,,28,True
+gate,79,True,True,True,11.24,0,,,28,True
+speed,79,True,True,True,10.66,0,,,28,True
+rotation,79,False,False,True,10.44,0,joint tracking,joint tracking,28,True
+return,79,True,True,True,10.44,0,,,28,True
+intact,80,False,False,False,17.14,0,joint tracking,,,
+flip,80,True,False,True,11.04,0,,joint tracking,,
+yaw,80,False,False,False,17.14,0,joint tracking,,,
+tilt,80,False,False,True,17.12,0,joint tracking,joint tracking,,
+drift,80,False,False,False,17.18,0,joint tracking,,,
+offset,80,False,False,False,17.04,0,joint tracking,,,
+depth,80,False,False,False,17.14,0,joint tracking,,,
+spacing,80,False,False,False,17.14,0,joint tracking,,,
+noise,80,False,False,False,17.14,0,joint tracking,,,
+arc,80,False,False,False,17.14,0,joint tracking,,,
+jitter,80,False,False,False,17.2,0,joint tracking,,,
+release,80,False,False,False,17.28,0,joint tracking,,,
+linear,80,False,False,False,17.14,0,joint tracking,,,
+ease,80,False,False,True,17.14,0,joint tracking,joint tracking,,
+stops,80,False,False,False,17.14,0,joint tracking,,,
+gate,80,False,False,False,17.14,0,joint tracking,,,
+speed,80,False,False,False,16.66,0,joint tracking,,,
+rotation,80,False,False,True,10.28,0,joint tracking,joint tracking,,
+return,80,False,False,False,14.44,0,joint tracking,,,
+intact,81,True,False,True,11.1,0,,joint tracking,,
+flip,81,True,False,True,11.1,0,,joint tracking,,
+yaw,81,True,False,True,11.22,0,,joint tracking,,
+tilt,81,True,False,True,11.12,0,,joint tracking,,
+drift,81,True,False,True,11.14,0,,joint tracking,,
+offset,81,True,False,True,11.0,0,,joint tracking,,
+depth,81,True,False,True,11.08,0,,joint tracking,,
+spacing,81,True,False,True,11.1,0,,joint tracking,,
+noise,81,True,False,True,11.1,0,,joint tracking,,
+arc,81,True,False,True,11.1,0,,joint tracking,,
+jitter,81,True,False,True,11.2,0,,joint tracking,,
+release,81,True,False,True,11.04,0,,joint tracking,,
+linear,81,True,False,True,11.1,0,,joint tracking,,
+ease,81,True,True,True,11.1,0,,,,
+stops,81,True,False,True,11.1,0,,joint tracking,,
+gate,81,True,False,True,11.1,0,,joint tracking,,
+speed,81,True,False,True,10.56,0,,joint tracking,,
+rotation,81,False,False,True,10.6,0,joint tracking,joint tracking,,
+return,81,True,True,True,10.46,0,,,,
+intact,82,True,False,True,10.84,0,,joint tracking,,
+flip,82,True,False,True,10.84,0,,joint tracking,,
+yaw,82,True,False,True,10.76,0,,joint tracking,,
+tilt,82,True,False,True,10.84,0,,joint tracking,,
+drift,82,True,False,True,10.8,0,,joint tracking,,
+offset,82,True,False,True,10.72,0,,joint tracking,,
+depth,82,True,False,True,10.98,0,,joint tracking,,
+spacing,82,True,False,True,10.84,0,,joint tracking,,
+noise,82,True,False,True,10.84,0,,joint tracking,,
+arc,82,True,False,True,10.84,0,,joint tracking,,
+jitter,82,True,False,True,11.04,0,,joint tracking,,
+release,82,True,False,True,10.96,0,,joint tracking,,
+linear,82,True,False,True,10.84,0,,joint tracking,,
+ease,82,True,True,True,10.84,0,,,,
+stops,82,True,False,True,10.84,0,,joint tracking,,
+gate,82,True,False,True,10.84,0,,joint tracking,,
+speed,82,True,False,True,10.56,0,,joint tracking,,
+rotation,82,False,False,True,10.08,0,joint tracking,joint tracking,,
+return,82,True,False,True,9.9,0,,joint tracking,,
+intact,83,True,True,True,11.42,0,,,29,False
+flip,83,True,True,True,11.42,0,,,29,False
+yaw,83,True,True,True,11.36,0,,,29,True
+tilt,83,True,True,True,11.4,0,,,29,True
+drift,83,True,True,True,11.36,0,,,29,True
+offset,83,True,True,True,11.3,0,,,29,True
+depth,83,True,True,True,11.42,0,,,29,True
+spacing,83,True,True,True,11.42,0,,,29,True
+noise,83,True,True,True,11.42,0,,,29,True
+arc,83,True,True,True,11.42,0,,,29,True
+jitter,83,True,True,True,11.48,0,,,29,True
+release,83,True,True,True,11.5,0,,,29,True
+linear,83,True,True,True,11.42,0,,,29,True
+ease,83,True,True,True,11.42,0,,,29,True
+stops,83,True,True,True,11.42,0,,,29,True
+gate,83,True,True,True,11.42,0,,,29,True
+speed,83,True,True,True,10.68,0,,,29,True
+rotation,83,False,False,True,10.54,0,joint tracking,joint tracking,29,True
+return,83,True,True,True,10.54,0,,,29,True
+intact,84,True,False,True,11.34,0,,joint tracking,,
+flip,84,True,False,True,11.34,0,,joint tracking,,
+yaw,84,True,False,True,11.4,0,,joint tracking,,
+tilt,84,True,False,True,11.34,0,,joint tracking,,
+drift,84,True,False,True,11.32,0,,joint tracking,,
+offset,84,True,False,True,11.24,0,,joint tracking,,
+depth,84,True,False,True,11.36,0,,joint tracking,,
+spacing,84,True,False,True,11.34,0,,joint tracking,,
+noise,84,True,False,True,11.34,0,,joint tracking,,
+arc,84,True,False,True,11.34,0,,joint tracking,,
+jitter,84,True,False,True,11.26,0,,joint tracking,,
+release,84,True,False,True,11.22,0,,joint tracking,,
+linear,84,True,False,True,11.34,0,,joint tracking,,
+ease,84,True,True,True,11.34,0,,,,
+stops,84,True,False,True,11.34,0,,joint tracking,,
+gate,84,True,False,True,11.34,0,,joint tracking,,
+speed,84,True,False,True,10.66,0,,joint tracking,,
+rotation,84,False,False,True,10.6,0,joint tracking,joint tracking,,
+return,84,True,True,True,10.6,0,,,,
+intact,85,True,False,True,11.78,0,,joint tracking,,
+flip,85,True,False,True,11.78,0,,joint tracking,,
+yaw,85,True,False,True,11.72,0,,joint tracking,,
+tilt,85,True,False,True,11.76,0,,joint tracking,,
+drift,85,True,True,True,11.8,0,,,,
+offset,85,True,True,True,11.68,0,,,,
+depth,85,True,False,True,11.62,0,,joint tracking,,
+spacing,85,True,False,True,11.78,0,,joint tracking,,
+noise,85,True,False,True,11.78,0,,joint tracking,,
+arc,85,True,False,True,11.78,0,,joint tracking,,
+jitter,85,True,False,True,11.72,0,,joint tracking,,
+release,85,True,False,True,11.96,0,,joint tracking,,
+linear,85,True,False,True,11.78,0,,joint tracking,,
+ease,85,True,True,True,11.78,0,,,,
+stops,85,True,False,True,11.78,0,,joint tracking,,
+gate,85,True,False,True,11.78,0,,joint tracking,,
+speed,85,True,False,True,10.4,0,,joint tracking,,
+rotation,85,False,False,True,10.98,0,joint tracking,joint tracking,,
+return,85,True,True,True,10.98,0,,,,
+intact,86,True,True,True,11.34,0,,,30,False
+flip,86,True,True,True,11.34,0,,,30,False
+yaw,86,True,True,True,11.34,0,,,30,True
+tilt,86,True,True,True,11.36,0,,,30,True
+drift,86,True,True,True,11.3,0,,,30,True
+offset,86,True,True,True,11.32,0,,,30,True
+depth,86,True,True,True,11.34,0,,,30,True
+spacing,86,True,True,True,11.34,0,,,30,True
+noise,86,True,True,True,11.34,0,,,30,True
+arc,86,True,True,True,11.34,0,,,30,True
+jitter,86,True,True,True,11.2,0,,,30,True
+release,86,True,True,True,11.44,0,,,30,True
+linear,86,True,True,True,11.34,0,,,30,True
+ease,86,True,True,True,11.34,0,,,30,True
+stops,86,True,True,True,11.34,0,,,30,True
+gate,86,True,True,True,11.34,0,,,30,True
+speed,86,True,False,True,10.5,0,,joint tracking,30,True
+rotation,86,False,False,True,10.52,0,joint tracking,joint tracking,30,True
+return,86,True,True,True,10.52,0,,,30,True
+intact,87,True,True,True,11.24,0,,,31,False
+flip,87,True,True,True,11.24,0,,,31,False
+yaw,87,True,True,True,11.24,0,,,31,True
+tilt,87,True,True,True,11.22,0,,,31,True
+drift,87,True,True,True,11.2,0,,,31,True
+offset,87,True,True,True,11.2,0,,,31,True
+depth,87,True,True,True,11.12,0,,,31,True
+spacing,87,True,True,True,11.24,0,,,31,True
+noise,87,True,True,True,11.24,0,,,31,True
+arc,87,True,True,True,11.24,0,,,31,True
+jitter,87,True,True,True,11.48,0,,,31,True
+release,87,True,True,True,11.34,0,,,31,True
+linear,87,True,True,True,11.24,0,,,31,True
+ease,87,True,True,True,11.24,0,,,31,True
+stops,87,True,True,True,11.24,0,,,31,True
+gate,87,True,True,True,11.24,0,,,31,True
+speed,87,True,True,True,10.44,0,,,31,True
+rotation,87,False,False,True,10.46,0,joint tracking,joint tracking,31,True
+return,87,True,True,True,10.46,0,,,31,True
+intact,88,True,False,True,11.06,0,,joint tracking,,
+flip,88,True,False,True,11.06,0,,joint tracking,,
+yaw,88,True,False,True,11.02,0,,joint tracking,,
+tilt,88,True,False,True,11.04,0,,joint tracking,,
+drift,88,True,False,True,11.04,0,,joint tracking,,
+offset,88,True,False,True,10.92,0,,joint tracking,,
+depth,88,True,False,True,11.06,0,,joint tracking,,
+spacing,88,True,False,True,11.06,0,,joint tracking,,
+noise,88,True,False,True,11.06,0,,joint tracking,,
+arc,88,True,False,True,11.06,0,,joint tracking,,
+jitter,88,True,False,True,11.18,0,,joint tracking,,
+release,88,True,False,True,11.18,0,,joint tracking,,
+linear,88,True,False,True,11.06,0,,joint tracking,,
+ease,88,True,True,True,11.06,0,,,,
+stops,88,True,False,True,11.06,0,,joint tracking,,
+gate,88,True,False,True,11.06,0,,joint tracking,,
+speed,88,True,False,True,10.5,0,,joint tracking,,
+rotation,88,False,False,True,10.32,0,joint tracking,joint tracking,,
+return,88,True,True,True,10.2,0,,,,
+intact,89,True,False,True,11.72,0,,joint tracking,,
+flip,89,True,False,True,11.72,0,,joint tracking,,
+yaw,89,True,False,True,11.74,0,,joint tracking,,
+tilt,89,True,False,True,11.72,0,,joint tracking,,
+drift,89,True,True,True,11.7,0,,,,
+offset,89,True,False,True,11.76,0,,joint tracking,,
+depth,89,True,False,True,11.62,0,,joint tracking,,
+spacing,89,True,False,True,11.72,0,,joint tracking,,
+noise,89,True,False,True,11.72,0,,joint tracking,,
+arc,89,True,False,True,11.72,0,,joint tracking,,
+jitter,89,True,True,True,11.6,0,,,,
+release,89,True,False,True,11.54,0,,joint tracking,,
+linear,89,True,False,True,11.72,0,,joint tracking,,
+ease,89,True,True,True,11.72,0,,,,
+stops,89,True,False,True,11.72,0,,joint tracking,,
+gate,89,True,False,True,11.72,0,,joint tracking,,
+speed,89,True,False,True,10.72,0,,joint tracking,,
+rotation,89,False,False,True,10.92,0,joint tracking,joint tracking,,
+return,89,True,False,True,10.92,0,,joint tracking,,
+intact,90,True,False,True,11.58,0,,joint tracking,,
+flip,90,True,False,True,11.58,0,,joint tracking,,
+yaw,90,True,False,True,11.58,0,,joint tracking,,
+tilt,90,True,True,True,11.58,0,,,,
+drift,90,True,False,True,11.6,0,,joint tracking,,
+offset,90,True,False,True,11.6,0,,joint tracking,,
+depth,90,True,False,True,11.6,0,,joint tracking,,
+spacing,90,True,True,True,11.58,0,,,,
+noise,90,True,True,True,11.58,0,,,,
+arc,90,True,False,True,11.58,0,,joint tracking,,
+jitter,90,True,False,True,11.42,0,,joint tracking,,
+release,90,True,False,True,11.52,0,,joint tracking,,
+linear,90,True,False,True,11.58,0,,joint tracking,,
+ease,90,True,True,True,11.58,0,,,,
+stops,90,True,False,True,11.58,0,,joint tracking,,
+gate,90,True,False,True,11.58,0,,joint tracking,,
+speed,90,True,False,True,10.76,0,,joint tracking,,
+rotation,90,False,False,True,10.8,0,joint tracking,joint tracking,,
+return,90,True,False,True,10.8,0,,joint tracking,,
+intact,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+flip,91,True,True,True,11.4,0,,,,
+yaw,91,False,False,True,17.44,0,joint tracking,joint tracking,,
+tilt,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+drift,91,False,False,True,17.52,0,joint tracking,joint tracking,,
+offset,91,False,False,True,17.46,0,joint tracking,joint tracking,,
+depth,91,False,False,True,17.34,0,joint tracking,joint tracking,,
+spacing,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+noise,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+arc,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+jitter,91,False,False,True,17.42,0,joint tracking,joint tracking,,
+release,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+linear,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+ease,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+stops,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+gate,91,False,False,True,17.48,0,joint tracking,joint tracking,,
+speed,91,False,False,True,16.92,0,joint tracking,joint tracking,,
+rotation,91,False,False,True,10.58,0,joint tracking,joint tracking,,
+return,91,False,False,True,14.78,0,joint tracking,joint tracking,,
+intact,92,True,True,True,11.8,0,,,32,False
+flip,92,True,True,True,11.8,0,,,32,False
+yaw,92,True,True,True,11.66,0,,,32,True
+tilt,92,True,True,True,11.78,0,,,32,True
+drift,92,True,True,True,11.78,0,,,32,True
+offset,92,True,True,True,11.78,0,,,32,True
+depth,92,True,True,True,11.72,0,,,32,True
+spacing,92,True,True,True,11.8,0,,,32,True
+noise,92,True,True,True,11.8,0,,,32,True
+arc,92,True,True,True,11.8,0,,,32,True
+jitter,92,True,True,True,11.72,0,,,32,True
+release,92,True,True,True,11.82,0,,,32,True
+linear,92,True,True,True,11.8,0,,,32,True
+ease,92,True,True,True,11.8,0,,,32,True
+stops,92,True,True,True,11.8,0,,,32,True
+gate,92,True,True,True,11.8,0,,,32,True
+speed,92,True,False,True,10.76,0,,joint tracking,32,True
+rotation,92,False,False,True,10.88,0,joint tracking,joint tracking,32,True
+return,92,True,True,True,10.88,0,,,32,True
+intact,93,True,False,True,11.38,0,,joint tracking,,
+flip,93,True,False,True,11.38,0,,joint tracking,,
+yaw,93,True,True,True,11.48,0,,,,
+tilt,93,True,False,True,11.36,0,,joint tracking,,
+drift,93,True,True,True,11.42,0,,,,
+offset,93,True,False,True,11.32,0,,joint tracking,,
+depth,93,True,True,True,11.38,0,,,,
+spacing,93,True,False,True,11.38,0,,joint tracking,,
+noise,93,True,False,True,11.38,0,,joint tracking,,
+arc,93,True,True,True,11.38,0,,,,
+jitter,93,True,True,True,11.58,0,,,,
+release,93,True,True,True,11.22,0,,,,
+linear,93,True,False,True,11.38,0,,joint tracking,,
+ease,93,True,True,True,11.38,0,,,,
+stops,93,True,True,True,11.38,0,,,,
+gate,93,True,False,True,11.38,0,,joint tracking,,
+speed,93,True,True,True,10.58,0,,,,
+rotation,93,False,False,True,10.76,0,joint tracking,joint tracking,,
+return,93,True,True,True,10.76,0,,,,
+intact,94,True,False,True,11.34,0,,joint tracking,,
+flip,94,True,False,True,11.34,0,,joint tracking,,
+yaw,94,True,False,True,11.28,0,,joint tracking,,
+tilt,94,True,False,True,11.36,0,,joint tracking,,
+drift,94,True,False,True,11.36,0,,joint tracking,,
+offset,94,True,False,True,11.22,0,,joint tracking,,
+depth,94,True,False,True,11.38,0,,joint tracking,,
+spacing,94,True,False,True,11.34,0,,joint tracking,,
+noise,94,True,False,True,11.34,0,,joint tracking,,
+arc,94,False,False,True,11.34,0,joint tracking,joint tracking,,
+jitter,94,True,False,True,11.46,0,,joint tracking,,
+release,94,True,False,True,11.22,0,,joint tracking,,
+linear,94,True,False,True,11.34,0,,joint tracking,,
+ease,94,True,True,True,11.34,0,,,,
+stops,94,True,False,True,11.34,0,,joint tracking,,
+gate,94,True,False,True,11.34,0,,joint tracking,,
+speed,94,True,False,True,10.74,0,,joint tracking,,
+rotation,94,False,False,True,10.7,0,joint tracking,joint tracking,,
+return,94,True,False,True,10.52,0,,joint tracking,,
+intact,95,True,False,True,11.46,0,,joint tracking,,
+flip,95,True,False,True,11.46,0,,joint tracking,,
+yaw,95,True,False,True,11.42,0,,joint tracking,,
+tilt,95,True,False,True,11.46,0,,joint tracking,,
+drift,95,True,False,True,11.5,0,,joint tracking,,
+offset,95,True,False,True,11.38,0,,joint tracking,,
+depth,95,True,False,True,11.46,0,,joint tracking,,
+spacing,95,True,False,True,11.46,0,,joint tracking,,
+noise,95,True,False,True,11.46,0,,joint tracking,,
+arc,95,True,False,True,11.46,0,,joint tracking,,
+jitter,95,True,False,True,11.5,0,,joint tracking,,
+release,95,True,False,True,11.56,0,,joint tracking,,
+linear,95,True,False,True,11.46,0,,joint tracking,,
+ease,95,True,True,True,11.46,0,,,,
+stops,95,True,False,True,11.46,0,,joint tracking,,
+gate,95,True,False,True,11.46,0,,joint tracking,,
+speed,95,True,False,True,10.42,0,,joint tracking,,
+rotation,95,False,False,True,10.68,0,joint tracking,joint tracking,,
+return,95,True,True,True,10.68,0,,,,
+intact,96,True,True,True,11.42,0,,,33,False
+flip,96,True,True,True,11.42,0,,,33,False
+yaw,96,True,True,True,11.34,0,,,33,True
+tilt,96,True,True,True,11.46,0,,,33,True
+drift,96,True,True,True,11.44,0,,,33,True
+offset,96,True,False,True,11.3,0,,joint tracking,33,True
+depth,96,True,True,True,11.3,0,,,33,True
+spacing,96,True,True,True,11.42,0,,,33,True
+noise,96,True,True,True,11.42,0,,,33,True
+arc,96,True,True,True,11.42,0,,,33,True
+jitter,96,True,True,True,11.46,0,,,33,True
+release,96,True,True,True,11.52,0,,,33,True
+linear,96,True,True,True,11.42,0,,,33,True
+ease,96,True,True,True,11.42,0,,,33,True
+stops,96,True,True,True,11.42,0,,,33,True
+gate,96,True,True,True,11.42,0,,,33,True
+speed,96,True,False,True,10.5,0,,joint tracking,33,True
+rotation,96,False,False,True,10.6,0,joint tracking,joint tracking,33,True
+return,96,True,True,True,10.6,0,,,33,True
+intact,97,True,False,True,11.86,0,,joint tracking,,
+flip,97,True,False,True,11.86,0,,joint tracking,,
+yaw,97,True,False,True,11.82,0,,joint tracking,,
+tilt,97,True,True,True,11.88,0,,,,
+drift,97,True,False,True,11.86,0,,joint tracking,,
+offset,97,True,False,True,11.82,0,,joint tracking,,
+depth,97,True,False,True,11.74,0,,joint tracking,,
+spacing,97,True,True,True,11.86,0,,,,
+noise,97,True,False,True,11.86,0,,joint tracking,,
+arc,97,True,False,True,11.86,0,,joint tracking,,
+jitter,97,True,False,True,11.72,0,,joint tracking,,
+release,97,True,False,True,11.84,0,,joint tracking,,
+linear,97,True,False,True,11.86,0,,joint tracking,,
+ease,97,True,True,True,11.86,0,,,,
+stops,97,True,False,True,11.86,0,,joint tracking,,
+gate,97,True,False,True,11.86,0,,joint tracking,,
+speed,97,True,False,True,10.78,0,,joint tracking,,
+rotation,97,False,False,True,11.02,0,joint tracking,joint tracking,,
+return,97,True,False,True,11.02,0,,joint tracking,,
+intact,98,True,False,True,10.9,0,,joint tracking,,
+flip,98,True,False,True,10.9,0,,joint tracking,,
+yaw,98,True,False,True,10.82,0,,joint tracking,,
+tilt,98,True,False,True,10.92,0,,joint tracking,,
+drift,98,True,False,True,10.84,0,,joint tracking,,
+offset,98,True,False,True,10.8,0,,joint tracking,,
+depth,98,True,False,True,10.96,0,,joint tracking,,
+spacing,98,True,False,True,10.9,0,,joint tracking,,
+noise,98,True,False,True,10.9,0,,joint tracking,,
+arc,98,True,False,True,10.9,0,,joint tracking,,
+jitter,98,True,False,True,11.12,0,,joint tracking,,
+release,98,True,False,True,11.1,0,,joint tracking,,
+linear,98,True,False,True,10.9,0,,joint tracking,,
+ease,98,True,True,True,10.9,0,,,,
+stops,98,True,False,True,10.9,0,,joint tracking,,
+gate,98,True,False,True,10.9,0,,joint tracking,,
+speed,98,True,False,True,10.48,0,,joint tracking,,
+rotation,98,False,False,True,10.12,0,joint tracking,joint tracking,,
+return,98,True,True,True,10.0,0,,,,
+intact,99,True,True,True,11.38,0,,,34,False
+flip,99,True,True,True,11.38,0,,,34,False
+yaw,99,True,True,True,11.4,0,,,34,True
+tilt,99,True,False,True,11.4,0,,joint tracking,34,True
+drift,99,True,False,True,11.4,0,,joint tracking,34,True
+offset,99,True,True,True,11.38,0,,,34,True
+depth,99,True,False,True,11.46,0,,joint tracking,34,True
+spacing,99,True,True,True,11.38,0,,,34,True
+noise,99,True,True,True,11.38,0,,,34,True
+arc,99,True,False,True,11.38,0,,joint tracking,34,True
+jitter,99,True,True,True,11.26,0,,,34,True
+release,99,True,False,True,11.3,0,,joint tracking,34,True
+linear,99,True,True,True,11.38,0,,,34,True
+ease,99,True,True,True,11.38,0,,,34,True
+stops,99,True,True,True,11.38,0,,,34,True
+gate,99,True,True,True,11.38,0,,,34,True
+speed,99,True,False,True,10.68,0,,joint tracking,34,True
+rotation,99,False,False,True,10.64,0,joint tracking,joint tracking,34,True
+return,99,True,True,True,10.64,0,,,34,True
+intact,100,True,False,True,11.02,0,,joint tracking,,
+flip,100,True,False,True,11.02,0,,joint tracking,,
+yaw,100,True,False,True,11.06,0,,joint tracking,,
+tilt,100,True,True,True,11.04,0,,,,
+drift,100,True,False,True,11.04,0,,joint tracking,,
+offset,100,True,False,True,11.06,0,,joint tracking,,
+depth,100,True,False,True,11.04,0,,joint tracking,,
+spacing,100,True,False,True,11.02,0,,joint tracking,,
+noise,100,True,False,True,11.02,0,,joint tracking,,
+arc,100,True,False,True,11.02,0,,joint tracking,,
+jitter,100,True,False,True,11.04,0,,joint tracking,,
+release,100,True,False,True,11.22,0,,joint tracking,,
+linear,100,True,False,True,11.02,0,,joint tracking,,
+ease,100,True,True,True,11.02,0,,,,
+stops,100,True,False,True,11.02,0,,joint tracking,,
+gate,100,True,False,True,11.02,0,,joint tracking,,
+speed,100,True,False,True,10.48,0,,joint tracking,,
+rotation,100,False,False,True,10.24,0,joint tracking,joint tracking,,
+return,100,True,True,True,10.24,0,,,,
+intact,101,True,False,True,11.28,0,,joint tracking,,
+flip,101,True,False,True,11.28,0,,joint tracking,,
+yaw,101,True,False,True,11.16,0,,joint tracking,,
+tilt,101,True,False,True,11.28,0,,joint tracking,,
+drift,101,True,False,True,11.3,0,,joint tracking,,
+offset,101,True,False,True,11.3,0,,joint tracking,,
+depth,101,True,False,True,11.38,0,,joint tracking,,
+spacing,101,True,False,True,11.28,0,,joint tracking,,
+noise,101,True,False,True,11.28,0,,joint tracking,,
+arc,101,True,False,True,11.28,0,,joint tracking,,
+jitter,101,True,False,True,11.3,0,,joint tracking,,
+release,101,True,False,True,11.14,0,,joint tracking,,
+linear,101,True,False,True,11.28,0,,joint tracking,,
+ease,101,True,True,True,11.28,0,,,,
+stops,101,True,False,True,11.28,0,,joint tracking,,
+gate,101,True,False,True,11.28,0,,joint tracking,,
+speed,101,True,False,True,10.76,0,,joint tracking,,
+rotation,101,False,False,True,10.42,0,joint tracking,joint tracking,,
+return,101,True,True,True,10.42,0,,,,
+intact,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+flip,102,True,True,True,11.48,0,,,,
+yaw,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+tilt,102,False,False,True,17.32,0,joint tracking,joint tracking,,
+drift,102,False,False,True,17.4,0,joint tracking,joint tracking,,
+offset,102,False,False,True,17.26,0,joint tracking,joint tracking,,
+depth,102,False,False,True,17.24,0,joint tracking,joint tracking,,
+spacing,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+noise,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+arc,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+jitter,102,False,False,True,17.46,0,joint tracking,joint tracking,,
+release,102,False,False,True,17.3,0,joint tracking,joint tracking,,
+linear,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+ease,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+stops,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+gate,102,False,False,True,17.34,0,joint tracking,joint tracking,,
+speed,102,False,False,True,16.86,0,joint tracking,joint tracking,,
+rotation,102,False,False,True,10.78,0,joint tracking,joint tracking,,
+return,102,False,False,True,14.6,0,joint tracking,joint tracking,,
+intact,103,False,False,True,17.42,0,joint tracking,joint tracking,,
+flip,103,True,True,True,11.6,0,,,,
+yaw,103,True,False,True,17.4,0,,joint tracking,,
+tilt,103,False,False,True,17.4,0,joint tracking,joint tracking,,
+drift,103,False,False,True,17.46,0,joint tracking,joint tracking,,
+offset,103,False,False,True,17.36,0,joint tracking,joint tracking,,
+depth,103,False,False,True,17.48,0,joint tracking,joint tracking,,
+spacing,103,False,False,True,17.42,0,joint tracking,joint tracking,,
+noise,103,False,False,True,17.42,0,joint tracking,joint tracking,,
+arc,103,False,False,False,17.42,0,joint tracking,,,
+jitter,103,False,False,True,17.34,0,joint tracking,joint tracking,,
+release,103,False,False,True,17.32,0,joint tracking,joint tracking,,
+linear,103,False,False,True,17.42,0,joint tracking,joint tracking,,
+ease,103,False,False,True,17.42,0,joint tracking,joint tracking,,
+stops,103,False,False,True,17.42,0,joint tracking,joint tracking,,
+gate,103,False,False,True,17.42,0,joint tracking,joint tracking,,
+speed,103,False,False,True,17.02,0,joint tracking,joint tracking,,
+rotation,103,False,False,True,10.78,0,joint tracking,joint tracking,,
+return,103,False,False,True,14.72,0,joint tracking,joint tracking,,
+intact,104,True,False,True,11.52,0,,joint tracking,,
+flip,104,True,False,True,11.52,0,,joint tracking,,
+yaw,104,True,False,True,11.38,0,,joint tracking,,
+tilt,104,True,False,True,11.5,0,,joint tracking,,
+drift,104,True,False,True,11.46,0,,joint tracking,,
+offset,104,True,False,True,11.4,0,,joint tracking,,
+depth,104,True,False,True,11.64,0,,joint tracking,,
+spacing,104,True,False,True,11.52,0,,joint tracking,,
+noise,104,True,False,True,11.52,0,,joint tracking,,
+arc,104,True,False,True,11.52,0,,joint tracking,,
+jitter,104,True,False,True,11.46,0,,joint tracking,,
+release,104,True,False,True,11.36,0,,joint tracking,,
+linear,104,True,False,True,11.52,0,,joint tracking,,
+ease,104,True,True,True,11.52,0,,,,
+stops,104,True,False,True,11.52,0,,joint tracking,,
+gate,104,True,False,True,11.52,0,,joint tracking,,
+speed,104,True,False,True,10.94,0,,joint tracking,,
+rotation,104,False,False,True,10.64,0,joint tracking,joint tracking,,
+return,104,True,True,True,10.56,0,,,,
+intact,105,True,False,True,11.9,0,,joint tracking,,
+flip,105,True,False,True,11.9,0,,joint tracking,,
+yaw,105,True,False,True,11.82,0,,joint tracking,,
+tilt,105,True,False,True,11.9,0,,joint tracking,,
+drift,105,True,False,True,11.84,0,,joint tracking,,
+offset,105,True,False,True,11.8,0,,joint tracking,,
+depth,105,True,False,True,11.68,0,,joint tracking,,
+spacing,105,True,False,True,11.9,0,,joint tracking,,
+noise,105,True,False,True,11.9,0,,joint tracking,,
+arc,105,True,False,True,11.9,0,,joint tracking,,
+jitter,105,True,True,True,12.08,0,,,,
+release,105,True,True,True,11.78,0,,,,
+linear,105,True,False,True,11.9,0,,joint tracking,,
+ease,105,True,True,True,11.9,0,,,,
+stops,105,True,False,True,11.9,0,,joint tracking,,
+gate,105,True,False,True,11.9,0,,joint tracking,,
+speed,105,True,True,True,10.8,0,,,,
+rotation,105,False,False,True,10.98,0,joint tracking,joint tracking,,
+return,105,True,True,True,10.98,0,,,,
+intact,106,True,True,True,11.56,0,,,35,False
+flip,106,True,True,True,11.56,0,,,35,False
+yaw,106,True,True,True,11.56,0,,,35,True
+tilt,106,True,False,True,11.56,0,,joint tracking,35,True
+drift,106,True,True,True,11.48,0,,,35,True
+offset,106,True,True,True,11.42,0,,,35,True
+depth,106,True,True,True,11.6,0,,,35,True
+spacing,106,True,True,True,11.56,0,,,35,True
+noise,106,True,True,True,11.56,0,,,35,True
+arc,106,True,False,True,11.56,0,,joint tracking,35,True
+jitter,106,True,True,True,11.56,0,,,35,True
+release,106,True,True,True,11.54,0,,,35,True
+linear,106,True,True,True,11.56,0,,,35,True
+ease,106,True,True,True,11.56,0,,,35,True
+stops,106,True,True,True,11.56,0,,,35,True
+gate,106,True,True,True,11.56,0,,,35,True
+speed,106,True,True,True,10.7,0,,,35,True
+rotation,106,False,False,True,10.72,0,joint tracking,joint tracking,35,True
+return,106,True,True,True,10.72,0,,,35,True
+intact,107,True,False,True,11.1,0,,joint tracking,,
+flip,107,True,False,True,11.1,0,,joint tracking,,
+yaw,107,True,False,True,11.14,0,,joint tracking,,
+tilt,107,True,False,True,11.1,0,,joint tracking,,
+drift,107,True,False,True,11.14,0,,joint tracking,,
+offset,107,True,False,True,11.08,0,,joint tracking,,
+depth,107,True,False,True,11.08,0,,joint tracking,,
+spacing,107,True,False,True,11.1,0,,joint tracking,,
+noise,107,True,False,True,11.1,0,,joint tracking,,
+arc,107,True,False,True,11.1,0,,joint tracking,,
+jitter,107,True,False,True,11.16,0,,joint tracking,,
+release,107,True,False,True,11.16,0,,joint tracking,,
+linear,107,True,False,True,11.1,0,,joint tracking,,
+ease,107,True,True,True,11.1,0,,,,
+stops,107,True,False,True,11.1,0,,joint tracking,,
+gate,107,True,False,True,11.1,0,,joint tracking,,
+speed,107,True,False,True,10.48,0,,joint tracking,,
+rotation,107,False,False,True,10.42,0,joint tracking,joint tracking,,
+return,107,True,True,True,10.42,0,,,,
+intact,108,True,False,True,17.42,0,,joint tracking,,
+flip,108,True,True,True,11.82,0,,,,
+yaw,108,True,True,True,17.62,0,,,,
+tilt,108,True,True,True,17.44,0,,,,
+drift,108,True,False,True,17.46,0,,joint tracking,,
+offset,108,True,True,True,17.36,0,,,,
+depth,108,True,False,True,17.3,0,,joint tracking,,
+spacing,108,True,False,True,17.42,0,,joint tracking,,
+noise,108,True,False,True,17.42,0,,joint tracking,,
+arc,108,True,False,True,17.42,0,,joint tracking,,
+jitter,108,True,False,True,17.32,0,,joint tracking,,
+release,108,True,False,True,17.32,0,,joint tracking,,
+linear,108,True,True,True,17.42,0,,,,
+ease,108,True,False,True,17.42,0,,joint tracking,,
+stops,108,True,False,True,17.42,0,,joint tracking,,
+gate,108,True,False,True,17.42,0,,joint tracking,,
+speed,108,False,False,True,16.72,0,joint tracking,joint tracking,,
+rotation,108,False,False,True,10.94,0,joint tracking,joint tracking,,
+return,108,True,False,True,14.9,0,,joint tracking,,
+intact,109,False,False,False,17.62,0,joint tracking,,,
+flip,109,True,False,True,11.58,0,,joint tracking,,
+yaw,109,False,False,False,17.62,0,joint tracking,,,
+tilt,109,False,False,False,17.64,0,joint tracking,,,
+drift,109,False,False,False,17.58,0,joint tracking,,,
+offset,109,False,False,False,17.58,0,joint tracking,,,
+depth,109,False,False,False,17.62,0,joint tracking,,,
+spacing,109,False,False,False,17.62,0,joint tracking,,,
+noise,109,False,False,False,17.62,0,joint tracking,joint tracking,,
+arc,109,False,False,False,17.62,0,joint tracking,,,
+jitter,109,False,False,False,17.56,0,joint tracking,,,
+release,109,False,False,False,17.44,0,joint tracking,,,
+linear,109,False,False,False,17.62,0,joint tracking,joint tracking,,
+ease,109,False,False,False,17.62,0,joint tracking,,,
+stops,109,False,False,False,17.62,0,joint tracking,,,
+gate,109,False,False,False,17.62,0,joint tracking,,,
+speed,109,False,False,False,17.0,0,joint tracking,,,
+rotation,109,False,False,True,11.08,0,joint tracking,joint tracking,,
+return,109,False,False,False,14.84,0,joint tracking,,,
+intact,110,True,False,True,11.34,0,,joint tracking,,
+flip,110,True,False,True,11.34,0,,joint tracking,,
+yaw,110,True,False,True,11.34,0,,joint tracking,,
+tilt,110,True,True,True,11.34,0,,,,
+drift,110,True,False,True,11.42,0,,joint tracking,,
+offset,110,True,False,True,11.3,0,,joint tracking,,
+depth,110,True,False,True,11.42,0,,joint tracking,,
+spacing,110,True,False,True,11.34,0,,joint tracking,,
+noise,110,True,False,True,11.34,0,,joint tracking,,
+arc,110,True,False,True,11.34,0,,joint tracking,,
+jitter,110,True,False,True,11.26,0,,joint tracking,,
+release,110,True,False,True,11.28,0,,joint tracking,,
+linear,110,True,False,True,11.34,0,,joint tracking,,
+ease,110,True,True,True,11.34,0,,,,
+stops,110,True,False,True,11.34,0,,joint tracking,,
+gate,110,True,False,True,11.34,0,,joint tracking,,
+speed,110,True,False,True,10.68,0,,joint tracking,,
+rotation,110,False,False,True,10.6,0,joint tracking,joint tracking,,
+return,110,True,True,True,10.6,0,,,,
+intact,111,True,True,True,10.92,0,,,36,False
+flip,111,True,True,True,10.92,0,,,36,False
+yaw,111,True,True,True,10.98,0,,,36,True
+tilt,111,True,True,True,10.94,0,,,36,True
+drift,111,True,True,True,10.9,0,,,36,True
+offset,111,True,False,True,10.94,0,,joint tracking,36,True
+depth,111,True,True,True,11.04,0,,,36,True
+spacing,111,True,True,True,10.92,0,,,36,True
+noise,111,True,True,True,10.92,0,,,36,True
+arc,111,True,True,True,10.92,0,,,36,True
+jitter,111,True,False,True,10.88,0,,joint tracking,36,True
+release,111,True,True,True,11.08,0,,,36,True
+linear,111,True,True,True,10.92,0,,,36,True
+ease,111,True,True,True,10.92,0,,,36,True
+stops,111,True,True,True,10.92,0,,,36,True
+gate,111,True,True,True,10.92,0,,,36,True
+speed,111,True,True,True,10.52,0,,,36,True
+rotation,111,False,False,True,10.16,0,joint tracking,joint tracking,36,True
+return,111,True,True,True,10.16,0,,,36,True
+intact,112,True,True,True,11.44,0,,,37,False
+flip,112,True,True,True,11.44,0,,,37,False
+yaw,112,True,True,True,11.46,0,,,37,True
+tilt,112,True,True,True,11.44,0,,,37,True
+drift,112,True,True,True,11.42,0,,,37,True
+offset,112,True,True,True,11.44,0,,,37,True
+depth,112,True,True,True,11.58,0,,,37,True
+spacing,112,True,True,True,11.44,0,,,37,True
+noise,112,True,True,True,11.44,0,,,37,True
+arc,112,True,True,True,11.44,0,,,37,True
+jitter,112,True,True,True,11.42,0,,,37,True
+release,112,True,True,True,11.4,0,,,37,True
+linear,112,True,True,True,11.44,0,,,37,True
+ease,112,True,True,True,11.44,0,,,37,True
+stops,112,True,True,True,11.44,0,,,37,True
+gate,112,True,True,True,11.44,0,,,37,True
+speed,112,True,True,True,10.76,0,,,37,True
+rotation,112,False,False,True,10.66,0,joint tracking,joint tracking,37,True
+return,112,True,True,True,10.66,0,,,37,True
+intact,113,True,False,True,11.22,0,,joint tracking,,
+flip,113,True,False,True,11.22,0,,joint tracking,,
+yaw,113,True,False,True,11.1,0,,joint tracking,,
+tilt,113,True,False,True,11.24,0,,joint tracking,,
+drift,113,True,False,True,11.2,0,,joint tracking,,
+offset,113,True,False,True,11.16,0,,joint tracking,,
+depth,113,True,False,True,11.34,0,,joint tracking,,
+spacing,113,True,False,True,11.22,0,,joint tracking,,
+noise,113,True,False,True,11.22,0,,joint tracking,,
+arc,113,True,False,True,11.22,0,,joint tracking,,
+jitter,113,True,True,True,11.24,0,,,,
+release,113,True,False,True,11.42,0,,joint tracking,,
+linear,113,True,False,True,11.22,0,,joint tracking,,
+ease,113,True,True,True,11.22,0,,,,
+stops,113,True,False,True,11.22,0,,joint tracking,,
+gate,113,True,False,True,11.22,0,,joint tracking,,
+speed,113,True,False,True,10.56,0,,joint tracking,,
+rotation,113,False,False,True,10.28,0,joint tracking,joint tracking,,
+return,113,True,True,True,10.28,0,,,,
+intact,114,True,False,True,11.32,0,,joint tracking,,
+flip,114,True,False,True,11.32,0,,joint tracking,,
+yaw,114,True,False,True,11.34,0,,joint tracking,,
+tilt,114,True,False,True,11.32,0,,joint tracking,,
+drift,114,True,False,True,11.36,0,,joint tracking,,
+offset,114,True,False,True,11.32,0,,joint tracking,,
+depth,114,True,False,True,11.22,0,,joint tracking,,
+spacing,114,True,True,True,11.32,0,,,,
+noise,114,True,True,True,11.32,0,,,,
+arc,114,True,False,True,11.32,0,,joint tracking,,
+jitter,114,True,False,True,11.3,0,,joint tracking,,
+release,114,True,False,True,11.3,0,,joint tracking,,
+linear,114,True,True,True,11.32,0,,,,
+ease,114,True,True,True,11.32,0,,,,
+stops,114,True,False,True,11.32,0,,joint tracking,,
+gate,114,True,False,True,11.32,0,,joint tracking,,
+speed,114,True,False,True,10.62,0,,joint tracking,,
+rotation,114,False,False,True,10.6,0,joint tracking,joint tracking,,
+return,114,True,False,True,10.6,0,,joint tracking,,
+intact,115,True,False,True,11.42,0,,joint tracking,,
+flip,115,True,False,True,11.42,0,,joint tracking,,
+yaw,115,True,False,True,11.32,0,,joint tracking,,
+tilt,115,True,False,True,11.4,0,,joint tracking,,
+drift,115,True,False,True,11.38,0,,joint tracking,,
+offset,115,True,False,True,11.32,0,,joint tracking,,
+depth,115,True,False,True,11.3,0,,joint tracking,,
+spacing,115,True,False,True,11.42,0,,joint tracking,,
+noise,115,True,False,True,11.42,0,,joint tracking,,
+arc,115,True,False,True,11.42,0,,joint tracking,,
+jitter,115,True,False,True,11.66,0,,joint tracking,,
+release,115,True,False,True,11.26,0,,joint tracking,,
+linear,115,True,False,True,11.42,0,,joint tracking,,
+ease,115,True,True,True,11.42,0,,,,
+stops,115,True,False,True,11.42,0,,joint tracking,,
+gate,115,True,False,True,11.42,0,,joint tracking,,
+speed,115,True,False,True,10.84,0,,joint tracking,,
+rotation,115,False,False,True,10.5,0,joint tracking,joint tracking,,
+return,115,True,False,True,10.48,0,,joint tracking,,
+intact,116,True,False,True,11.24,0,,joint tracking,,
+flip,116,True,False,True,11.24,0,,joint tracking,,
+yaw,116,True,False,True,11.16,0,,joint tracking,,
+tilt,116,True,False,True,11.26,0,,joint tracking,,
+drift,116,True,False,True,11.28,0,,joint tracking,,
+offset,116,True,False,True,11.3,0,,joint tracking,,
+depth,116,True,False,True,11.2,0,,joint tracking,,
+spacing,116,True,False,True,11.24,0,,joint tracking,,
+noise,116,True,False,True,11.24,0,,joint tracking,,
+arc,116,True,False,True,11.24,0,,joint tracking,,
+jitter,116,True,True,True,11.5,0,,,,
+release,116,True,False,True,11.2,0,,joint tracking,,
+linear,116,True,False,True,11.24,0,,joint tracking,,
+ease,116,True,True,True,11.24,0,,,,
+stops,116,True,False,True,11.24,0,,joint tracking,,
+gate,116,True,False,True,11.24,0,,joint tracking,,
+speed,116,True,False,True,10.7,0,,joint tracking,,
+rotation,116,False,False,True,10.38,0,joint tracking,joint tracking,,
+return,116,True,True,True,10.38,0,,,,
+intact,117,True,True,True,11.08,0,,,38,False
+flip,117,True,True,True,11.08,0,,,38,False
+yaw,117,True,True,True,11.18,0,,,38,True
+tilt,117,True,False,True,11.06,0,,joint tracking,38,True
+drift,117,True,True,True,11.14,0,,,38,True
+offset,117,True,True,True,11.04,0,,,38,True
+depth,117,True,True,True,11.16,0,,,38,True
+spacing,117,True,True,True,11.08,0,,,38,True
+noise,117,True,True,True,11.08,0,,,38,True
+arc,117,True,True,True,11.08,0,,,38,True
+jitter,117,True,True,True,10.96,0,,,38,True
+release,117,True,True,True,11.2,0,,,38,True
+linear,117,True,True,True,11.08,0,,,38,True
+ease,117,True,True,True,11.08,0,,,38,True
+stops,117,True,True,True,11.08,0,,,38,True
+gate,117,True,True,True,11.08,0,,,38,True
+speed,117,True,True,True,10.2,0,,,38,True
+rotation,117,False,False,True,10.5,0,joint tracking,joint tracking,38,True
+return,117,True,True,True,10.5,0,,,38,True
+intact,118,True,True,True,11.26,0,,,39,False
+flip,118,True,True,True,11.26,0,,,39,False
+yaw,118,True,True,True,11.34,0,,,39,True
+tilt,118,True,True,True,11.26,0,,,39,True
+drift,118,True,True,True,11.2,0,,,39,True
+offset,118,True,True,True,11.26,0,,,39,True
+depth,118,True,True,True,11.28,0,,,39,True
+spacing,118,True,True,True,11.26,0,,,39,True
+noise,118,True,True,True,11.26,0,,,39,True
+arc,118,True,True,True,11.26,0,,,39,True
+jitter,118,True,True,True,11.3,0,,,39,True
+release,118,True,True,True,11.38,0,,,39,True
+linear,118,True,True,True,11.26,0,,,39,True
+ease,118,True,True,True,11.26,0,,,39,True
+stops,118,True,True,True,11.26,0,,,39,True
+gate,118,True,True,True,11.26,0,,,39,True
+speed,118,True,True,True,10.5,0,,,39,True
+rotation,118,False,False,True,10.5,0,joint tracking,joint tracking,39,True
+return,118,True,True,True,10.5,0,,,39,True
+intact,119,True,False,True,11.28,0,,joint tracking,,
+flip,119,True,False,True,11.28,0,,joint tracking,,
+yaw,119,True,False,True,11.4,0,,joint tracking,,
+tilt,119,True,False,True,11.24,0,,joint tracking,,
+drift,119,True,False,True,11.22,0,,joint tracking,,
+offset,119,True,False,True,11.24,0,,joint tracking,,
+depth,119,True,False,True,11.24,0,,joint tracking,,
+spacing,119,True,False,True,11.28,0,,joint tracking,,
+noise,119,True,False,True,11.28,0,,joint tracking,,
+arc,119,True,False,True,11.28,0,,joint tracking,,
+jitter,119,True,False,True,11.22,0,,joint tracking,,
+release,119,True,False,True,11.28,0,,joint tracking,,
+linear,119,True,False,True,11.28,0,,joint tracking,,
+ease,119,True,True,True,11.28,0,,,,
+stops,119,True,False,True,11.28,0,,joint tracking,,
+gate,119,True,False,True,11.28,0,,joint tracking,,
+speed,119,True,False,True,10.58,0,,joint tracking,,
+rotation,119,False,False,True,10.68,0,joint tracking,joint tracking,,
+return,119,True,False,True,10.48,0,,joint tracking,,
+intact,120,True,True,True,12.08,0,,,40,False
+flip,120,True,True,True,12.08,0,,,40,False
+yaw,120,True,True,True,12.06,0,,,40,True
+tilt,120,True,True,True,12.08,0,,,40,True
+drift,120,True,True,True,12.06,0,,,40,True
+offset,120,True,True,True,12.02,0,,,40,True
+depth,120,True,True,True,12.02,0,,,40,True
+spacing,120,True,True,True,12.08,0,,,40,True
+noise,120,True,True,True,12.08,0,,,40,True
+arc,120,True,True,True,12.08,0,,,40,True
+jitter,120,True,True,True,11.8,0,,,40,True
+release,120,True,True,True,11.98,0,,,40,True
+linear,120,True,True,True,12.08,0,,,40,True
+ease,120,True,True,True,12.08,0,,,40,True
+stops,120,True,True,True,12.08,0,,,40,True
+gate,120,True,True,True,12.08,0,,,40,True
+speed,120,True,False,True,10.76,0,,joint tracking,40,True
+rotation,120,False,False,True,11.26,0,joint tracking,joint tracking,40,True
+return,120,True,True,True,11.26,0,,,40,True
+intact,121,True,True,True,11.1,0,,,41,False
+flip,121,True,True,True,11.1,0,,,41,False
+yaw,121,True,False,True,11.18,0,,joint tracking,41,True
+tilt,121,True,True,True,11.1,0,,,41,True
+drift,121,True,False,True,11.12,0,,joint tracking,41,True
+offset,121,True,False,True,11.04,0,,joint tracking,41,True
+depth,121,True,True,True,11.22,0,,,41,True
+spacing,121,True,True,True,11.1,0,,,41,True
+noise,121,True,True,True,11.1,0,,,41,True
+arc,121,True,False,True,11.1,0,,joint tracking,41,True
+jitter,121,True,False,True,10.94,0,,joint tracking,41,True
+release,121,True,True,True,11.22,0,,,41,True
+linear,121,True,True,True,11.1,0,,,41,True
+ease,121,True,True,True,11.1,0,,,41,True
+stops,121,True,True,True,11.1,0,,,41,True
+gate,121,True,True,True,11.1,0,,,41,True
+speed,121,True,True,True,10.5,0,,,41,True
+rotation,121,False,False,True,10.4,0,joint tracking,joint tracking,41,True
+return,121,True,True,True,10.4,0,,,41,True
+intact,122,True,True,True,16.98,0,,,42,False
+flip,122,True,True,True,11.5,0,,,42,True
+yaw,122,True,True,True,17.14,0,,,42,True
+tilt,122,True,True,True,17.0,0,,,42,True
+drift,122,True,True,True,17.02,0,,,42,True
+offset,122,True,True,True,16.92,0,,,42,True
+depth,122,True,True,True,16.96,0,,,42,True
+spacing,122,True,True,True,16.98,0,,,42,True
+noise,122,True,True,True,16.98,0,,,42,True
+arc,122,True,True,True,16.98,0,,,42,True
+jitter,122,True,True,True,17.02,0,,,42,True
+release,122,True,True,True,17.1,0,,,42,True
+linear,122,True,True,True,16.98,0,,,42,True
+ease,122,True,True,True,16.98,0,,,42,True
+stops,122,True,True,True,16.98,0,,,42,True
+gate,122,True,True,True,16.98,0,,,42,True
+speed,122,True,False,True,16.58,0,,joint tracking,42,True
+rotation,122,False,False,True,10.52,0,joint tracking,joint tracking,42,True
+return,122,True,True,True,14.44,0,,,42,True
+intact,123,True,True,True,11.14,0,,,43,False
+flip,123,True,True,True,11.14,0,,,43,False
+yaw,123,True,True,True,11.24,0,,,43,True
+tilt,123,True,False,True,11.14,0,,joint tracking,43,True
+drift,123,True,True,True,11.12,0,,,43,True
+offset,123,True,True,True,11.06,0,,,43,True
+depth,123,True,True,True,11.16,0,,,43,True
+spacing,123,True,True,True,11.14,0,,,43,True
+noise,123,True,True,True,11.14,0,,,43,True
+arc,123,True,False,True,11.14,0,,joint tracking,43,True
+jitter,123,True,True,True,11.2,0,,,43,True
+release,123,True,False,True,11.32,0,,joint tracking,43,True
+linear,123,True,True,True,11.14,0,,,43,True
+ease,123,True,True,True,11.14,0,,,43,True
+stops,123,True,True,True,11.14,0,,,43,True
+gate,123,True,True,True,11.14,0,,,43,True
+speed,123,True,False,True,10.26,0,,joint tracking,43,True
+rotation,123,False,False,True,10.46,0,joint tracking,joint tracking,43,True
+return,123,True,True,True,10.46,0,,,43,True
+intact,124,True,False,True,11.12,0,,joint tracking,,
+flip,124,True,False,True,11.12,0,,joint tracking,,
+yaw,124,True,False,True,11.18,0,,joint tracking,,
+tilt,124,True,False,True,11.14,0,,joint tracking,,
+drift,124,True,False,True,11.12,0,,joint tracking,,
+offset,124,True,False,True,11.14,0,,joint tracking,,
+depth,124,True,False,True,11.1,0,,joint tracking,,
+spacing,124,True,False,True,11.12,0,,joint tracking,,
+noise,124,True,False,True,11.12,0,,joint tracking,,
+arc,124,True,False,True,11.12,0,,joint tracking,,
+jitter,124,True,False,True,11.06,0,,joint tracking,,
+release,124,True,False,True,11.32,0,,joint tracking,,
+linear,124,True,False,True,11.12,0,,joint tracking,,
+ease,124,True,True,True,11.12,0,,,,
+stops,124,True,False,True,11.12,0,,joint tracking,,
+gate,124,True,False,True,11.12,0,,joint tracking,,
+speed,124,True,False,True,10.36,0,,joint tracking,,
+rotation,124,False,False,True,10.36,0,joint tracking,joint tracking,,
+return,124,True,True,True,10.36,0,,,,
+intact,125,True,False,True,11.38,0,,joint tracking,,
+flip,125,True,False,True,11.38,0,,joint tracking,,
+yaw,125,True,False,True,11.3,0,,joint tracking,,
+tilt,125,True,False,True,11.4,0,,joint tracking,,
+drift,125,True,False,True,11.44,0,,joint tracking,,
+offset,125,True,False,True,11.26,0,,joint tracking,,
+depth,125,True,False,True,11.42,0,,joint tracking,,
+spacing,125,True,False,True,11.38,0,,joint tracking,,
+noise,125,True,False,True,11.38,0,,joint tracking,,
+arc,125,True,False,True,11.38,0,,joint tracking,,
+jitter,125,True,False,True,11.26,0,,joint tracking,,
+release,125,True,False,True,11.48,0,,joint tracking,,
+linear,125,True,False,True,11.38,0,,joint tracking,,
+ease,125,True,True,True,11.38,0,,,,
+stops,125,True,False,True,11.38,0,,joint tracking,,
+gate,125,True,False,True,11.38,0,,joint tracking,,
+speed,125,True,False,True,10.62,0,,joint tracking,,
+rotation,125,False,False,True,10.58,0,joint tracking,joint tracking,,
+return,125,True,False,True,10.58,0,,joint tracking,,
+intact,126,False,False,False,17.08,0,joint tracking,,,
+flip,126,True,False,True,11.06,0,,joint tracking,,
+yaw,126,False,False,True,17.06,0,joint tracking,joint tracking,,
+tilt,126,False,False,True,17.06,0,joint tracking,joint tracking,,
+drift,126,False,False,False,17.08,0,joint tracking,,,
+offset,126,False,False,False,17.06,0,joint tracking,,,
+depth,126,False,False,False,17.28,0,joint tracking,,,
+spacing,126,False,False,False,17.08,0,joint tracking,,,
+noise,126,False,False,False,17.08,0,joint tracking,,,
+arc,126,False,False,False,17.08,0,joint tracking,,,
+jitter,126,False,False,True,17.3,0,joint tracking,joint tracking,,
+release,126,False,False,False,16.92,0,joint tracking,,,
+linear,126,False,False,True,17.08,0,joint tracking,joint tracking,,
+ease,126,False,False,True,17.08,0,joint tracking,joint tracking,,
+stops,126,False,False,False,17.08,0,joint tracking,,,
+gate,126,False,False,False,17.08,0,joint tracking,,,
+speed,126,False,False,False,17.06,0,joint tracking,,,
+rotation,126,False,False,True,10.42,0,joint tracking,joint tracking,,
+return,126,False,False,False,14.4,0,joint tracking,,,
+intact,127,True,False,True,11.38,0,,joint tracking,,
+flip,127,True,False,True,11.38,0,,joint tracking,,
+yaw,127,True,False,True,11.42,0,,joint tracking,,
+tilt,127,True,False,True,11.38,0,,joint tracking,,
+drift,127,True,False,True,11.44,0,,joint tracking,,
+offset,127,True,False,True,11.28,0,,joint tracking,,
+depth,127,True,False,True,11.44,0,,joint tracking,,
+spacing,127,True,False,True,11.38,0,,joint tracking,,
+noise,127,True,False,True,11.38,0,,joint tracking,,
+arc,127,True,False,True,11.38,0,,joint tracking,,
+jitter,127,True,False,True,11.36,0,,joint tracking,,
+release,127,True,False,True,11.34,0,,joint tracking,,
+linear,127,True,False,True,11.38,0,,joint tracking,,
+ease,127,True,True,True,11.38,0,,,,
+stops,127,True,False,True,11.38,0,,joint tracking,,
+gate,127,True,False,True,11.38,0,,joint tracking,,
+speed,127,True,False,True,10.54,0,,joint tracking,,
+rotation,127,False,False,True,10.7,0,joint tracking,joint tracking,,
+return,127,True,True,True,10.7,0,,,,
+intact,128,True,False,True,11.16,0,,joint tracking,,
+flip,128,True,False,True,11.16,0,,joint tracking,,
+yaw,128,True,False,True,11.22,0,,joint tracking,,
+tilt,128,True,False,True,11.18,0,,joint tracking,,
+drift,128,True,False,True,11.12,0,,joint tracking,,
+offset,128,True,False,True,11.12,0,,joint tracking,,
+depth,128,True,False,True,11.18,0,,joint tracking,,
+spacing,128,True,False,True,11.16,0,,joint tracking,,
+noise,128,True,False,True,11.16,0,,joint tracking,,
+arc,128,True,False,True,11.16,0,,joint tracking,,
+jitter,128,True,False,True,11.34,0,,joint tracking,,
+release,128,True,False,True,10.98,0,,joint tracking,,
+linear,128,True,False,True,11.16,0,,joint tracking,,
+ease,128,True,True,True,11.16,0,,,,
+stops,128,True,False,True,11.16,0,,joint tracking,,
+gate,128,True,False,True,11.16,0,,joint tracking,,
+speed,128,True,False,True,10.7,0,,joint tracking,,
+rotation,128,False,False,True,10.42,0,joint tracking,joint tracking,,
+return,128,True,True,True,10.38,0,,,,
+intact,129,True,True,True,11.8,0,,,44,False
+flip,129,True,True,True,11.8,0,,,44,False
+yaw,129,True,True,True,11.88,0,,,44,True
+tilt,129,True,True,True,11.8,0,,,44,True
+drift,129,True,True,True,11.74,0,,,44,True
+offset,129,True,True,True,11.76,0,,,44,True
+depth,129,True,True,True,11.8,0,,,44,True
+spacing,129,True,True,True,11.8,0,,,44,True
+noise,129,True,True,True,11.8,0,,,44,True
+arc,129,True,True,True,11.8,0,,,44,True
+jitter,129,True,True,True,11.66,0,,,44,True
+release,129,True,True,True,11.72,0,,,44,True
+linear,129,True,True,True,11.8,0,,,44,True
+ease,129,True,True,True,11.8,0,,,44,True
+stops,129,True,True,True,11.8,0,,,44,True
+gate,129,True,True,True,11.8,0,,,44,True
+speed,129,True,True,True,10.64,0,,,44,True
+rotation,129,False,False,True,11.06,0,joint tracking,joint tracking,44,True
+return,129,True,True,True,11.06,0,,,44,True
+intact,130,True,False,True,11.44,0,,joint tracking,,
+flip,130,True,False,True,11.44,0,,joint tracking,,
+yaw,130,True,False,True,11.32,0,,joint tracking,,
+tilt,130,True,True,True,11.44,0,,,,
+drift,130,True,False,True,11.42,0,,joint tracking,,
+offset,130,True,True,True,11.34,0,,,,
+depth,130,True,True,True,11.54,0,,,,
+spacing,130,True,False,True,11.44,0,,joint tracking,,
+noise,130,True,False,True,11.44,0,,joint tracking,,
+arc,130,True,False,True,11.44,0,,joint tracking,,
+jitter,130,True,False,True,11.34,0,,joint tracking,,
+release,130,True,True,True,11.5,0,,,,
+linear,130,True,True,True,11.44,0,,,,
+ease,130,True,True,True,11.44,0,,,,
+stops,130,True,False,True,11.44,0,,joint tracking,,
+gate,130,True,False,True,11.44,0,,joint tracking,,
+speed,130,True,True,True,10.7,0,,,,
+rotation,130,False,False,True,10.52,0,joint tracking,joint tracking,,
+return,130,True,True,True,10.52,0,,,,
+intact,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+flip,131,True,False,True,11.52,0,,joint tracking,,
+yaw,131,True,True,True,17.18,0,,,,
+tilt,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+drift,131,False,False,True,17.24,0,joint tracking,joint tracking,,
+offset,131,False,False,True,17.2,0,joint tracking,joint tracking,,
+depth,131,False,False,True,17.14,0,joint tracking,joint tracking,,
+spacing,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+noise,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+arc,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+jitter,131,False,False,True,17.3,0,joint tracking,joint tracking,,
+release,131,False,False,True,17.12,0,joint tracking,joint tracking,,
+linear,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+ease,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+stops,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+gate,131,False,False,True,17.18,0,joint tracking,joint tracking,,
+speed,131,False,False,True,16.8,0,joint tracking,joint tracking,,
+rotation,131,False,False,True,10.78,0,joint tracking,joint tracking,,
+return,131,False,False,True,14.44,0,joint tracking,joint tracking,,
+intact,132,True,True,True,11.44,0,,,45,False
+flip,132,True,True,True,11.44,0,,,45,False
+yaw,132,True,True,True,11.54,0,,,45,True
+tilt,132,True,True,True,11.46,0,,,45,True
+drift,132,True,True,True,11.42,0,,,45,True
+offset,132,True,False,True,11.32,0,,joint tracking,45,True
+depth,132,True,True,True,11.6,0,,,45,True
+spacing,132,True,False,True,11.44,0,,joint tracking,45,True
+noise,132,True,True,True,11.44,0,,,45,True
+arc,132,True,True,True,11.44,0,,,45,True
+jitter,132,True,True,True,11.38,0,,,45,True
+release,132,True,True,True,11.32,0,,,45,True
+linear,132,True,True,True,11.44,0,,,45,True
+ease,132,True,True,True,11.44,0,,,45,True
+stops,132,True,True,True,11.44,0,,,45,True
+gate,132,True,True,True,11.44,0,,,45,True
+speed,132,True,False,True,10.6,0,,joint tracking,45,True
+rotation,132,False,False,True,10.72,0,joint tracking,joint tracking,45,True
+return,132,True,True,True,10.72,0,,,45,True
+intact,133,True,True,True,11.46,0,,,46,False
+flip,133,True,True,True,11.46,0,,,46,False
+yaw,133,True,True,True,11.4,0,,,46,True
+tilt,133,True,True,True,11.44,0,,,46,True
+drift,133,True,True,True,11.46,0,,,46,True
+offset,133,True,True,True,11.46,0,,,46,True
+depth,133,True,True,True,11.4,0,,,46,True
+spacing,133,True,True,True,11.46,0,,,46,True
+noise,133,True,False,True,11.46,0,,joint tracking,46,True
+arc,133,True,True,True,11.46,0,,,46,True
+jitter,133,True,True,True,11.5,0,,,46,True
+release,133,True,True,True,11.48,0,,,46,True
+linear,133,True,True,True,11.46,0,,,46,True
+ease,133,True,True,True,11.46,0,,,46,True
+stops,133,True,True,True,11.46,0,,,46,True
+gate,133,True,True,True,11.46,0,,,46,True
+speed,133,True,True,True,10.72,0,,,46,True
+rotation,133,False,False,True,10.62,0,joint tracking,joint tracking,46,True
+return,133,True,True,True,10.62,0,,,46,True
+intact,134,True,False,True,11.08,0,,joint tracking,,
+flip,134,True,False,True,11.08,0,,joint tracking,,
+yaw,134,True,False,True,11.08,0,,joint tracking,,
+tilt,134,True,False,True,11.1,0,,joint tracking,,
+drift,134,True,False,True,11.14,0,,joint tracking,,
+offset,134,True,False,True,11.08,0,,joint tracking,,
+depth,134,True,False,True,11.18,0,,joint tracking,,
+spacing,134,True,False,True,11.08,0,,joint tracking,,
+noise,134,True,False,True,11.08,0,,joint tracking,,
+arc,134,True,False,True,11.08,0,,joint tracking,,
+jitter,134,True,False,True,11.06,0,,joint tracking,,
+release,134,True,False,True,10.98,0,,joint tracking,,
+linear,134,True,False,True,11.08,0,,joint tracking,,
+ease,134,True,True,True,11.08,0,,,,
+stops,134,True,False,True,11.08,0,,joint tracking,,
+gate,134,True,False,True,11.08,0,,joint tracking,,
+speed,134,True,False,True,10.66,0,,joint tracking,,
+rotation,134,False,False,True,10.34,0,joint tracking,joint tracking,,
+return,134,True,True,True,10.34,0,,,,
+intact,135,True,False,True,11.52,0,,joint tracking,,
+flip,135,True,False,True,11.52,0,,joint tracking,,
+yaw,135,True,False,True,11.42,0,,joint tracking,,
+tilt,135,True,False,True,11.52,0,,joint tracking,,
+drift,135,True,False,True,11.58,0,,joint tracking,,
+offset,135,True,False,True,11.44,0,,joint tracking,,
+depth,135,True,False,True,11.48,0,,joint tracking,,
+spacing,135,True,False,True,11.52,0,,joint tracking,,
+noise,135,True,False,True,11.52,0,,joint tracking,,
+arc,135,True,False,True,11.52,0,,joint tracking,,
+jitter,135,True,False,True,11.4,0,,joint tracking,,
+release,135,True,False,True,11.62,0,,joint tracking,,
+linear,135,True,False,True,11.52,0,,joint tracking,,
+ease,135,True,True,True,11.52,0,,,,
+stops,135,True,False,True,11.52,0,,joint tracking,,
+gate,135,True,False,True,11.52,0,,joint tracking,,
+speed,135,True,False,True,10.62,0,,joint tracking,,
+rotation,135,False,False,True,10.68,0,joint tracking,joint tracking,,
+return,135,True,True,True,10.66,0,,,,
+intact,136,True,False,True,10.96,0,,joint tracking,,
+flip,136,True,False,True,10.96,0,,joint tracking,,
+yaw,136,True,False,True,10.94,0,,joint tracking,,
+tilt,136,True,False,True,10.96,0,,joint tracking,,
+drift,136,True,False,True,10.9,0,,joint tracking,,
+offset,136,True,False,True,10.8,0,,joint tracking,,
+depth,136,True,False,True,11.02,0,,joint tracking,,
+spacing,136,True,False,True,10.96,0,,joint tracking,,
+noise,136,True,False,True,10.96,0,,joint tracking,,
+arc,136,True,False,True,10.96,0,,joint tracking,,
+jitter,136,True,False,True,11.02,0,,joint tracking,,
+release,136,True,False,True,11.16,0,,joint tracking,,
+linear,136,True,False,True,10.96,0,,joint tracking,,
+ease,136,True,True,True,10.96,0,,,,
+stops,136,True,False,True,10.96,0,,joint tracking,,
+gate,136,True,False,True,10.96,0,,joint tracking,,
+speed,136,True,False,True,10.52,0,,joint tracking,,
+rotation,136,False,False,True,10.16,0,joint tracking,joint tracking,,
+return,136,True,True,True,10.1,0,,,,
+intact,137,True,False,True,11.3,0,,joint tracking,,
+flip,137,True,False,True,11.3,0,,joint tracking,,
+yaw,137,True,False,True,11.28,0,,joint tracking,,
+tilt,137,True,False,True,11.32,0,,joint tracking,,
+drift,137,True,False,True,11.32,0,,joint tracking,,
+offset,137,True,False,True,11.28,0,,joint tracking,,
+depth,137,True,False,True,11.42,0,,joint tracking,,
+spacing,137,True,False,True,11.3,0,,joint tracking,,
+noise,137,True,False,True,11.3,0,,joint tracking,,
+arc,137,True,False,True,11.3,0,,joint tracking,,
+jitter,137,True,False,True,11.3,0,,joint tracking,,
+release,137,True,False,True,11.22,0,,joint tracking,,
+linear,137,True,False,True,11.3,0,,joint tracking,,
+ease,137,True,True,True,11.3,0,,,,
+stops,137,True,False,True,11.3,0,,joint tracking,,
+gate,137,True,False,True,11.3,0,,joint tracking,,
+speed,137,True,False,True,10.74,0,,joint tracking,,
+rotation,137,False,False,True,10.5,0,joint tracking,joint tracking,,
+return,137,True,False,True,10.5,0,,joint tracking,,
+intact,138,True,False,True,11.52,0,,joint tracking,,
+flip,138,True,False,True,11.52,0,,joint tracking,,
+yaw,138,True,False,True,11.42,0,,joint tracking,,
+tilt,138,True,False,True,11.52,0,,joint tracking,,
+drift,138,True,False,True,11.54,0,,joint tracking,,
+offset,138,True,False,True,11.38,0,,joint tracking,,
+depth,138,True,False,True,11.6,0,,joint tracking,,
+spacing,138,True,False,True,11.52,0,,joint tracking,,
+noise,138,True,False,True,11.52,0,,joint tracking,,
+arc,138,True,False,True,11.52,0,,joint tracking,,
+jitter,138,True,False,True,11.48,0,,joint tracking,,
+release,138,True,False,True,11.46,0,,joint tracking,,
+linear,138,True,False,True,11.52,0,,joint tracking,,
+ease,138,True,True,True,11.52,0,,,,
+stops,138,True,False,True,11.52,0,,joint tracking,,
+gate,138,True,False,True,11.52,0,,joint tracking,,
+speed,138,True,False,True,10.84,0,,joint tracking,,
+rotation,138,False,False,True,10.72,0,joint tracking,joint tracking,,
+return,138,True,True,True,10.66,0,,,,
+intact,139,True,False,True,11.44,0,,joint tracking,,
+flip,139,True,False,True,11.44,0,,joint tracking,,
+yaw,139,True,False,True,11.34,0,,joint tracking,,
+tilt,139,True,False,True,11.42,0,,joint tracking,,
+drift,139,True,False,True,11.44,0,,joint tracking,,
+offset,139,True,False,True,11.38,0,,joint tracking,,
+depth,139,True,False,True,11.34,0,,joint tracking,,
+spacing,139,True,False,True,11.44,0,,joint tracking,,
+noise,139,True,False,True,11.44,0,,joint tracking,,
+arc,139,True,False,True,11.44,0,,joint tracking,,
+jitter,139,True,False,True,11.5,0,,joint tracking,,
+release,139,True,False,True,11.4,0,,joint tracking,,
+linear,139,True,False,True,11.44,0,,joint tracking,,
+ease,139,True,True,True,11.44,0,,,,
+stops,139,True,False,True,11.44,0,,joint tracking,,
+gate,139,True,False,True,11.44,0,,joint tracking,,
+speed,139,True,False,True,10.64,0,,joint tracking,,
+rotation,139,False,False,True,10.74,0,joint tracking,joint tracking,,
+return,139,True,True,True,10.58,0,,,,
+intact,140,True,True,True,11.42,0,,,47,False
+flip,140,True,True,True,11.42,0,,,47,False
+yaw,140,True,True,True,11.52,0,,,47,True
+tilt,140,True,True,True,11.42,0,,,47,True
+drift,140,True,True,True,11.38,0,,,47,True
+offset,140,True,True,True,11.4,0,,,47,True
+depth,140,True,True,True,11.5,0,,,47,True
+spacing,140,True,True,True,11.42,0,,,47,True
+noise,140,True,True,True,11.42,0,,,47,True
+arc,140,True,True,True,11.42,0,,,47,True
+jitter,140,True,True,True,11.24,0,,,47,True
+release,140,True,True,True,11.5,0,,,47,True
+linear,140,True,True,True,11.42,0,,,47,True
+ease,140,True,True,True,11.42,0,,,47,True
+stops,140,True,True,True,11.42,0,,,47,True
+gate,140,True,True,True,11.42,0,,,47,True
+speed,140,True,True,True,10.58,0,,,47,True
+rotation,140,False,False,True,10.68,0,joint tracking,joint tracking,47,True
+return,140,True,True,True,10.68,0,,,47,True
+intact,141,True,True,True,11.36,0,,,48,False
+flip,141,True,True,True,11.36,0,,,48,False
+yaw,141,True,True,True,11.4,0,,,48,True
+tilt,141,True,False,True,11.36,0,,joint tracking,48,True
+drift,141,True,True,True,11.34,0,,,48,True
+offset,141,True,False,True,11.3,0,,joint tracking,48,True
+depth,141,True,True,True,11.38,0,,,48,True
+spacing,141,True,True,True,11.36,0,,,48,True
+noise,141,True,True,True,11.36,0,,,48,True
+arc,141,True,False,True,11.36,0,,joint tracking,48,True
+jitter,141,True,True,True,11.38,0,,,48,True
+release,141,True,False,True,11.3,0,,joint tracking,48,True
+linear,141,True,True,True,11.36,0,,,48,True
+ease,141,True,True,True,11.36,0,,,48,True
+stops,141,True,True,True,11.36,0,,,48,True
+gate,141,True,True,True,11.36,0,,,48,True
+speed,141,True,False,True,10.58,0,,joint tracking,48,True
+rotation,141,False,False,True,10.6,0,joint tracking,joint tracking,48,True
+return,141,True,True,True,10.6,0,,,48,True
+intact,142,True,False,True,11.46,0,,joint tracking,,
+flip,142,True,False,True,11.46,0,,joint tracking,,
+yaw,142,True,False,True,11.48,0,,joint tracking,,
+tilt,142,True,False,True,11.48,0,,joint tracking,,
+drift,142,True,False,True,11.4,0,,joint tracking,,
+offset,142,True,False,True,11.38,0,,joint tracking,,
+depth,142,True,False,True,11.5,0,,joint tracking,,
+spacing,142,True,False,True,11.46,0,,joint tracking,,
+noise,142,True,False,True,11.46,0,,joint tracking,,
+arc,142,True,False,True,11.46,0,,joint tracking,,
+jitter,142,True,False,True,11.42,0,,joint tracking,,
+release,142,True,False,True,11.34,0,,joint tracking,,
+linear,142,True,False,True,11.46,0,,joint tracking,,
+ease,142,True,True,True,11.46,0,,,,
+stops,142,True,False,True,11.46,0,,joint tracking,,
+gate,142,True,False,True,11.46,0,,joint tracking,,
+speed,142,True,False,True,10.76,0,,joint tracking,,
+rotation,142,False,False,True,10.74,0,joint tracking,joint tracking,,
+return,142,True,True,True,10.64,0,,,,
+intact,143,True,True,True,11.46,0,,,49,False
+flip,143,True,True,True,11.46,0,,,49,False
+yaw,143,True,True,True,11.58,0,,,49,True
+tilt,143,True,True,True,11.46,0,,,49,True
+drift,143,True,True,True,11.5,0,,,49,True
+offset,143,True,True,True,11.36,0,,,49,True
+depth,143,True,True,True,11.48,0,,,49,True
+spacing,143,True,True,True,11.46,0,,,49,True
+noise,143,True,True,True,11.46,0,,,49,True
+arc,143,True,True,True,11.46,0,,,49,True
+jitter,143,True,False,True,11.32,0,,joint tracking,49,True
+release,143,True,True,True,11.54,0,,,49,True
+linear,143,True,True,True,11.46,0,,,49,True
+ease,143,True,True,True,11.46,0,,,49,True
+stops,143,True,True,True,11.46,0,,,49,True
+gate,143,True,True,True,11.46,0,,,49,True
+speed,143,True,True,True,10.48,0,,,49,True
+rotation,143,False,False,True,10.82,0,joint tracking,joint tracking,49,True
+return,143,True,True,True,10.82,0,,,49,True

@@ -114,3 +114,24 @@ def test_eval_job_layout(tmp_path, step, seed, index, variant, task, start):
         cmd, cwd=tmp_path, text=True, env=dict(os.environ, SLURM_ARRAY_TASK_ID=str(index))
     )
     assert output.strip() == f"{task} --start {start} --run {run}".strip()
+
+
+def test_pair_training_seeds_before_scene_resampling():
+    from ablation_report import compare, correct, swap_pvalue
+
+    control = {("bowl", "left", i): {42: 1, 43: 0} for i in range(5)}
+    removed = {k: {42: 0, 43: 1} for k in control}
+    result = compare(control, removed)
+    assert result["seed42"] == 1 and result["seed43"] == -1
+    assert result["lo95"] == result["hi95"] == result["contribution"] == 0
+    assert result["p"] == 1
+    assert swap_pvalue(np.array([2, 1, 2, 0])) == 0.25
+    assert swap_pvalue(np.array([2, -1, 2, 0])) == 0.5
+    with pytest.raises(ValueError):
+        compare(control, {})
+    removed[("bowl", "left", 0)].pop(43)
+    with pytest.raises(ValueError):
+        compare(control, removed)
+    tests = [dict(step=3000, task="pooled", p=p) for p in (0.01, 0.012, 0.1)]
+    correct(tests)
+    assert [r["holm"] for r in tests] == [0.03, 0.03, 0.1]
