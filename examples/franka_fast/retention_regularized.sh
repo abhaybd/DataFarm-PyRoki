@@ -1,0 +1,36 @@
+#!/bin/bash
+#SBATCH --job-name=droid-reg
+#SBATCH --account=shahd
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=gpu80
+#SBATCH --cpus-per-task=5
+#SBATCH --mem=56G
+#SBATCH --time=02:00:00
+#SBATCH --time-min=00:25:00
+#SBATCH --array=0-134%24
+#SBATCH --output=logs/reg-%A-%a
+# Fifteen batches per policy. Vary generator first, then mixture or rank.
+set -euo pipefail
+here=examples/franka_fast
+methods=(ocbench datafarm tamp)
+mixes=(0.25 0.5 0.75)
+ranks=(4 16 64)
+id=$SLURM_ARRAY_TASK_ID
+(( id >= 0 && id < 135 )) || exit 2
+step=${2:?Expected checkpoint step}
+policy=$((id / 15))
+shard=$((id % 15))
+base="droid-${methods[policy%3]}-open_microwave-50"
+case "$1" in
+    soup) args=(--run "$base-long-step$step" --mix "${mixes[policy/3]}") ;;
+    lora) args=(--run "$base-lora${ranks[policy/3]}-step$step") ;;
+    *) exit 2 ;;
+esac
+[[ -f runs/${args[1]}/complete ]]
+if (( shard < 5 )); then
+    SLURM_ARRAY_TASK_ID=3 exec bash "$here/retention.sh" --start "$((10000 + 20*shard))" "${args[@]}"
+elif (( shard < 10 )); then
+    exec bash "$here/retention_rgb.sh" filament bowl --start "$((13000 + 20*(shard-5)))" "${args[@]}"
+else
+    exec bash "$here/retention_rgb.sh" filament tabletop --start "$((14000 + 20*(shard-10)))" "${args[@]}"
+fi

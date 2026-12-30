@@ -1,4 +1,4 @@
-"""Full π0-FAST fine-tuning and paired human action likelihood evaluation."""
+"""Full and low-rank π0-FAST fine-tuning and paired human action likelihood evaluation."""
 
 import argparse
 import json
@@ -15,6 +15,7 @@ import orbax.checkpoint as ocp
 from dataset import BASE, BATCH, INITIALIZATION, LENGTH, Codec, Demonstrations, human_batches
 from flax import nnx
 from openpi.models import model, pi0_fast
+from regularization import LORA_STEPS, RANKS, adapter_snapshot, init_adapters, merge_adapters
 from retention_long import (
     CONSTANT_LR,
     EARLY_STEPS,
@@ -33,13 +34,13 @@ def initialize(length=LENGTH):
     net = config.load(weights, remove_extra_params=False)
     graph, params = nnx.split(net)
     count = sum(x.size for x in jax.tree.leaves(params))
-    print("Trainable parameters", count, flush=True)
+    print("Model parameters", count, flush=True)
     if count < 2_500_000_000:
         raise ValueError("Incomplete π0-FAST model")
     return graph, params
 
 
-def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=False):
+def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=False, rank=None):
     if jax.default_backend() != "gpu" or len(jax.devices()) != 1:
         raise RuntimeError(f"Expected one GPU, got {jax.devices()}")
     print(run, jax.devices(), flush=True)
@@ -47,10 +48,15 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
         raise ValueError("Retention requires a single task and pi0_fast_droid")
     directory = Path("smoke" if smoke else "runs") / (("droid-" if droid else "") + run.name)
     snapshots = EARLY_STEPS if early else STEPS if extended else ()
+    if rank is not None:
+        if snapshots or submit_evals:
+            raise ValueError("LoRA uses a separate snapshot and evaluation grid")
+        snapshots = LORA_STEPS
     if snapshots:
         if not droid or smoke or run.task != "open_microwave" or run.budget != 50:
             raise ValueError("Extended training requires the 50-demo DROID microwave pilot")
-        directory = directory.with_name(directory.name + ("-early" if early else "-long"))
+        suffix = f"lora{rank}" if rank else ("early" if early else "long")
+        directory = directory.with_name(f"{directory.name}-{suffix}")
     if submit_evals and not snapshots:
         raise ValueError("Intermediate Slurm jobs require extended training")
     directory.mkdir(exist_ok=False, parents=True)
@@ -82,9 +88,15 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
             constant_lr=CONSTANT_LR,
             snapshots=snapshots,
         )
-    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2))
     graph, params = initialize(droid_length if droid else LENGTH)
-    # FP32 master weights. All SigLIP, projector and language weights receive gradients.
+    frozen = None
+    if rank is not None:
+        frozen = params
+        params = init_adapters(frozen.to_pure_dict(), rank, jax.random.key(42))
+        count = sum(x.size for x in jax.tree.leaves(params))
+        manifest.update(lora_rank=rank, lora_alpha=rank, trainable=count)
+        print("Trainable LoRA parameters", count, flush=True)
+    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2))
     if snapshots:
         lr = extended_schedule()
     else:
@@ -94,15 +106,19 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
         optax.adamw(lr, b2=0.95, weight_decay=1e-10, mu_dtype=jnp.bfloat16),
     )
 
-    def loss(p, obs, key, training):
+    def loss(p, obs, key, training, base=None):
+        if base is not None:
+            weights = merge_adapters(base.to_pure_dict(), p, rank)
+            p = jax.tree.map(lambda x: x, base)
+            p.replace_by_pure_dict(weights)
         net = nnx.merge(graph, p)
         action_shape = (obs.state.shape[0], HORIZON, 8)
         # OpenPI FAST takes the labels from tokenized_prompt and token_loss_mask.
         return net.compute_loss(key, obs, jnp.zeros(action_shape), train=training)
 
     @partial(jax.jit, donate_argnums=(0, 1))
-    def update(p, opt, obs, key):
-        value, grads = jax.value_and_grad(lambda w: loss(w, obs, key, True).mean())(p)
+    def update(p, opt, obs, key, base):
+        value, grads = jax.value_and_grad(lambda w: loss(w, obs, key, True, base).mean())(p)
         delta, opt = optim.update(grads, opt, p)
         return optax.apply_updates(p, delta), opt, value
 
@@ -130,7 +146,7 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
         for i in range(1, steps + 1):
             obs = batch.result()
             batch = pool.submit(data.next_batch)
-            params, opt, value = update(params, opt, obs, jax.random.fold_in(rng, i))
+            params, opt, value = update(params, opt, obs, jax.random.fold_in(rng, i), frozen)
             if i <= 3 or i % 50 == 0:
                 value = float(value)
                 if not np.isfinite(value):
@@ -143,7 +159,10 @@ def train(run, smoke, *, droid=False, extended=False, early=False, submit_evals=
                 print(line, flush=True)
                 print(line, file=metrics, flush=True)
             if i in snapshots:
-                snapshot(directory, manifest, params, i, submit=submit_evals)
+                if rank is not None:
+                    adapter_snapshot(directory, manifest, params, i)
+                else:
+                    snapshot(directory, manifest, params, i, submit=submit_evals)
     del opt
     if not smoke and not snapshots:
         # Store a standard standalone OpenPI parameter tree. Score the same
@@ -167,6 +186,7 @@ if __name__ == "__main__":
     schedule.add_argument(
         "--early", action="store_true", help="Replay the first 1,000 constant-schedule steps"
     )
+    schedule.add_argument("--lora", type=int, choices=RANKS)
     parser.add_argument("--submit-evals", action="store_true")
     args = parser.parse_args()
     train(
@@ -176,4 +196,5 @@ if __name__ == "__main__":
         extended=args.extended,
         early=args.early,
         submit_evals=args.submit_evals,
+        rank=args.lora,
     )

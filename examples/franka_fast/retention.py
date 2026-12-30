@@ -15,6 +15,7 @@ from _franka_tasks import Task
 from _pick_place_scene import fetch_assets
 from droid_sim import CHUNK, HEIGHT, RESET, RIGS, WIDTH, pad, track
 from policy_score import score_trace
+from regularization import MIXES, interpolate, merge_adapters, soup_name
 from scipy.spatial.transform import Rotation
 from study import HORIZON, HZ, PROMPTS, sample_chunks, state
 
@@ -211,12 +212,24 @@ def evaluate(args):
             or len(manifest["seeds"]) != 1
         ):
             raise ValueError("Expected a complete DROID single-task fine-tune")
-    directory = args.output / (args.run or "untuned") / f"{args.task}-{args.start}"
+    run = soup_name(args.run, args.mix) if args.mix is not None else args.run
+    directory = args.output / (run or "untuned") / f"{args.task}-{args.start}"
     directory.mkdir(exist_ok=False, parents=True)
     config = pi0_fast.Pi0FASTConfig(action_dim=8, action_horizon=HORIZON, max_token_len=LENGTH)
-    net = config.load(
-        model.restore_params(checkpoint / "params", dtype=jnp.float32), remove_extra_params=False
-    )
+    if args.run and "lora_rank" in manifest:
+        if args.mix is not None or manifest["lora_alpha"] != manifest["lora_rank"]:
+            raise ValueError("Expected an unscaled adapter without additional mixing")
+        weights = model.restore_params(BASE / "params", dtype=jnp.float32)
+        with np.load(checkpoint / "adapters.npz") as factors:
+            weights = merge_adapters(weights, jax.device_put(dict(factors)), manifest["lora_rank"])
+    else:
+        weights = model.restore_params(checkpoint / "params", dtype=jnp.float32)
+    if args.mix is not None:
+        weights = interpolate(
+            model.restore_params(BASE / "params", dtype=jnp.float32), weights, args.mix
+        )
+    net = config.load(weights, remove_extra_params=False)
+    del weights
     graph, params = nnx.split(net)
     codec = Codec(stats_path=BASE / "assets/droid/norm_stats.json", length=LENGTH)
 
@@ -300,7 +313,8 @@ def evaluate(args):
                     task=args.task,
                     rig=labels[i],
                     prompt=PROBES[args.task],
-                    checkpoint=args.run or INITIALIZATION,
+                    checkpoint=run or INITIALIZATION,
+                    mix=args.mix,
                     seconds_budget=args.seconds,
                     renderer=args.renderer,
                     chunk=args.chunk,
@@ -319,6 +333,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("task", choices=PROBES)
     p.add_argument("--run")
+    p.add_argument("--mix", type=float, choices=MIXES, help="Fine-tuned weight fraction")
     p.add_argument("--output", type=Path, default=Path("retention"))
     p.add_argument("--trials", type=int, default=20)
     p.add_argument("--seconds", type=int, default=30)
