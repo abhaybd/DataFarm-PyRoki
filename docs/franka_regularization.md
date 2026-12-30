@@ -6,6 +6,34 @@ parameters. Both experiments use the [same scenes, cameras and task
 criteria](franka_filament.md#training-and-evaluation-protocol) as the
 constant-rate full fine-tunes.
 
+## Mixing untuned DROID with the 1,000-step checkpoint
+
+**The 50/50 mix improved both observed rates for all three generators.**
+OCBench opened the microwave on 98/100 scenes and placed 73/100 bricks
+and 84/100 tall blocks. Against the original 1,000-step OCBench policy,
+this was a 12-point gain in microwave success (paired 95% CI +5 to +20)
+and a 7.5-point gain in pooled placement (−0.5 to +15.5). The interval
+for the placement gain includes zero.
+
+![Microwave and held-out placement success by mixing coefficient with 95% Wilson intervals](results/franka_retention/regularization/soup.png)
+
+Each cell gives **microwave success / pooled placement success** in percent.
+The coefficient is the fraction of fine-tuned weights.
+
+| Fraction | OCBench | DATAFARM | Raw TAMP |
+| ---: | ---: | ---: | ---: |
+| 0 (untuned) | 14 / 68 | 14 / 68 | 14 / 68 |
+| 0.25 | 16 / 67 | 10 / 67.5 | 8 / 71.5 |
+| 0.50 | 98 / 78.5 | 48 / 79.5 | 40 / 73.5 |
+| 0.75 | 94 / 76.5 | 62 / 67 | 19 / 63.5 |
+| 1 (full) | 86 / 71 | 36 / 51.5 | 14 / 48.5 |
+
+The 50/50 DATAFARM mix had the highest observed placement rate, one point
+above the 50/50 OCBench mix, but opened 50 fewer microwaves. Increasing
+DATAFARM's fine-tuned fraction to 0.75 raised microwave success to 62% and
+reduced placement success to 67%. At 0.25 all three generators had
+microwave rates close to untuned DROID.
+
 ## Experiment design
 
 - Each of OCBench, DATAFARM and raw TAMP provides 50 microwave demonstrations

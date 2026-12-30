@@ -7,6 +7,8 @@ when the prompt asked for something else. Here the robot needs to lift the
 object and leave it at the requested destination. For the constant-rate
 training runs, see the [first 1,000 steps](#early-microwave-checkpoints)
 and [results through step 12,000](#longer-microwave-fine-tunes).
+The [weight interpolation and LoRA comparison](franka_regularization.md)
+uses these policies as controls.
 
 ## Confirmation on fresh scenes
 
