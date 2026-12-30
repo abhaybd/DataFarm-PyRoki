@@ -341,38 +341,46 @@ done
 
 ## Early microwave checkpoints
 
-**DATAFARM reached 20/20 microwave openings at step 250** (95% CI 84–100%).
-It also completed 84/120 held-out placements, up 3.3 percentage points
-from the untuned policy (paired 95% CI −7.5 to +15.0). Microwave success
-fell to 4/20 at step 750 and recovered to 11/20 at step 1,000. No DATAFARM
-microwave trial in these four evaluations exhausted FAST retries.
+**OCBench at step 750 had the highest held-out success.** It completed
+71/100 brick and 90/100 tall-block placements. The pooled rate of 80.5%
+was 12.5 percentage points above untuned DROID (paired 95% CI +4.5 to
++20.5). It also opened the microwave on 87/100 scenes.
 
-**OCBench at step 750 had the highest held-out success** with 44/60 brick
-and 54/60 tall-block placements. Together that is 81.7%, up 15.0 points
-from the untuned policy (paired 95% CI +4.2 to +25.8). It opened the
-microwave in 16/20 scenes. At step 500 it opened the microwave in 19/20
-scenes and matched the untuned placement rate. Raw TAMP peaked at 14/20
+**DATAFARM reached 90/100 microwave openings at step 250** (95% CI
+82.6–94.5%) and completed 142/200 placements, up 3.0 points from untuned
+DROID (paired 95% CI −5.5 to +11.5). Microwave success fell to 19/100 at
+step 750 and rose to 36/100 at step 1,000. No DATAFARM microwave trial
+in these four evaluations exhausted FAST retries. Raw TAMP peaked at 68/100
 openings and stayed below the untuned placement rate at all four steps.
 
 ![Early success rates with 95% Wilson intervals](results/franka_retention/early/success.png)
 
-Each cell gives microwave openings out of 20 followed by held-out
-placements out of 120. Every scene counts regardless of whether the
+Each cell gives microwave openings out of 100 followed by held-out
+placements out of 200. Every scene counts regardless of whether the
 untuned policy succeeded on it.
 
 | Steps | OCBench | DATAFARM | Raw TAMP |
 | ---: | ---: | ---: | ---: |
-| 0 | 2 · 80 | 2 · 80 | 2 · 80 |
-| 250 | 12 · 74 | 20 · 84 | 11 · 69 |
-| 500 | 19 · 80 | 14 · 88 | 14 · 64 |
-| 750 | 16 · 98 | 4 · 72 | 6 · 56 |
-| 1,000 | 17 · 85 | 11 · 56 | 1 · 56 |
-| 1,500 (original) | 18 · 71 | 16 · 63 | 6 · 56 |
+| 0 | 14 · 136 | 14 · 136 | 14 · 136 |
+| 250 | 64 · 128 | 90 · 142 | 45 · 124 |
+| 500 | 89 · 140 | 77 · 146 | 68 · 104 |
+| 750 | 87 · 161 | 19 · 120 | 28 · 101 |
+| 1,000 | 86 · 142 | 36 · 103 | 14 · 97 |
+| 1,500 (original) | 87 · 119 | 74 · 99 | 36 · 101 |
+
+### Did the earlier peaks hold up on new scenes?
+
+The first evaluation identified two promising checkpoints. On the 80
+additional microwave scenes, DATAFARM at step 250 opened 70/80 (87.5%),
+following 20/20 on the original scenes. On the 80 additional placement
+scenes, OCBench at step 750 completed 63/80 (78.8%) versus 56/80 (70.0%)
+for untuned DROID. The paired change on the new scenes alone was +8.8
+points (95% CI −2.5 to +20.0), so the size of that gain remains uncertain.
 
 The independent [grasp audit](results/franka_retention/early/grasp.csv)
 confirmed simultaneous contact with both pads during lift for at least
-five consecutive ticks (100 ms) in all 882 successful early placements.
-Of those, 881 also passed the secondary half-second stable-release check.
+five consecutive ticks (100 ms) in all 1,508 successful early placements.
+Of those, 1,506 also passed the secondary half-second stable-release check.
 We count physical success even when a later decode exhausts retries.
 
 ### How the early checkpoints were recovered
@@ -387,8 +395,8 @@ or less across all logged steps. The 1,500-step points come from separate
 training runs and are shown for context.
 
 The [trial records](results/franka_retention/early/trials.csv) contain
-1,680 new episodes and the previously evaluated untuned and 1,500-step
-references. All methods use the same physical goals, prompts, scenes and
+3,600 early episodes and 1,200 untuned and 1,500-step reference episodes.
+All methods use the same physical goals, prompts, scenes and
 cameras. The plot shows marginal Wilson 95% intervals. The
 [summary](results/franka_retention/early/summary.csv) includes changes
 from the untuned policy and from the 1,500-step reference, with paired
@@ -404,7 +412,8 @@ constant-rate jobs. Each replay saves to its own directory with an
 sbatch --job-name=early-droid --array=45-47 --time=02:00:00 examples/franka_fast/train.sh --retention --early --submit-evals
 ```
 
-To generate the report locally, sync the results and fetch the early
+Run the [evaluation expansion](#training-and-evaluation-protocol) after
+both sets of checkpoints are available. Then sync the results and fetch the early
 placement trajectories for the contact check. Use the MuJoCo 4.2
 environment described above for replay.
 
@@ -413,48 +422,49 @@ here=examples/franka_fast
 root=work/retention/constant
 bash "$here/retention_long_sync.sh" "$REMOTE" "$root"
 rsync -at --prune-empty-dirs --include='*/' --include='*-early-step*/*/*.npz' --exclude='*' "$REMOTE/rgb/filament/" "$root/rgb/filament/"
-"$PY" "$here/retention_long_report.py" "$root" --early --out "$root/early"
+"$PY" "$here/retention_long_report.py" "$root" --early --expanded --out "$root/early"
 "$PY" "$here/retention_grasp_check.py" --root "$root/rgb" --early "$root/early"
 ```
 
 ## Longer microwave fine-tunes
 
 **Longer training sharply reduced held-out pick-and-place success.**
-At 12,000 steps, OCBench and DATAFARM each opened the microwave in 15/20
-scenes but placed neither object in any of the 120 held-out scenes. TAMP
-opened the microwave in 10/20 scenes and completed two placements, one of
-each type. The untuned policy opened the microwave in 2/20 scenes and
-completed 80/120 placements.
+At 12,000 steps, OCBench opened the microwave on 86/100 scenes and
+DATAFARM on 68/100. Both completed 0/200 placements. TAMP opened the
+microwave on 63/100 scenes and completed four placements, two of each type.
+The untuned policy opened the microwave on 14/100 scenes and completed
+136/200 placements.
 
 ![Microwave opening and held-out placement rates across training with 95% Wilson intervals](results/franka_retention/long/success.png)
 
-Each cell shows **microwave openings out of 20** followed by **placements
-out of 120** on the same scenes at every checkpoint.
+Each cell shows microwave openings out of 100 followed by placements
+out of 200 on the same scenes at every checkpoint.
 
-| Steps | OCBench | DATAFARM | TAMP |
+| Steps | OCBench | DATAFARM | Raw TAMP |
 | ---: | ---: | ---: | ---: |
-| 0 | 2 · 80 | 2 · 80 | 2 · 80 |
-| 1,500 | 18 · 71 | 16 · 63 | 6 · 56 |
-| 3,000 | 14 · 39 | 12 · 33 | 10 · 27 |
-| 6,000 | 15 · 10 | 18 · 23 | 11 · 7 |
-| 9,000 | 13 · 0 | 13 · 9 | 10 · 6 |
-| 12,000 | 15 · 0 | 15 · 0 | 10 · 2 |
+| 0 | 14 · 136 | 14 · 136 | 14 · 136 |
+| 1,500 | 87 · 119 | 74 · 99 | 36 · 101 |
+| 3,000 | 72 · 68 | 62 · 56 | 48 · 45 |
+| 6,000 | 75 · 20 | 91 · 35 | 55 · 9 |
+| 9,000 | 74 · 0 | 60 · 15 | 43 · 9 |
+| 12,000 | 86 · 0 | 68 · 0 | 63 · 4 |
 
-Among the original five checkpoints, OCBench at 1,500 steps and DATAFARM
-at 6,000 steps tied for the highest microwave success (90%). They completed 59.2% and 19.2% of
-held-out placements respectively. The [paired changes](results/franka_retention/long/summary.csv)
-from 3,000 to 12,000 steps show no clear improvement in microwave success.
-All three microwave intervals include zero. Over the same interval, pooled
-placement fell by 32.5 percentage points for OCBench (95% CI −40.0 to −25.0),
-27.5 for DATAFARM (−35.0 to −20.0) and 20.8 for TAMP (−28.3 to −14.2).
+DATAFARM at step 6,000 had the highest observed microwave success (91%)
+and completed 17.5% of placements. Its step-250 replay reached 90% with
+71% placement success. The [paired changes](results/franka_retention/long/summary.csv)
+from 3,000 to 12,000 steps show gains in microwave success of 14 percentage
+points for OCBench (95% CI +5 to +24), 6 for DATAFARM (−7 to +19) and 15
+for TAMP (+4 to +26). Over the same interval, pooled placement fell by
+34 points for OCBench (95% CI −40.5 to −28), 28 for DATAFARM (−34 to −22)
+and 20.5 for TAMP (−26.5 to −15).
 
 The [trial records](results/franka_retention/long/trials.csv) show that at
-12,000 steps only 34 of 360 placement trials exhausted FAST retries. Among
-the other 326 trials, just two completed the task. Motion flags do not
-reduce these physical success counts. The checkpoint comparisons are
-exploratory, with one training seed and repeated use of the same scenes.
-The results do not establish that the demonstrations are exhausted or
-that any method is better aligned with human behavior.
+12,000 steps 58 of 600 placement trials exhausted FAST retries. Among the
+other 542 trials, just four completed the task. Motion flags do not reduce
+these physical success counts. The checkpoint comparisons are exploratory,
+with one training seed and repeated use of the same scenes. The results
+do not establish that the demonstrations are exhausted or that any method
+is better aligned with human behavior.
 
 ### Training and evaluation protocol
 
@@ -476,15 +486,21 @@ a constant 5e-5 afterward. A plateau here would leave open whether more
 training at a different learning rate helps.
 
 At 1,500, 3,000, 6,000, 9,000 and 12,000 steps each trainer exports a
-standalone BF16 checkpoint. Seven evaluation jobs per checkpoint use
-the same 20-scene batches as the pilot. Microwave success counts physical
-openings on all 20 source scenes using Classic. Placement success uses
-the two sets of 60 Filament scenes above. The pooled placement rate covers
-all 120 scenes. Strict motion checks and exhausted retries are separate
-diagnostics. The report publishes each task only when its full set of
-scenes is available. It gives Wilson 95% intervals for rates and paired
-bootstrap intervals for changes from step zero and step 3,000, stratified
-by task and rig. These repeated evaluations use a single training seed.
+standalone BF16 checkpoint. The initial seven batches per checkpoint
+use the same 20 microwave and 60 scenes per placement task as the pilot.
+Eight more batches for each checkpoint and untuned DROID add 80 microwave
+and 40 scenes per placement task. Together the two plots cover 8,400
+distinct rollouts across 28 policies. They share the untuned and step-1,500
+evaluations.
+
+Each policy sees the same 100 Classic microwave scenes (seeds 10000–10099),
+100 Filament brick scenes (13000–13099) and 100 Filament tall-block scenes
+(14000–14099). Even seeds use the right rig and odd seeds the left. The
+pooled placement rate covers 200 scenes. Strict motion checks and exhausted
+retries are separate diagnostics. The report publishes each task only when
+its full set of scenes is available. It gives Wilson 95% intervals for
+rates and paired bootstrap intervals for changes from step zero and step
+3,000, stratified by task and rig.
 
 Run from a fresh Della directory with the pilot's cache, work directory,
 initialization file and Python environment. The Slurm array indices select
@@ -495,11 +511,19 @@ mkdir -p logs runs
 sbatch --job-name=const-droid --array=45-47 --time=06:00:00 examples/franka_fast/train.sh --retention --extended --submit-evals
 ```
 
+After exporting all 27 checkpoints, including the [early replays](#how-the-early-checkpoints-were-recovered),
+submit the 224 additional batches once in that directory.
+
+```bash
+sbatch examples/franka_fast/retention_expand.sh
+```
+
 From the local repository root, use the remote experiment directory as
 `REMOTE` (in `host:path` form). The sync skips model weights and trajectories.
-The report reads untuned outcomes from the pilot CSVs in this repository.
+The report combines untuned outcomes from the pilot CSVs with the additional
+untuned batches from Della.
 
 ```bash
 bash examples/franka_fast/retention_long_sync.sh "$REMOTE"
-PYTHONPATH=examples:examples/franka_fast python examples/franka_fast/retention_long_report.py work/retention/constant --out work/retention/constant/report
+PYTHONPATH=examples:examples/franka_fast python examples/franka_fast/retention_long_report.py work/retention/constant --expanded --out work/retention/constant/report
 ```
