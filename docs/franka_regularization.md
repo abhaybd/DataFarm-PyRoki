@@ -78,3 +78,34 @@ root=work/retention/constant
 bash examples/franka_fast/retention_long_sync.sh "$REMOTE" "$root"
 PYTHONPATH=examples:examples/franka_fast python examples/franka_fast/regularization_report.py "$root" --out work/retention/reg
 ```
+
+### Verify physical contact and replay examples
+
+The optional [grasp check](../examples/franka_fast/retention_grasp_check.py)
+reconstructs contacts from the saved poses of each successful soup and LoRA
+placement. Run it with the [Filament environment](franka_filament.md#what-the-checkpoint-sees)
+and the synced trajectories. Contact and tracking checks are diagnostic.
+
+```bash
+rsync -at --prune-empty-dirs --include='*/' --include='*-step1000-mix*/*/*.npz' --include='*-lora*-step*/*/*.npz' --exclude='*' "$REMOTE/rgb/filament/" "$root/rgb/filament/"
+"$PY" examples/franka_fast/retention_grasp_check.py --root "$root/rgb" --regularized work/retention/reg
+```
+
+The comparison videos use the first additional scene for each task
+(seeds 10020, 13060 and 14060) and play back at 4×. For the microwave
+the untuned policy reaches 86% travel, below the 90% threshold. For the
+tall block the untuned policy leaves the object's center 96.5 mm above
+the table, above the 90 mm cutoff. The videos reflect the same thresholds
+as the scored evaluations.
+
+For example, after syncing the chosen seed from each run, use the
+following command for the brick. Use `tabletop 14060` for the tall
+block and `open_microwave 10020` with `--root "$root/retention"` and
+the Classic environment for the microwave.
+
+```bash
+base=droid-ocbench-open_microwave-50
+"$PY" examples/franka_fast/retention_rgb_video.py --root "$root/rgb/filament" bowl 13060 bowl.mp4 \
+  --conditions untuned "$base-early-step1000" "$base-early-step1000-mix50" "$base-lora4-step3000" \
+  --labels "Untuned DROID" "OCBench full · 1k" "OCBench 50/50 · 1k" "OCBench LoRA r4 · 3k"
+```

@@ -153,3 +153,24 @@ def test_validate_allocation_of_regularization_batches(tmp_path):
     }
     assert len(expected) == 405
     assert actual == expected
+
+
+def test_regularized_audit_only_checks_new_placement_variants():
+    pytest.importorskip("mujoco")
+    from retention_grasp_check import placements
+
+    rows = [
+        dict(
+            step=750,
+            kind=kind,
+            run=kind,
+            task=task,
+            seed="13000",
+            completed="True",
+            exhausted="False",
+        )
+        for kind in ("full", "soup", "lora")
+        for task in ("open_microwave", "bowl")
+    ]
+    selected = list(placements(rows, regularized=True))
+    assert [(row["run"], row["task"]) for row in selected] == [("soup", "bowl"), ("lora", "bowl")]

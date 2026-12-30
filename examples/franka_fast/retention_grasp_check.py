@@ -11,13 +11,20 @@ from retention import Probe
 from retention_long import EARLY_STEPS, checkpoint_name
 
 
-def placements(rows):
-    """Adapt completed early checkpoints to the per-renderer audit format."""
+def placements(rows, *, regularized=False):
+    """Adapt completed checkpoint placements to the per-renderer audit format."""
     for row in rows:
         step = int(row["step"])
-        if step not in EARLY_STEPS or row["task"] not in ("bowl", "tabletop"):
+        if row["task"] not in ("bowl", "tabletop"):
             continue
-        run = checkpoint_name(f"droid-{row['method']}-open_microwave-50-early", step)
+        if regularized:
+            if row["kind"] not in ("soup", "lora"):
+                continue
+            run = row["run"]
+        elif step in EARLY_STEPS:
+            run = checkpoint_name(f"droid-{row['method']}-open_microwave-50-early", step)
+        else:
+            continue
         yield dict(
             task=row["task"],
             condition="filament",
@@ -29,11 +36,11 @@ def placements(rows):
         )
 
 
-def verify(root, folder, *, early=False):
+def verify(root, folder, *, early=False, regularized=False):
     with (folder / "trials.csv").open() as f:
         rows = list(csv.DictReader(f))
-    if early:
-        rows = placements(rows)
+    if early or regularized:
+        rows = placements(rows, regularized=regularized)
     checks = []
     for row in rows:
         if row["reached"] != "True":
@@ -109,11 +116,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("rgb"))
     p.add_argument("folders", type=Path, nargs="+")
-    p.add_argument("--early", action="store_true", help="Check completed early placements")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--regularized", action="store_true", help="Check soup and LoRA placements")
+    mode.add_argument("--early", action="store_true", help="Check completed early placements")
     p.add_argument("--transfer", type=Path, help="Report paired stable-release differences")
     args = p.parse_args()
     for folder in args.folders:
-        verify(args.root, folder, early=args.early)
+        verify(args.root, folder, early=args.early, regularized=args.regularized)
     if args.transfer:
         from retention_transfer import paired_methods
 

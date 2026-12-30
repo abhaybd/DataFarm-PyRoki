@@ -14,7 +14,7 @@ from retention import Probe
 from retention_rgb_report import phases
 
 
-def replay(root, task, seed, out, conditions, control=False):
+def replay(root, task, seed, out, conditions, control=False, labels=None):
     assets = fetch_assets(Path("work/assets"))
     ep = Probe(task, seed, assets)
     source = task == "open_microwave"
@@ -24,6 +24,8 @@ def replay(root, task, seed, out, conditions, control=False):
     probes = [(name, task) for name in conditions]
     if control:
         probes.append((conditions[0], "beside_" + task))
+    if labels is not None and len(labels) != len(probes):
+        raise ValueError("Provide one label per replay")
     for name, probe in probes:
         (folder,) = [p for p in (root / name).glob(f"{probe}-*") if (p / f"{seed}.npz").exists()]
         row = next(
@@ -42,7 +44,17 @@ def replay(root, task, seed, out, conditions, control=False):
 
         engine = Filament(2)
         scene = engine.scene(ep.model)
-    steps = {r["checkpoint"].split("-step")[-1] for _, r in traces if "-step" in r["checkpoint"]}
+    steps = {
+        r["checkpoint"].split("-step")[-1].split("-")[0]
+        for _, r in traces
+        if "-step" in r["checkpoint"]
+    }
+    if labels is None and len(traces) == 4:
+        ids = [
+            r["checkpoint"].split("-")[1] for _, r in traces if r["checkpoint"].startswith("droid-")
+        ]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Specify labels to distinguish checkpoints from the same generator")
     with (
         mj.Renderer(ep.model, height=360, width=640) as classic,
         iio.imopen(out, "w", plugin="pyav") as writer,
@@ -88,7 +100,9 @@ def replay(root, task, seed, out, conditions, control=False):
                 label = r["renderer"].title()
                 if r["checkpoint"] != "pi0_fast_droid":
                     label += "   /   " + r["checkpoint"]
-                if grid:
+                if labels is not None:
+                    label = labels[i]
+                elif grid:
                     label = {
                         "pi0_fast_droid": "Untuned",
                         "ocbench": "OCBench",
@@ -99,7 +113,7 @@ def replay(root, task, seed, out, conditions, control=False):
                         if r["checkpoint"].startswith("droid-")
                         else r["checkpoint"]
                     ]
-                if control:
+                if control and labels is None:
                     label = r["prompt"].capitalize()
                 draw.text(
                     (x + 16, caption), label + "    /    ZED 2 exterior", font=small, fill="#bddbed"
@@ -110,12 +124,18 @@ def replay(root, task, seed, out, conditions, control=False):
                 if time >= 31.2:
                     completed = r["reached"] if source else r["pick_place"]
                     if source:
-                        verdict = "Opened" if completed else "Not opened"
+                        verdict = "Opened" if completed else "Below goal"
+                        if not r["decode_after_success"]:
+                            verdict += f" · {r['travel'] / ep.task.travel:.0%} travel"
                     else:
                         verdict = "Placed" if completed else "No placement"
+                        if not completed and task in ("bowl", "tabletop") and r["lift"]:
+                            offset = np.linalg.norm(ep.task.goal[:2] - q[-1, 15:17])
+                            if offset < 0.055 and q[-1, 17] >= 0.055 + ep.task.block_half_height:
+                                verdict = "Above bowl height cutoff"
                     if r["decode_after_success"]:
                         verdict += " before decode error"
-                    elif completed and r["reason"]:
+                    elif completed and r["reason"] and not source:
                         verdict += f" · {r['reason']} flag"
                     if r["reason"] == "FAST retries exhausted":
                         verdict = "FAST retries exhausted"
@@ -141,4 +161,5 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("--conditions", nargs="+", default=["classic/untuned", "filament/untuned"])
     p.add_argument("--control", action="store_true")
+    p.add_argument("--labels", nargs="+", help="Override captions for checkpoint comparisons")
     replay(**vars(p.parse_args()))
