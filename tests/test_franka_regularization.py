@@ -73,9 +73,10 @@ def test_report_compares_each_variant_to_the_matching_step(tmp_path, monkeypatch
     import regularization_report as report
 
     variants = list(report.variants())
-    assert len(variants) == len({v[-1] for v in variants}) == 46
-    assert sum(v[2] == "lora" for v in variants) == sum(v[2] == "soup" for v in variants) == 18
-    selected = [v for v in variants if v[1] in (0, 3000) and v[0] in ("untuned", "ocbench")]
+    assert len(variants) == len({v[-1] for v in variants}) == 37
+    assert sum(v[2] == "lora" for v in variants) == 18
+    assert sum(v[2] == "soup" for v in variants) == 9
+    selected = [v for v in variants if v[1] in (0, 1000, 3000) and v[0] in ("untuned", "ocbench")]
     monkeypatch.setattr(report, "variants", lambda: iter(selected))
 
     def fake_task(root, run, task, *, expanded, mix):
@@ -84,7 +85,9 @@ def test_report_compares_each_variant_to_the_matching_step(tmp_path, monkeypatch
             return None
         if mix is not None:
             assert run.endswith(f"mix{int(mix * 100)}")
-        count = 3 if run == "untuned" else 1 if run.endswith("long-step3000") else 2
+        count = (
+            3 if run == "untuned" else 1 if run.endswith(("long-step3000", "early-step1000")) else 2
+        )
         return [
             dict(
                 task=task,
@@ -104,7 +107,9 @@ def test_report_compares_each_variant_to_the_matching_step(tmp_path, monkeypatch
     assert len(pooled) == len(selected) - 1
     assert len(trials) == len(selected) * 12 - 4
     assert not any(r["mix"] == 0.75 for r in pooled)
-    for r in pooled[2:]:
+    for r in pooled:
+        if r["kind"] in ("untuned", "full"):
+            continue
         assert r["delta_vs_untuned"] == -0.25
         assert r["delta_vs_full"] == 0.25
         assert r["after_success"] == 2
@@ -146,5 +151,5 @@ def test_validate_allocation_of_regularization_batches(tmp_path):
         for step in steps
         for index in range(135)
     }
-    assert len(expected) == 540
+    assert len(expected) == 405
     assert actual == expected

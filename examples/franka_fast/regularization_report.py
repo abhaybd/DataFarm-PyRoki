@@ -11,7 +11,7 @@ from retention_long import EARLY_STEPS
 from retention_long_report import LABELS, TASKS, TITLES, difference, read_task
 from study import METHODS
 
-SOUP_STEPS = (3000, 12000)
+SOUP_STEPS = (1000,)
 COLORS = dict(zip(METHODS, ("#007a70", "#4556ae", "#ad5126"), strict=True))
 
 
@@ -109,63 +109,65 @@ def plot(rows, out, kind, tasks=("open_microwave", "pooled")):
     from matplotlib.ticker import PercentFormatter
 
     soup = kind == "soup"
-    steps = SOUP_STEPS if soup else LORA_STEPS
+    panels = (
+        [(SOUP_STEPS[0], t) for t in TITLES]
+        if soup
+        else [(step, task) for task in tasks for step in LORA_STEPS]
+    )
     ticks = ["Untuned", "0.25", "0.50", "0.75", "Full"] if soup else [*map(str, RANKS), "Full"]
     values = {(r["task"], r["run"]): r for r in rows}
     fig, axes = plt.subplots(2, 2, figsize=(11.5, 7.4), sharex=True, sharey=True)
-    for col, step in enumerate(steps):
-        for idx, task in enumerate(tasks):
-            ax = axes[idx, col]
-            base = values[task, "untuned"]
-            ax.axhline(base["rate"], color="#374151", lw=1.1, linestyle="--", label="Untuned")
+    for ax, (step, task) in zip(axes.flat, panels, strict=True):
+        base = values[task, "untuned"]
+        ax.axhline(base["rate"], color="#374151", lw=1.1, linestyle="--", label="Untuned")
+        if soup:
+            ax.errorbar(
+                0,
+                base["rate"],
+                yerr=[[base["rate"] - base["lo95"]], [base["hi95"] - base["rate"]]],
+                fmt="o",
+                color="#374151",
+                capsize=3,
+            )
+        else:
+            ax.axvline(2.5, color="0.75", lw=1)
+        for i, method in enumerate(METHODS):
+            full = full_name(method, step)
+            names = (
+                ["untuned", *(soup_name(full, m) for m in MIXES), full]
+                if soup
+                else [
+                    *(f"droid-{method}-open_microwave-50-lora{r}-step{step}" for r in RANKS),
+                    full,
+                ]
+            )
+            points = [values.get((task, name), {}) for name in names]
+            y, lo, hi = np.asarray(
+                [[p.get(k, np.nan) for k in ("rate", "lo95", "hi95")] for p in points]
+            ).T
+            x = np.arange(len(y), dtype=float) + (i - 1) * 0.055
             if soup:
-                ax.errorbar(
-                    0,
-                    base["rate"],
-                    yerr=[[base["rate"] - base["lo95"]], [base["hi95"] - base["rate"]]],
-                    fmt="o",
-                    color="#374151",
-                    capsize=3,
-                )
-            else:
-                ax.axvline(2.5, color="0.75", lw=1)
-            for i, method in enumerate(METHODS):
-                full = full_name(method, step)
-                names = (
-                    ["untuned", *(soup_name(full, m) for m in MIXES), full]
-                    if soup
-                    else [
-                        *(f"droid-{method}-open_microwave-50-lora{r}-step{step}" for r in RANKS),
-                        full,
-                    ]
-                )
-                points = [values.get((task, name), {}) for name in names]
-                y, lo, hi = np.asarray(
-                    [[p.get(k, np.nan) for k in ("rate", "lo95", "hi95")] for p in points]
-                ).T
-                x = np.arange(len(y), dtype=float) + (i - 1) * 0.055
-                if soup:
-                    x[0] = 0
-                line = slice(None) if soup else slice(-1)
-                marks = slice(1, None) if soup else slice(None)
-                ax.plot(x[line], y[line], color=COLORS[method], lw=2, label=LABELS[method])
-                ax.errorbar(
-                    x[marks],
-                    y[marks],
-                    yerr=np.maximum(0, [y[marks] - lo[marks], hi[marks] - y[marks]]),
-                    fmt="o",
-                    ms=4,
-                    capsize=3,
-                    color=COLORS[method],
-                    elinewidth=1,
-                )
-            ax.set_title(f"{TITLES[task]}   ·   {step:,} steps   ·   n = {base['n']}", fontsize=12)
-            ax.set_xticks(range(len(ticks)), ticks)
-            ax.set(ylim=(-0.03, 1.03), xlim=(-0.23, len(ticks) - 0.77))
-            ax.yaxis.set_major_formatter(PercentFormatter(1))
-            ax.tick_params(length=0, pad=6, labelbottom=True)
-            ax.grid(axis="y", alpha=0.22)
-            ax.spines[:].set_visible(False)
+                x[0] = 0
+            line = slice(None) if soup else slice(-1)
+            marks = slice(1, None) if soup else slice(None)
+            ax.plot(x[line], y[line], color=COLORS[method], lw=2, label=LABELS[method])
+            ax.errorbar(
+                x[marks],
+                y[marks],
+                yerr=np.maximum(0, [y[marks] - lo[marks], hi[marks] - y[marks]]),
+                fmt="o",
+                ms=4,
+                capsize=3,
+                color=COLORS[method],
+                elinewidth=1,
+            )
+        ax.set_title(f"{TITLES[task]}   ·   {step:,} steps   ·   n = {base['n']}", fontsize=12)
+        ax.set_xticks(range(len(ticks)), ticks)
+        ax.set(ylim=(-0.03, 1.03), xlim=(-0.23, len(ticks) - 0.77))
+        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.tick_params(length=0, pad=6, labelbottom=True)
+        ax.grid(axis="y", alpha=0.22)
+        ax.spines[:].set_visible(False)
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False)
     fig.supxlabel(
         "Fine-tuned weight fraction"
@@ -192,9 +194,9 @@ if __name__ == "__main__":
             writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
-    for kind in ("soup", "lora"):
-        plot(summary, args.out / f"{kind}.png", kind)
-        plot(summary, args.out / f"{kind}_placements.png", kind, ("bowl", "tabletop"))
+    plot(summary, args.out / "soup.png", "soup")
+    plot(summary, args.out / "lora.png", "lora")
+    plot(summary, args.out / "lora_placements.png", "lora", ("bowl", "tabletop"))
     for row in summary:
         if row["task"] in ("open_microwave", "pooled"):
             print(row["run"], row["task"], f"{row['wins']}/{row['n']}")

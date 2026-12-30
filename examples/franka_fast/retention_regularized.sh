@@ -22,7 +22,10 @@ policy=$((id / 15))
 shard=$((id % 15))
 base="droid-${methods[policy%3]}-open_microwave-50"
 case "$1" in
-    soup) args=(--run "$base-long-step$step" --mix "${mixes[policy/3]}") ;;
+    soup)
+        [[ $step == 1000 ]]
+        args=(--run "$base-early-step$step" --mix "${mixes[policy/3]}")
+        ;;
     lora) args=(--run "$base-lora${ranks[policy/3]}-step$step") ;;
     *) exit 2 ;;
 esac

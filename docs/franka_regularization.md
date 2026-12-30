@@ -15,9 +15,8 @@ constant-rate full fine-tunes.
   to both tasks. All policies see the same seeds and 50 trials per camera
   rig per task. Physical success counts even if decoding fails afterward.
 - We compare against untuned DROID and full fine-tuning at the same step.
-  The 750-step full fine-tunes come from the [early replay](franka_filament.md#how-the-early-checkpoints-were-recovered).
+  The 750- and 1,000-step full fine-tunes come from the [early replay](franka_filament.md#how-the-early-checkpoints-were-recovered).
   At 3,000 steps all methods have lost substantial placement performance.
-  The 12,000-step checkpoints test recovery after near-total forgetting.
 - The plots show Wilson 95% intervals for success. The summary gives paired
   95% bootstrap intervals for differences from both controls using 10,000
   draws within task and rig. These intervals cover scene variation for one
@@ -25,12 +24,12 @@ constant-rate full fine-tunes.
 
 ### Weight interpolation
 
-For every parameter, use `(1 − α) × untuned + α × fine-tuned` at α = 0.25,
+Use the 1,000-step checkpoint from each generator. For every parameter, use `(1 − α) × untuned + α × fine-tuned` at α = 0.25,
 0.50 and 0.75. The endpoints are the existing untuned and fully fine-tuned
 evaluations. The evaluator restores both checkpoints as FP32, including
 the vision encoder, and mixes once before inference. The full fine-tunes
 were saved in BF16. No optimization or additional checkpoint export is
-required. Both 3,000 and 12,000 steps use this procedure.
+required.
 
 ### Low-rank adaptation
 
@@ -58,8 +57,7 @@ indices 45–47 select the three microwave training sets.
 ```bash
 set -euo pipefail
 here=examples/franka_fast
-soup=$(sbatch --parsable --array=0-134%15 "$here/retention_regularized.sh" soup 3000)
-sbatch --dependency=afterany:"$soup" "$here/retention_regularized.sh" soup 12000
+sbatch "$here/retention_regularized.sh" soup 1000
 deps=afterok
 for rank in 4 16 64; do
   job=$(sbatch --parsable --array=45-47 --time=02:00:00 --time-min=01:15:00 "$here/train.sh" --retention --lora "$rank")
@@ -72,7 +70,7 @@ done
 
 Run the report from the repository root with `REMOTE` set to the Della
 experiment directory in `host:path` form. Use `--partial` during evaluation
-to see only tasks with all 100 outcomes. The default requires all 540
+to see only tasks with all 100 outcomes. The default requires all 405
 new batches and the 10 control policies.
 
 ```bash
