@@ -17,7 +17,9 @@ DEFAULT_OUTPUT = Path("work/franka-tiptop")
 METHODS = ("ocbench", "datafarm", "tamp")
 
 
-def run_trial(output, task, seed, method, model, planners, *, droid=False):
+def run_trial(output, task, seed, method, model, planners, *, droid=False, omit=None):
+    if omit and (method != "ocbench" or task.name != "open_microwave"):
+        raise ValueError("Only the microwave OCBench demo supports ablations")
     task_name = task.name
     directory = output / task_name / str(seed) / method
     directory.mkdir(parents=True, exist_ok=True)
@@ -41,7 +43,7 @@ def run_trial(output, task, seed, method, model, planners, *, droid=False):
     try:
         if method == "ocbench":
             rng = np.random.default_rng([seed, TASKS.index(task_name), 42])
-            episode.ocbench(rng)
+            episode.ocbench(rng, omit=omit)
         else:
             planner = planners[method]
             commands, timing = planner.plan(task, model, episode.data)
@@ -52,6 +54,8 @@ def run_trial(output, task, seed, method, model, planners, *, droid=False):
         rejection = str(exc)
         print("Rejected", rejection, flush=True)
     result = episode.finish(directory / "trajectory.npz", rejection)
+    if omit:
+        result["omit"] = omit
     if droid:
         result["protocol"] = "droid"
     result.update(

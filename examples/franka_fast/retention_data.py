@@ -29,15 +29,26 @@ def generate(method, task, first, stop):
         run_trial(ROOT, scene, seed, method, model, planners, droid=True)
 
 
-def replay(method, task, seed):
+def eligible(result, allow_tracking=False):
+    """Only matched ablations allow a tracking flag on an otherwise valid opening."""
+    return result["success"] or (
+        allow_tracking
+        and result["reason"] == "joint tracking"
+        and result["reached"]
+        and not result["penetration_m"]
+        and result["violation_rad"] <= 0.002
+    )
+
+
+def replay(method, task, seed, *, root=ROOT, destination=REPLAY, allow_tracking=False):
     """Sample each interval's mean joint target and convert it to a measured-state delta."""
     scene = Task.sample(task, seed)
-    path = REPLAY / task / str(seed) / method
+    path = destination / task / str(seed) / method
     path.mkdir(parents=True, exist_ok=False)
-    original = read_result(ROOT, task, seed, method, droid=True)
+    original = read_result(root, task, seed, method, droid=True)
     result = original
-    if original["success"]:
-        with np.load(ROOT / task / str(seed) / method / "trajectory.npz") as trace:
+    if eligible(original, allow_tracking):
+        with np.load(root / task / str(seed) / method / "trajectory.npz") as trace:
             assert float(trace["dt"]) == DT
             ctrl = trace["ctrl"]
         episode = Episode(
@@ -57,7 +68,7 @@ def replay(method, task, seed):
                 rejection = str(exc)
                 break
         result = episode.finish(path / "trajectory.npz", rejection)
-        if result["success"]:
+        if eligible(result, allow_tracking):
             np.savez(path / "targets.npz", ticks=ticks[:-1], actions=np.array(actions))
     print("Replay", method, task, seed, result["success"], result["reason"], flush=True)
     (path / "result.json").write_text(json.dumps(result, allow_nan=False))
@@ -78,8 +89,10 @@ def matched(task, count, methods=METHODS):
     raise ValueError("Too few successful replays")
 
 
-def render(method, task, first, stop):
-    for index, seed in enumerate(matched(task, stop)[first:], first):
+def render(method, task, first, stop, *, seeds=None):
+    if seeds is None:
+        seeds = matched(task, stop)
+    for index, seed in enumerate(seeds[first:stop], first):
         source = REPLAY / task / str(seed) / method
         path = DROID_ROOT / method / task / f"{index:03}.npz"
         path.parent.mkdir(exist_ok=True, parents=True)

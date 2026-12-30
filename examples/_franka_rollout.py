@@ -123,13 +123,13 @@ class Episode:
         self.states.append(d.qpos.copy())
         self.actions.append(action.copy())
 
-    def ocbench(self, rng):
+    def ocbench(self, rng, *, omit=None):
         d, task = self.data, self.task
         ik = PinchIK(self.model)
         q = d.qpos[:7].copy()
         for retry in range(3):
             if task.articulated:
-                plan = articulate(rng, tool(d), self.home, task.handle, hinge=task.hinge)
+                plan = articulate(rng, tool(d), self.home, task.handle, hinge=task.hinge, omit=omit)
             else:
                 z = d.body("object").xpos[2]
                 order = 4 if task.name == "block" else 2

@@ -39,19 +39,46 @@ class Frame:
     gate: bool = False
 
 
+# Omit one component at a time. Even disabled perturbations consume their
+# original draws so an ablation leaves all later random choices paired.
+ABLATIONS = (
+    "flip",
+    "yaw",
+    "tilt",
+    "drift",
+    "offset",
+    "depth",
+    "spacing",
+    "noise",
+    "arc",
+    "jitter",
+    "release",
+    "linear",
+    "ease",
+    "stops",
+    "gate",
+    "speed",
+    "rotation",
+    "return",
+)
+
+
 class Plan:
-    def __init__(self, frames, rng, *, jitter=0.03, curves=None, speed=0.3):
+    def __init__(self, frames, rng, *, jitter=0.03, curves=None, speed=0.3, omit=None):
+        self.omit = omit
         self.frames = frames
         self.names = [f.name for f in frames]
         points = np.stack([f.target.xyz for f in frames])
         times = np.cumsum([f.dt for f in frames], dtype=float)
-        times[1:] += rng.uniform(-jitter, jitter, len(times) - 1)
+        times[1:] += rng.uniform(-jitter, jitter, len(times) - 1) * (omit != "jitter")
         minimum = 1.875 * np.linalg.norm(np.diff(points, axis=0), axis=1) / speed
+        if omit == "speed":
+            minimum[:] = 0
         self.times = np.r_[0, np.cumsum(np.maximum(np.diff(times), minimum))]
         slopes = np.zeros_like(points, dtype=float)
         slopes[1:-1] = (points[2:] - points[:-2]) / (self.times[2:] - self.times[:-2])[:, None]
         for i, f in enumerate(frames):
-            if f.stop:
+            if f.stop and omit != "stops":
                 slopes[i] = 0
         self.spline = CubicHermiteSpline(self.times, points, slopes)
         self.rotations = Slerp(
@@ -63,12 +90,16 @@ class Plan:
         t = np.clip(np.atleast_1d(times), 0, self.times[-1])
         i = np.searchsorted(self.times[1:-1], t, side="right")
         u = (t - self.times[i]) / (self.times[i + 1] - self.times[i])
-        xyz = self.spline(t)
+        if self.omit == "linear":
+            points = np.stack([f.target.xyz for f in self.frames])
+            xyz = points[i] + u[:, None] * (points[i + 1] - points[i])
+        else:
+            xyz = self.spline(t)
         for name, (a, b) in self.curves.items():
             mask = i == self.names.index(name)
             v = u[mask, None]
             xyz[mask, :2] += 16 * v**2 * (1 - v) ** 2 * ((1 - v) * a + v * b)
-        phase = i + np.clip(u**3 * (10 - 15 * u + 6 * u * u), 0, 1)
+        phase = i + np.clip(u if self.omit == "ease" else u**3 * (10 - 15 * u + 6 * u * u), 0, 1)
         grip = np.interp(phase, np.arange(len(self.frames)), [f.grip for f in self.frames])
         return xyz, self.rotations(phase), grip
 
@@ -160,15 +191,20 @@ def pick_place(rng, initial, final, source, goal, *, order=4, retry=0, insert=No
     return Plan(frames, rng, curves=curves)
 
 
-def articulate(rng, initial, final, handle, *, hinge=False):
+def articulate(rng, initial, final, handle, *, hinge=False, omit=None):
     """Drawer primitive with handle(fraction) supplying slide or hinge kinematics."""
     rand = rng.uniform
+    if omit is not None and (not hinge or omit not in ABLATIONS):
+        raise ValueError("Expected a single microwave ablation")
     start, goal = handle(0), handle(1)
     offset = nearest(start.yaw, initial.yaw, 2) - start.yaw
-    offset += rng.choice([0, np.pi], p=[0.85, 0.15]) + rand(-0.08, 0.08)
-    tilt = rand(-0.06, 0.06, 2)
+    flip = rng.choice([0, np.pi], p=[0.85, 0.15]) * (omit != "flip")
+    offset += flip + rand(-0.08, 0.08) * (omit != "yaw")
+    tilt = rand(-0.06, 0.06, 2) * (omit != "tilt")
     move_tilt = 0.7 * tilt + rand(-0.04, 0.04, 2)
     turn = rand(-0.04, 0.04)
+    if omit == "drift":
+        move_tilt, turn = tilt, 0.0
 
     def perturbed(p, yaw, tilt):
         # Perturb the asset-specific grasp in its own frame.
@@ -183,26 +219,31 @@ def articulate(rng, initial, final, handle, *, hinge=False):
 
     def above(p):
         xy = sign * rand(0.015, 0.04) * side + rand(-0.015, 0.015) * direction
-        return Pose(
-            p.xyz + np.r_[xy, 0] - rand(0.09, 0.14) * p.rotation.as_matrix()[:, 2], p.rotation
-        )
+        distance = rand(0.09, 0.14)
+        if omit == "offset":
+            xy[:] = 0
+        if omit == "depth":
+            distance = 0.115
+        return Pose(p.xyz + np.r_[xy, 0] - distance * p.rotation.as_matrix()[:, 2], p.rotation)
 
     frames = [
         Frame("initial", 0, initial),
-        Frame("approach", 1, above(grasp), gate=True),
-        Frame("grasp_start", 0.5, grasp, stop=True, gate=True),
+        Frame("approach", 1, above(grasp), gate=omit != "gate"),
+        Frame("grasp_start", 0.5, grasp, stop=True, gate=omit != "gate"),
         Frame("grasp_end", 0.5, grasp, 1, stop=True),
     ]
     n = 3 if hinge else rng.integers(1, 3)
-    fractions = np.linspace(0, 1, n + 2)[1:-1] + rand(-0.08, 0.08, n)
+    fractions = np.linspace(0, 1, n + 2)[1:-1] + rand(-0.08, 0.08, n) * (omit != "spacing")
     for i, u in enumerate(np.clip(fractions, 0.2, 0.8)):
         p = handle(u)
+        center = (1 - u) * start.xyz + u * goal.xyz if omit == "arc" else p.xyz
+        residual = np.r_[side * rand(-0.005, 0.005), rand(-0.003, 0.006)]
         mid = Pose(
-            p.xyz + np.r_[side * rand(-0.005, 0.005), rand(-0.003, 0.006)],
+            center + residual * (omit != "noise"),
             perturbed(
                 p,
-                offset + u * turn + rand(-0.04, 0.04),
-                (1 - u) * tilt + u * move_tilt + rand(-0.02, 0.02, 2),
+                offset + u * turn + rand(-0.04, 0.04) * (omit != "noise"),
+                (1 - u) * tilt + u * move_tilt + rand(-0.02, 0.02, 2) * (omit != "noise"),
             ),
         )
         frames.append(Frame(f"move_{i}", 1.15 if hinge else 0.5, mid, 1))
@@ -214,9 +255,13 @@ def articulate(rng, initial, final, handle, *, hinge=False):
             Frame("final", 1, final),
         ]
     )
+    if omit == "release":
+        frames[-3] = replace(frames[-3], dt=0.5)
+    if omit == "return":
+        frames[-1] = replace(frames[-1], target=frames[-2].target)
     # Side grasps can rotate the wrist by half a turn even on short approaches.
     # Allow 1.1 rad/s peak rotation for the quintic entry and exit.
-    for i in (1, len(frames) - 1):
+    for i in () if omit == "rotation" else (1, len(frames) - 1):
         turn = frames[i - 1].target.rotation.inv() * frames[i].target.rotation
         frames[i] = replace(frames[i], dt=max(1, 1.875 * turn.magnitude() / 1.1))
-    return Plan(frames, rng, jitter=0.1)
+    return Plan(frames, rng, jitter=0.1, omit=omit)
