@@ -202,6 +202,12 @@ for t in block open_microwave; do
 done
 ```
 
+To start evaluation before the final training step, run
+`bash examples/franka_fast/selection_release.sh` from that same root.
+It only releases a pending 750-step array when all six checkpoints
+for its task and seed have been written. It leaves each 3,000-step
+array dependent on training completion.
+
 Sync manifests and results locally. The report checks the original
 training and evaluation settings and requires complete trial sets.
 Use `--partial` while jobs are still running. It writes preliminary
