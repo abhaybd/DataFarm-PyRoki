@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from ablation_report import SEEDS, check_run, compare, write
 from paired import mean_interval, wilson
+from retention_long_report import TASKS as EVAL_TASKS
 from retention_long_report import TITLES, read_task
 
 TASKS = ("open_microwave", "block")
@@ -92,13 +93,21 @@ def collect(root, previous, variants):
         info = dict(source=source, method=method, step=step, training_seed=seed)
         pooled = []
         for task in (*tasks, "pooled"):
+            lifts = {}
             if task == "pooled":
                 rows = pooled
             else:
                 rows = read_task(folder, run, task, expanded=True)
                 if not rows:
                     raise ValueError(f"Missing {task} results for {run}")
-                trials.extend(dict(**info, **r) for r in rows)
+                if task == "block" or (step and task in ("bowl", "tabletop")):
+                    path = folder / ("retention" if task == "block" else "rgb/filament") / run
+                    first = 10000 if task == "block" else EVAL_TASKS[task][0]
+                    for start in range(first, first + 100, 20):
+                        shard = path / f"{task}-{start}" / "results.json"
+                        for r in json.loads(shard.read_text()):
+                            lifts[r["seed"]] = r["lift"]
+                trials.extend(dict(**info, **r, lift=lifts.get(r["seed"])) for r in rows)
                 if task in ("bowl", "tabletop"):
                     pooled.extend(rows)
             if rows:
@@ -110,6 +119,7 @@ def collect(root, previous, variants):
                         task=task,
                         wins=wins,
                         n=len(rows),
+                        lifts=sum(lifts.values()) if lifts else None,
                         rate=rate,
                         lo95=lo,
                         hi95=hi,
@@ -137,11 +147,12 @@ def plot(rates, source, methods, out):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import PercentFormatter
 
-    titles = dict(TITLES, block="Block onto disc")
+    titles = dict(TITLES, block="Block onto disc", pooled="Held-out bowl tasks · pooled")
     colors = ["#175c96", "#ca4b14", "#078274"]
     fig, axes = plt.subplots(2, 2, figsize=(11, 7.5), sharex=True, sharey=True)
     fig.subplots_adjust(left=0.085, right=0.97, bottom=0.14, top=0.8, hspace=0.34, wspace=0.12)
-    fig.text(0.085, 0.935, "LoRA-64 trained on " + titles[source].lower(), size=19, weight="bold")
+    title = "microwave opening" if source == "open_microwave" else "block placement"
+    fig.text(0.085, 0.935, "LoRA-64 trained on " + title, size=19, weight="bold")
     for ax, task in zip(axes.flat, (source, "pooled", "bowl", "tabletop"), strict=True):
         ax.set_title(titles[task], loc="left", fontsize=13, fontweight="bold")
         for i, m in enumerate(methods):

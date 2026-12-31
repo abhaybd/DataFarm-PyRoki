@@ -6,6 +6,9 @@ parameters. Both experiments use the [same scenes, cameras and task
 criteria](franka_filament.md#training-and-evaluation-protocol) as the
 constant-rate full fine-tunes.
 
+The [upstream DATAFARM study](franka_original.md) repeats the rank-64
+comparison with two training seeds on microwave and block placement.
+
 **For an existing OCBench checkpoint, start with the 50/50 mix.** It
 reached 98% microwave success and 78.5% on the two held-out tasks with
 no additional training. OCBench rank-64 LoRA at 3,000 steps reached 97%
