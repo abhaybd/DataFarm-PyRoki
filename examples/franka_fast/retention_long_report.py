@@ -23,14 +23,16 @@ LABELS = {"ocbench": "OCBench", "datafarm": "DATAFARM", "tamp": "TAMP"}
 
 def read_task(root, run, task, *, expanded=False, mix=None):
     """Keep the same 20-scene inference batches and seed-to-rig assignments as the pilot."""
-    start, original = TASKS[task]
+    start, original = (10000, 20) if task == "block" else TASKS[task]
     n = 100 if expanded else original
-    source = task == "open_microwave"
-    event = "reached" if source else "pick_place"
+    source = task in ("open_microwave", "block")
+    event = "reached" if task == "open_microwave" else "pick_place"
     rows = []
     first_seed = start
     checkpoint = run
-    if run == "untuned":
+    if run == "untuned" and task == "block":
+        checkpoint = "pi0_fast_droid"
+    elif run == "untuned":
         folder = PILOT / "source" if source else PILOT / "transfer" / task / "filament"
         with (folder / "trials.csv").open() as f:
             rows = [r for r in csv.DictReader(f) if r["run"] == run]

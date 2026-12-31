@@ -57,8 +57,9 @@ def train(
             raise ValueError("LoRA uses a separate snapshot and evaluation grid")
         snapshots = LORA_STEPS
     if snapshots:
-        if not droid or smoke or run.task != "open_microwave" or run.budget != 50:
-            raise ValueError("Extended training requires the 50-demo DROID microwave pilot")
+        valid_task = run.task == "open_microwave" or (rank == 64 and run.task == "block")
+        if not droid or smoke or not valid_task or run.budget != 50:
+            raise ValueError("Extended training requires a supported 50-demo DROID task")
         suffix = f"lora{rank}" if rank else ("early" if early else "long")
         directory = directory.with_name(f"{directory.name}-{suffix}")
     if submit_evals and not snapshots:
@@ -192,16 +193,19 @@ if __name__ == "__main__":
     )
     schedule.add_argument("--lora", type=int, choices=RANKS)
     parser.add_argument("--submit-evals", action="store_true")
-    parser.add_argument("--ablation", action="store_true")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--ablation", action="store_true")
+    selection.add_argument("--matched-task", choices=("block", "open_microwave"))
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    if args.ablation:
+    if args.ablation or args.matched_task:
         from study import Run
 
         if not args.retention or args.lora != 64:
-            parser.error("Ablations require --retention --lora 64")
-        variants = Path("work/droid-replay/variants.txt").read_text().splitlines()
-        run = Run(50, "open_microwave", variants[args.index])
+            parser.error("Matched comparisons require --retention --lora 64")
+        folder = Path("work/droid-replay") / (args.matched_task or "")
+        variants = (folder / "variants.txt").read_text().splitlines()
+        run = Run(50, args.matched_task or "open_microwave", variants[args.index])
     else:
         run = GRID[args.index]
     train(

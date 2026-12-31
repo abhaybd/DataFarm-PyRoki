@@ -43,9 +43,9 @@ def write(path, rows):
         writer.writerows(rows)
 
 
-def check_run(root, variant, seed, step, scenes):
+def check_run(root, variant, seed, step, scenes, *, task=SOURCE):
     suffix = "" if seed == 42 else f"-s{seed}"
-    run = f"droid-{variant}-open_microwave-50{suffix}-lora64-step{step}"
+    run = f"droid-{variant}-{task}-50{suffix}-lora64-step{step}"
     path = root / "runs" / run
     manifest = json.loads((path / "manifest.json").read_text())
     expected = dict(
@@ -56,7 +56,7 @@ def check_run(root, variant, seed, step, scenes):
         batch=8,
         lora_rank=64,
         lora_alpha=64,
-        seeds={SOURCE: scenes},
+        seeds={task: scenes},
         schedule="warmup_constant",
         warmup_steps=150,
         constant_lr=1e-5,
