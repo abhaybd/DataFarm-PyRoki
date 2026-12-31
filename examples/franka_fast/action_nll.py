@@ -37,8 +37,7 @@ def action_mask(ids, suffix, prefix_ids, end_ids):
 
 
 def windows(root, task, method, codec):
-    import cv2
-    from study import DROID_ROOT, HORIZON, OBS_STRIDE, PROMPTS, Run, chunk
+    from study import DROID_ROOT, Run
 
     run = Run(50, task, method)
     manifest = json.loads(
@@ -53,14 +52,22 @@ def windows(root, task, method, codec):
         or manifest["seed"] != 42
     ):
         raise ValueError("Unexpected training manifest")
+    files = ((i, seeds[i], path, {}) for i, path in enumerate(run.episodes(root / DROID_ROOT)))
+    yield from file_windows(files, task, codec)
+
+
+def file_windows(files, task, codec):
+    import cv2
+    from study import HORIZON, OBS_STRIDE, PROMPTS, chunk
+
     tokenizer = codec.tokenizer._paligemma_tokenizer
     prefix = tokenizer.encode("Action: ")
     end = tokenizer.encode("|", add_eos=True)
-    for i, path in enumerate(run.episodes(root / DROID_ROOT)):
+    for i, expected, path, fields in files:
         with np.load(path) as f:
             states, actions, ends, frames = (f[k] for k in ("states", "actions", "ends", "frames"))
             seed, rig = int(f["seed"]), str(f["rig"])
-        if seed != seeds[i] or rig != ("left" if i % 2 else "right"):
+        if seed != expected or rig != ("left" if i % 2 else "right"):
             raise ValueError(f"Training selection mismatch at {path}")
         indices = range(0, len(actions), OBS_STRIDE)
         if len(indices) != len(ends) - 1 or len(states) != len(actions):
@@ -72,6 +79,7 @@ def windows(root, task, method, codec):
             payload = action_mask(example[3], example[-1], prefix, end)
             yield (
                 dict(
+                    **fields,
                     index=i,
                     seed=seed,
                     rig=rig,
@@ -87,6 +95,13 @@ def windows(root, task, method, codec):
 
 
 def evaluate(index, previous, out, batch_size):
+    cohort, task, method = SETS[index]
+    root = previous if cohort == "constant" else Path(".")
+    dest = out / f"{cohort}-{task}-{method}.csv"
+    score_files(dest, lambda codec: windows(root, task, method, codec), batch_size)
+
+
+def score_files(dest, stream, batch_size=16):
     import jax
     import jax.numpy as jnp
     from dataset import BASE, INITIALIZATION, Codec, batch
@@ -98,8 +113,7 @@ def evaluate(index, previous, out, batch_size):
 
     if INITIALIZATION != "pi0_fast_droid" or jax.default_backend() != "gpu":
         raise ValueError("Expected pi0_fast_droid on GPU")
-    cohort, task, method = SETS[index]
-    print(index, cohort, task, method, jax.devices(), flush=True)
+    print(dest, jax.devices(), flush=True)
     codec = Codec(stats_path=BASE / "assets/droid/norm_stats.json", length=LENGTH)
     graph, params = initialize(LENGTH)
 
@@ -164,15 +178,13 @@ def evaluate(index, previous, out, batch_size):
         items.clear()
 
     items = []
-    root = previous if cohort == "constant" else Path(".")
-    for item in windows(root, task, method, codec):
+    for item in stream(codec):
         items.append(item)
         if len(items) == batch_size:
             flush(items)
     if items:
         flush(items)
-    out.mkdir(parents=True, exist_ok=True)
-    dest = out / f"{cohort}-{task}-{method}.csv"
+    dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp")
     with tmp.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(records[0]), lineterminator="\n")
