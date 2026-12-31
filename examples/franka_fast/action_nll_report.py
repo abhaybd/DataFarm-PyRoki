@@ -27,11 +27,22 @@ METRICS = (
     "posture",
 )
 TASKS = ("source", "pooled", "bowl", "tabletop")
+SCOPES = ("all", "shared", "same_rig")
 
 
 def read(path):
     with path.open() as stream:
         return list(csv.DictReader(stream))
+
+
+def read_episodes(path):
+    rows = read(path)
+    for r in rows:
+        for k in ("seed", "index", "windows"):
+            r[k] = int(r[k])
+        for k in METRICS:
+            r[k] = float(r[k])
+    return rows
 
 
 def write(path, rows):
@@ -162,6 +173,13 @@ def outcomes():
 
 def summary(rows):
     rates = outcomes()
+    common = set.intersection(
+        *[
+            {(r["seed"], r["rig"]) for r in rows if (r["cohort"], r["task"], r["method"]) == key}
+            for key in SETS
+            if key[1] == MICROWAVE
+        ]
+    )
     shared = set.intersection(
         *[
             {r["seed"] for r in rows if (r["cohort"], r["task"], r["method"]) == key}
@@ -172,8 +190,14 @@ def summary(rows):
     results = []
     for cohort, task, method in SETS:
         data = [r for r in rows if (r["cohort"], r["task"], r["method"]) == (cohort, task, method)]
-        for scope in ["all", "shared"] if task == MICROWAVE else ["all"]:
-            demos = [r for r in data if scope == "all" or r["seed"] in shared]
+        for scope in SCOPES if task == MICROWAVE else ["all"]:
+            demos = [
+                r
+                for r in data
+                if scope == "all"
+                or (scope == "shared" and r["seed"] in shared)
+                or (scope == "same_rig" and (r["seed"], r["rig"]) in common)
+            ]
             values = {}
             for k in METRICS:
                 values[k], values[k + "_lo"], values[k + "_hi"] = mean_interval(
@@ -221,7 +245,7 @@ def associations(results):
     rows = []
     for step in (750, 3000):
         for cohort in ("original", "constant"):
-            for scope in ("all", "shared"):
+            for scope in SCOPES:
                 samples = [
                     r
                     for r in results
@@ -249,16 +273,88 @@ def associations(results):
     return rows
 
 
+def evaluation_intervals(results, draws=10000):
+    """Hold the five datasets and policies fixed, resample evaluation scenes within task."""
+    trials = defaultdict(dict)
+    for cohort, folder in [("original", "original"), ("constant", "regularization")]:
+        for r in read(PREVIOUS / folder / "trials.csv"):
+            if cohort == "original":
+                if r["source"] != MICROWAVE or r["training_seed"] != "42":
+                    continue
+            elif r["kind"] != "lora" or r["rank"] != "64" or r["method"] == "datafarm":
+                continue
+            key = int(r["step"]), r["task"], r["method"]
+            trials[key][int(r["seed"]), r["rig"]] = int(r["completed"] == "True")
+
+    def unit_ranks(a):
+        ranks = rankdata(a, axis=-1)
+        ranks -= ranks.mean(axis=-1, keepdims=True)
+        norm = np.linalg.norm(ranks, axis=-1, keepdims=True)
+        return ranks / np.where(norm > 0, norm, np.nan)
+
+    intervals = []
+    for step in (750, 3000):
+        data = [
+            r
+            for r in results
+            if r["task"] == MICROWAVE
+            and r["scope"] == "all"
+            and r["step"] == step
+            and r["training_seed"] == 42
+            and (r["method"] != "datafarm" or r["cohort"] == "original")
+        ]
+        rng = np.random.default_rng(42)
+        samples = {}
+        for task in (MICROWAVE, "bowl", "tabletop"):
+            groups = [trials[step, task, r["method"]] for r in data]
+            if len(groups[0]) != 100 or any(g.keys() != groups[0].keys() for g in groups):
+                raise ValueError("Unmatched evaluation scenes")
+            wins = np.array([[g[k] for g in groups] for k in sorted(groups[0])])
+            counts = rng.multinomial(100, np.full(100, 0.01), size=draws)
+            outcome = "source" if task == MICROWAVE else task
+            np.testing.assert_allclose(wins.mean(axis=0), [r[outcome] for r in data])
+            samples[outcome] = np.vstack((wins.sum(axis=0), counts @ wins))
+        samples["pooled"] = samples["bowl"] + samples["tabletop"]
+        for outcome, wins in samples.items():
+            y = unit_ranks(wins)
+            scores = {m: y @ unit_ranks(-np.array([r[m] for r in data])) for m in METRICS}
+            for m, s in scores.items():
+                lo, hi = np.nanquantile(s[1:], (0.025, 0.975))
+                delta = scores["token"] - s
+                dlo, dhi = np.nanquantile(delta[1:], (0.025, 0.975))
+                intervals.append(
+                    dict(
+                        step=step,
+                        outcome=outcome,
+                        metric=m,
+                        rho=s[0],
+                        lo=lo,
+                        hi=hi,
+                        token_minus_metric=delta[0],
+                        delta_lo=dlo,
+                        delta_hi=dhi,
+                    )
+                )
+    return intervals
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("work/original/action-nll"))
     p.add_argument("--work", type=Path, default=Path("work"))
     p.add_argument("--out", type=Path, default=OUT)
+    p.add_argument("--from-episodes", type=Path, help="Reuse saved per-demo scores")
     args = p.parse_args()
-    rows = load_episodes(args.root, args.work)
+    rows = (
+        read_episodes(args.from_episodes)
+        if args.from_episodes
+        else load_episodes(args.root, args.work)
+    )
     results = summary(rows)
     args.out.mkdir(exist_ok=True, parents=True)
-    write(args.out / "episodes.csv", rows)
+    if not args.from_episodes:
+        write(args.out / "episodes.csv", rows)
     write(args.out / "results.csv", results)
     write(args.out / "associations.csv", associations(results))
+    write(args.out / "evaluation_intervals.csv", evaluation_intervals(results))
     print(len(rows), "episodes", sum(r["windows"] for r in rows), "observation windows")

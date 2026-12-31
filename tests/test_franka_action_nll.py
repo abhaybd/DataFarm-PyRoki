@@ -61,17 +61,36 @@ def test_joint_wins_and_exact_ranking():
 
 def test_report_uses_existing_matched_outcomes():
     from action_nll import SETS
-    from action_nll_report import METRICS, associations, summary
+    from action_nll_report import METRICS, associations, evaluation_intervals, summary
 
     data = [
-        dict(cohort=c, task=t, method=m, seed=i, **dict.fromkeys(METRICS, j))
+        dict(
+            cohort=c,
+            task=t,
+            method=m,
+            seed=i,
+            rig=(i + (j == 1 and i == 0)) % 2,
+            **dict.fromkeys(METRICS, j),
+        )
         for j, (c, t, m) in enumerate(SETS)
         for i in range(50)
     ]
     rows = summary(data)
-    assert len(rows) == 44
+    assert len(rows) == 62
+    assert {r["demos"] for r in rows if r["scope"] == "same_rig"} == {49}
     stats = associations(rows)
-    assert len(stats) == 8 * len(METRICS)
+    assert len(stats) == 12 * len(METRICS)
     assert all(
         s["better_both"] == 5 for s in stats if s["jax_set"] == "original" and s["step"] == 3000
     )
+    ci = evaluation_intervals(rows, draws=100)
+    assert len(ci) == 8 * len(METRICS)
+    assert all(r["delta_lo"] == r["delta_hi"] == 0 for r in ci)
+    expected = {
+        (r["step"], r["metric"]): r["transfer_rho"]
+        for r in stats
+        if r["scope"] == "all" and r["jax_set"] == "original"
+    }
+    for r in ci:
+        if r["outcome"] == "pooled":
+            assert r["rho"] == pytest.approx(expected[r["step"], r["metric"]])
