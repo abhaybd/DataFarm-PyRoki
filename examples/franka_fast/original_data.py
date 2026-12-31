@@ -12,6 +12,7 @@ import retention_data as rd
 from _franka_tasks import Task
 from _pick_place_scene import fetch_assets
 from franka_benchmark import read_result, run_trial
+from policy_score import score_trace
 
 TASK = "open_microwave"
 ROOT = Path("work/original")
@@ -90,6 +91,10 @@ def record(root, task, seed, mode):
     raw = read_result(root / "droid-traces", task, seed, mode, droid=True)
     replay = json.loads((path / "result.json").read_text())
     accepted = rd.eligible(raw, True) and rd.eligible(replay, True)
+    if accepted and task == "block":
+        for result, directory in [(raw, root / "droid-traces" / trial), (replay, path)]:
+            if not score_trace(directory / "trajectory.npz", result, task)["pick_place"]:
+                raise ValueError(f"Expected a lift and release in {directory}")
     duration = None
     if accepted:
         with np.load(path / "targets.npz") as targets:
@@ -168,6 +173,8 @@ if __name__ == "__main__":
     p.add_argument("--seeds", type=int, nargs="+")
     args = p.parse_args()
     if args.action in ("generate", "select"):
+        if args.task == "block" and args.mode == "original_js":
+            p.error("The joint-target adaptation is for the microwave only")
         seeds = args.seeds or (
             list(range(200)) if args.task == "block" else candidates(args.root, args.reference)
         )
