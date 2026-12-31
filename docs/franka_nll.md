@@ -9,6 +9,12 @@ training seed.
 The [short LoRA replay](franka_virtual.md) tests whether initial gradient
 alignment and changes in human action loss do better.
 
+In a [follow-up with the same generator and scenes](franka_selection.md),
+selecting the lowest-NLL demonstration per scene **hurt held-out placement**
+relative to selecting the highest. The difference was 22 percentage points
+after block training and 13.25 after microwave training. The earlier ranking
+across five generators did not generalize to selecting individual trajectories.
+
 ![Action NLL, microwave success and held-out placement with 95% intervals](results/franka_nll/comparison.png)
 
 ## Microwave opening

@@ -1,5 +1,105 @@
 # Does selecting demonstrations by frozen policy likelihood improve transfer?
 
+**Minimizing action NLL selected worse demonstrations for transfer on both
+tasks.** After 3,000 updates, the low-NLL policies trailed the high-NLL
+policies on the two held-out placements by 22 percentage points after block
+training and 13.25 after microwave training. Both training seeds agreed on
+the direction. The [earlier association across generators](franka_nll.md)
+reversed when we used likelihood to select trajectories from one generator.
+
+## What did the policies learn?
+
+Each selection rule picked one successful OCBench demonstration per scene
+from the same 20 candidates. We trained π₀-FAST-DROID with rank-64 LoRA on
+50 demonstrations per task. The table averages two training seeds at
+3,000 steps. Each fit gets 100 test scenes per task. Placement pools
+the two held-out bowl tasks equally. The untuned row uses the same test
+scenes from the [previous study](franka_original.md).
+
+| Selection | Block | Placement after block | Microwave | Placement after microwave |
+| --- | ---: | ---: | ---: | ---: |
+| Untuned | 5% | 68% | 14% | 68% |
+| Low NLL | 71% | 67.75% | 80.5% | 60% |
+| Median NLL | 89% | 93% | 92.5% | 68.25% |
+| High NLL | 90.5% | 89.75% | 75.5% | **73.25%** |
+| Random | 89% | **93.75%** | 82% | 65% |
+| DATAFARM D² | 90.5% | 87.75% | 90% | 69% |
+| Robust + low | **93.5%** | 93% | **96%** | 69.75% |
+
+Bold marks the highest observed average in each column. Robust + low
+had the highest training-task average on both tasks. Its placement scores
+were within four points of the highest averages. We did not adjust the
+exploratory comparisons across the six selection rules for multiplicity.
+
+The [block](results/franka_selection/block) and
+[microwave](results/franka_selection/open_microwave) results include
+individual trials, per-seed rates, averages and paired differences.
+The plots show 95% intervals at 0, 750 and 3,000 steps. Small horizontal
+offsets separate the intervals at each checkpoint. Dashed lines mark
+untuned success.
+
+### Low minus high NLL at 3,000 steps
+
+Differences are in percentage points. The paired 95% intervals resample
+test scenes while keeping the two fits together. They describe these fits
+and exclude uncertainty from selecting another training set or new seeds.
+
+| Fine-tuned on | Evaluated on | Difference (95% CI) | Seed 42 | Seed 43 |
+| --- | --- | ---: | ---: | ---: |
+| Block | Block | −19.5 (−27.5 to −11.5) | −30 | −9 |
+| Block | Held-out placement | −22 (−27.5 to −16.25) | −27 | −17 |
+| Microwave | Microwave | +5 (−2 to +12) | −12 | +22 |
+| Microwave | Held-out placement | −13.25 (−19.25 to −7) | −7 | −19.5 |
+
+### Block onto disc
+
+![Success after block fine-tuning with 95% intervals](results/franka_selection/block/success.png)
+
+The untuned policy scored 68% on held-out placement. Low NLL left it
+close to that level at 67.75% (change −0.25 points, 95% CI −7.75 to
++7.75). The other five rules improved it to 87.75–93.75%. Most of the
+gap came from the brick, where low NLL scored 56% versus 90.5% for high
+and 55% untuned. This is largely a difference in positive transfer.
+
+DATAFARM motion ranking learned block fastest at 750 steps (38.5%
+versus 10% with random selection). By 3,000 steps they reached 90.5%
+and 89%. Held-out placement was already 92.25% and 89.75% respectively
+at 750 steps, before either fit reliably solved the training task.
+
+### Microwave opening
+
+![Success after microwave fine-tuning with 95% intervals](results/franka_selection/open_microwave/success.png)
+
+The training-task comparison changed direction between seeds. Low NLL
+scored 79% and 82% on opening versus 91% and 60% for high NLL.
+Selecting for robustness first and then minimizing NLL reached 95% and
+97%. The experiment lacks a robustness-only condition, so it cannot
+identify what likelihood adds once robustness is high.
+
+Low NLL reduced held-out placement from 68% to 60% (change −8 points,
+95% CI −15 to −0.75). Brick placement fell from 55% to 40%, while tall
+block placement stayed close to baseline at 80% versus 81%. High NLL
+had the highest observed held-out average but the lowest opening average.
+Median NLL reached 95% opening by 750 steps, ahead of both extremes.
+
+Decode failures complicate the opening comparison. At 3,000 steps the
+high-NLL policies exhausted their retries before opening in 24 of 200
+trials (7 and 17 by seed), compared with 1 of 200 for low NLL. On the
+held-out placements, both groups had 3 such failures out of 400.
+Across all 14,400 evaluations of the 48 checkpoints, 402 trials ran
+out of retries **after** success and retained their wins. Another 89
+exhausted retries before success and counted as failures.
+
+### Implications for planning
+
+We would keep the physical constraints and test robustness to execution
+errors before using action likelihood as a planning objective. Low NLL
+also selected trajectories with longer token sequences and lower noisy
+replay success on both tasks. This leaves several explanations for the
+performance gap. The experiment measures the effect of selecting by NLL
+within a fixed pool. It does not isolate parameter movement, measure
+human similarity directly or test a planner that optimizes NLL online.
+
 ## Did the datasets separate?
 
 **Yes. Every low-group demonstration scored below every high-group
@@ -222,3 +322,7 @@ for t in block open_microwave; do
   python examples/franka_fast/selection_report.py "$t"
 done
 ```
+
+To regenerate the figures and tables from the committed trial outcomes,
+run `python examples/franka_fast/selection_report.py "$t" --from-trials`
+for each task with the same `PYTHONPATH`.
