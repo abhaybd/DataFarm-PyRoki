@@ -1,5 +1,8 @@
 # Integration boundaries
 
+For an empirical comparison using the pinned upstream CUDA planner, see the
+[Franka LoRA-64 experiment](franka_original.md).
+
 ## Upstream implementation
 
 DATAFARM pins these implementations:
