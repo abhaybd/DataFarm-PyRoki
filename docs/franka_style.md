@@ -5,6 +5,9 @@ on average. The posture prior favors the JAX port. Both estimates use
 the DROID statistics already in the checkpoints. No human examples are
 needed at scoring time.
 
+The [frozen policy comparison](franka_nll.md) tests how these scores and
+action likelihood rank the same datasets against LoRA-64 outcomes.
+
 ![Motion and posture scores with 95% intervals](results/franka_style/style.png)
 
 ## Matched DROID demonstrations
