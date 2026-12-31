@@ -67,3 +67,32 @@ def test_common_noise_without_gripper_changes():
     np.testing.assert_array_equal(noise(1, 3, 100), noise(1, 3, 140)[:100])
     assert noise(1, 3, 100).shape == (100, 7)
     assert not np.array_equal(noise(1, 3, 100), noise(1, 2, 100))
+
+
+def test_paired_policy_comparison_uses_100_scenes_per_task():
+    from selection_report import describe
+
+    records = [
+        dict(
+            step=3000,
+            arm=arm,
+            task=t,
+            rig="left" if i % 2 else "right",
+            seed=start + i,
+            training_seed=s,
+            completed=i < cutoff,
+        )
+        for t, start in (("block", 10000), ("bowl", 13000), ("tabletop", 14000))
+        for arm, cutoff in (("high", 20), ("low", 60))
+        for s in (42, 43)
+        for i in range(100)
+    ]
+    _, rates, deltas = describe("block", records, partial=True)
+    match = next(r for r in rates if r["arm"] == "low" and r["task"] == "pooled")
+    assert match["scenes"] == 200 and match["rate"] == pytest.approx(0.6)
+    match = next(
+        r for r in deltas if r["arm"] == "low" and r["reference"] == "high" and r["task"] == "block"
+    )
+    assert match["delta"] == pytest.approx(0.4)
+    with pytest.raises(ValueError):
+        describe("block", records + [records[0]], partial=True)
