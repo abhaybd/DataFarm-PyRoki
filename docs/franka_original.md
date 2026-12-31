@@ -6,6 +6,9 @@ generator, with [the previous LoRA-64 settings](franka_regularization.md).
 The upstream planner runs in a separate PyTorch/CUDA environment. Training and
 policy rollout use the same OpenPI JAX code in both arms of the comparison.
 
+See the [segment rankings](franka_style.md) for a direct comparison using
+the motion encoder and posture prior.
+
 ## Results
 
 **The port and the original produce different learning behavior.** Block
