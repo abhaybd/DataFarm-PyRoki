@@ -1,5 +1,63 @@
 # Does selecting demonstrations by frozen policy likelihood improve transfer?
 
+## Did the datasets separate?
+
+**Yes. Every low-group demonstration scored below every high-group
+demonstration within its task.** This held across all 2,500 cross-scene
+pairs per task, including when we omitted padded chunks. Each of the 100
+matched scenes also ordered low, median and high correctly with padding
+removed. Mean separation was about five pooled standard deviations.
+
+| Task | Low | Median | High | High − low (95% CI) | Gap without padding (95% CI) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Block | 5.611 | 6.255 | 6.677 | 1.066 (0.994–1.142) | 1.067 (0.997–1.139) |
+| Microwave | 4.837 | 5.481 | 5.776 | 0.939 (0.875–1.000) | 0.894 (0.837–0.950) |
+
+We scored 77,656 block and 61,206 microwave windows from 2,000
+successful demonstrations. The pool required 1,009 block attempts and
+1,027 microwave attempts. There were 16,000 extra perturbation trials.
+
+![Distribution of action likelihood for block placement](results/franka_selection/block/separation.png)
+
+![Distribution of action likelihood for microwave opening](results/franka_selection/open_microwave/separation.png)
+
+### What else changed with the selection?
+
+The columns give mean nats per FAST action token, mean codes per chunk,
+mean demonstration duration in seconds and the fraction of successful
+noisy replays. The last three controls can overlap the likelihood bands
+by design.
+
+| Task | Selection | NLL | Codes | Seconds | Noisy success |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Block | Low | 5.611 | 15.03 | 15.93 | 29.25% |
+| Block | Median | 6.255 | 12.33 | 15.28 | 42% |
+| Block | High | 6.677 | 12.00 | 15.73 | 45.5% |
+| Block | Random | 6.219 | 12.28 | 15.48 | 41.5% |
+| Block | DATAFARM D² | 6.137 | 12.27 | 14.78 | 45.5% |
+| Block | Robust + low | 5.981 | 12.97 | 14.92 | 57.75% |
+| Microwave | Low | 4.837 | 14.99 | 15.79 | 43.75% |
+| Microwave | Median | 5.481 | 14.34 | 11.35 | 82.75% |
+| Microwave | High | 5.776 | 13.01 | 15.01 | 61.25% |
+| Microwave | Random | 5.377 | 14.36 | 12.74 | 72% |
+| Microwave | DATAFARM D² | 5.552 | 13.95 | 11.36 | 83.25% |
+| Microwave | Robust + low | 5.320 | 14.91 | 11.48 | 88.75% |
+
+Low-NLL block demonstrations averaged 0.18 grasp retries versus 0.04
+in the high group. Their higher code count reverses the ordering if we
+sum the payload loss within each chunk (82.31 versus 78.19 nats).
+The ranking by OpenPI's full suffix training loss agrees with per-code
+NLL for both tasks. Low-NLL microwave demonstrations also attracted
+more tracking flags. Only 3 of 50 passed every strict motion check
+versus 22 of 50 high-NLL demonstrations. All reached the task goal
+under both rollout clocks. Conditioning on robustness changed the
+selected candidate in 46 block scenes and 47 microwave scenes.
+
+The [block](results/franka_selection/block) and
+[microwave](results/franka_selection/open_microwave) directories contain
+every candidate score, selections, overlap counts, group means and
+paired intervals.
+
 ## Matched experiment
 
 We hold the generator fixed and change how we select from its successful
@@ -85,3 +143,58 @@ stratified by task and camera. Intervals describe variation over test
 scenes conditional on these fits. We include seed-specific differences.
 We also report the midpoint, random and other selection rules to help
 interpret the direction of any change.
+
+## Reproduction
+
+Use an isolated π₀-FAST-DROID root on Della as in the
+[upstream comparison](franka_original.md), with the current examples,
+physics assets, checkpoint caches and blank output directories. Set
+`REMOTE` locally to the SSH host and path of that root. The scripts
+below use `python` from the relevant environment.
+
+On Della, launch the CPU and GPU arrays.
+
+```bash
+bash examples/franka_fast/selection_submit.sh
+```
+
+Once candidate generation, rendering, perturbation tests and likelihood
+jobs finish, sync the small traces and score them locally using the
+converted DATAFARM checkpoints.
+
+```bash
+rsync -at --exclude='rgb-*' "$REMOTE/work/candidates/" work/candidates/
+export PYTHONPATH=examples:examples/franka_fast:src
+for t in block open_microwave; do
+  python examples/franka_fast/selection.py score "$t" || exit 1
+  python examples/franka_fast/selection_plot.py "$t"
+  rsync -atR "docs/results/franka_selection/$t/selected.csv" "$REMOTE/"
+done
+```
+
+Running `select` in place of `score` reuses the committed candidate scores.
+On Della, materialize the selection by linking to the exact scored files
+and submit training and dependent evaluation jobs.
+
+```bash
+source examples/franka_fast/runtime.sh
+for t in block open_microwave; do
+  "$PY" examples/franka_fast/selection.py install "$t"
+  bash examples/franka_fast/selection_fit.sh "$t" | tee "$t.job"
+done
+```
+
+Sync manifests and results locally. The report checks the original
+training and evaluation settings and requires complete trial sets.
+Use `--partial` while jobs are still running. It writes preliminary
+results under `work/selection/partial`.
+
+```bash
+mkdir -p work/selection
+rsync -at --include='*/' --include='results.json' --include='complete' \
+  --include='manifest.json' --exclude='*' "$REMOTE/runs" "$REMOTE/retention" \
+  "$REMOTE/rgb" work/selection/
+for t in block open_microwave; do
+  python examples/franka_fast/selection_report.py "$t"
+done
+```

@@ -1,0 +1,16 @@
+a,b,same
+low,median,0
+low,high,0
+low,random,1
+low,motion,1
+low,robust,4
+median,high,0
+median,random,5
+median,motion,6
+median,robust,1
+high,random,3
+high,motion,1
+high,robust,0
+random,motion,1
+random,robust,0
+motion,robust,7
