@@ -1,6 +1,7 @@
 """Inspect distribution overlap and paired differences before policy training."""
 
 import argparse
+from collections import defaultdict
 from itertools import combinations
 
 import matplotlib.pyplot as plt
@@ -42,9 +43,39 @@ def summary(samples):
     return result
 
 
+def matched_pairs(candidates):
+    """Check whether NLL spread persists among candidates with similar measured properties."""
+    groups = defaultdict(list)
+    for r in candidates:
+        groups[int(r["index"])].append(r)
+    for index, group in sorted(groups.items()):
+        eligible = []
+        for a, b in combinations(group, 2):
+            if a["strict"] != b["strict"] or a["retries"] != b["retries"]:
+                continue
+            if abs(int(a["steps"]) - int(b["steps"])) > 7:
+                continue
+            if abs(float(a["robust"]) - float(b["robust"])) > 0.125:
+                continue
+            if abs(float(a["tokens"]) - float(b["tokens"])) > 0.5:
+                continue
+            low, high = sorted((a, b), key=lambda r: float(r["token"]))
+            eligible.append(
+                dict(
+                    index=index,
+                    low=low["candidate"],
+                    high=high["candidate"],
+                    gap=float(high["token"]) - float(low["token"]),
+                )
+            )
+        if eligible:
+            yield dict(**max(eligible, key=lambda r: r["gap"]), eligible=len(eligible))
+
+
 def plot(task):
     folder = OUT / task
     samples = read(folder / "selected.csv")
+    write(folder / "matched_pairs.csv", list(matched_pairs(read(folder / "candidates.csv"))))
     stats = summary(samples)
     write(folder / "means.csv", stats)
     ids = {k: [r["candidate"] for r in samples if r["arm"] == k] for k in ORDER}

@@ -102,6 +102,24 @@ model. The posture score is recorded separately. All controls draw from
 the same pool and may select the same candidate. Forcing disjointness
 would bias the controls. We report overlaps explicitly.
 
+The generator varies grasp orientation, approach offsets, intermediate
+poses and timing **before** physics rollout using its usual sampling
+distribution. We never alter a saved target to raise or lower its NLL.
+We verified that all 600 installed training files contain exactly the
+nominal command arrays. The robustness screen perturbs copies in memory.
+Corrupting the training actions to force high NLL could independently
+degrade imitation by breaking the observation-to-command relationship.
+
+As a post-selection diagnostic, we looked for the largest within-scene
+gap among pairs with identical strict-pass flags and retry counts,
+duration within half a second, noisy success within one trial out of
+eight and mean FAST length within 0.5 tokens. All 50 scenes per task
+had eligible pairs. Their mean maximum gaps were 0.483 nats/token for
+[block](results/franka_selection/block/matched_pairs.csv) and 0.267
+for [microwave](results/franka_selection/open_microwave/matched_pairs.csv).
+These pairs quantify remaining variation. They were not used for the
+six training conditions.
+
 Each candidate gets eight additional 15 Hz open-loop replays with
 independent zero-mean Gaussian noise of standard deviation 0.035 in each
 normalized arm command before clipping. This corresponds to 0.007 rad
