@@ -106,3 +106,37 @@ def test_block_readout_requires_lift_release(tmp_path):
         (path / "results.json").write_text(json.dumps(rows))
     rows = read_task(tmp_path, "run", "block", expanded=True)
     assert len(rows) == 100 and not any(r["completed"] for r in rows)
+
+
+def test_matched_contrasts_cluster_training_replicates():
+    from original_report import paired_rates
+
+    trials = []
+    for step in (0, 750, 3000):
+        for method in ("datafarm", "original") if step else ("untuned",):
+            for seed in (42, 43) if step else (None,):
+                for task in ("block", "bowl", "tabletop"):
+                    for i in range(100):
+                        trials.append(
+                            dict(
+                                source="block" if step else "untuned",
+                                method=method,
+                                step=step,
+                                training_seed=seed,
+                                task=task,
+                                rig="left" if i % 2 else "right",
+                                seed=i,
+                                completed=(
+                                    method == "original" and seed == 42 and task != "tabletop"
+                                ),
+                            )
+                        )
+    variants = {"block": ["datafarm", "original"]}
+    rates, contrasts = paired_rates(trials, variants)
+    pooled = [r for r in rates if r["task"] == "pooled" and r["method"] == "original"][0]
+    assert pooled["scenes"] == 200 and pooled["rate"] == 0.25
+    contrast = [r for r in contrasts if r["task"] == "pooled" and r["reference"] == "datafarm"][0]
+    assert (contrast["delta"], contrast["seed42"], contrast["seed43"]) == (0.25, 0.5, 0)
+    assert contrast["lo95"] == contrast["hi95"] == 0.25
+    with pytest.raises(ValueError, match="Incomplete"):
+        paired_rates(trials[:-1], variants)
