@@ -40,6 +40,32 @@ def initialize(length=LENGTH):
     return graph, params
 
 
+def training_ops(graph, rank, lr):
+    """Shared FAST objective and optimizer for training and disposable updates."""
+    optim = optax.chain(
+        optax.clip_by_global_norm(1.0),
+        optax.adamw(lr, b2=0.95, weight_decay=1e-10, mu_dtype=jnp.bfloat16),
+    )
+
+    def loss(p, obs, key, training, base=None):
+        if base is not None:
+            weights = merge_adapters(base.to_pure_dict(), p, rank)
+            p = jax.tree.map(lambda x: x, base)
+            p.replace_by_pure_dict(weights)
+        net = nnx.merge(graph, p)
+        action_shape = (obs.state.shape[0], HORIZON, 8)
+        # OpenPI FAST takes the labels from tokenized_prompt and token_loss_mask.
+        return net.compute_loss(key, obs, jnp.zeros(action_shape), train=training)
+
+    @partial(jax.jit, donate_argnums=(0, 1))
+    def update(p, opt, obs, key, base):
+        value, grads = jax.value_and_grad(lambda w: loss(w, obs, key, True, base).mean())(p)
+        delta, opt = optim.update(grads, opt, p)
+        return optax.apply_updates(p, delta), opt, value
+
+    return optim, loss, update
+
+
 def train(
     run, smoke, *, droid=False, extended=False, early=False, submit_evals=False, rank=None, seed=42
 ):
@@ -106,26 +132,7 @@ def train(
         lr = extended_schedule()
     else:
         lr = optax.warmup_cosine_decay_schedule(1e-7, 1e-5, min(150, steps // 3), steps, 1e-6)
-    optim = optax.chain(
-        optax.clip_by_global_norm(1.0),
-        optax.adamw(lr, b2=0.95, weight_decay=1e-10, mu_dtype=jnp.bfloat16),
-    )
-
-    def loss(p, obs, key, training, base=None):
-        if base is not None:
-            weights = merge_adapters(base.to_pure_dict(), p, rank)
-            p = jax.tree.map(lambda x: x, base)
-            p.replace_by_pure_dict(weights)
-        net = nnx.merge(graph, p)
-        action_shape = (obs.state.shape[0], HORIZON, 8)
-        # OpenPI FAST takes the labels from tokenized_prompt and token_loss_mask.
-        return net.compute_loss(key, obs, jnp.zeros(action_shape), train=training)
-
-    @partial(jax.jit, donate_argnums=(0, 1))
-    def update(p, opt, obs, key, base):
-        value, grads = jax.value_and_grad(lambda w: loss(w, obs, key, True, base).mean())(p)
-        delta, opt = optim.update(grads, opt, p)
-        return optax.apply_updates(p, delta), opt, value
+    optim, loss, update = training_ops(graph, rank, lr)
 
     @jax.jit
     def predict(p, obs):

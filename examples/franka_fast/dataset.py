@@ -71,13 +71,13 @@ def batch(examples, *, droid=False):
 
 
 class Demonstrations:
-    def __init__(self, run, codec, *, droid=False, seed=42):
+    def __init__(self, run, codec, *, droid=False, seed=42, root=Path(".")):
         self.codec = codec
         self.droid = droid
         self.rng = np.random.default_rng(seed)
         self.episodes = []
         self.seeds = {}
-        for path in run.episodes(DROID_ROOT if droid else ROOT):
+        for path in run.episodes(root / (DROID_ROOT if droid else ROOT)):
             task = path.parent.name
             with np.load(path) as f:
                 if droid and str(f["rig"]) != ("left" if int(path.stem) % 2 else "right"):
@@ -103,7 +103,7 @@ class Demonstrations:
         return batch((self.sample() for _ in range(BATCH)), droid=self.droid)
 
 
-def human_batches(codec, *, quick=False):
+def human_batches(codec, *, quick=False, droid=False):
     """Equal episode weight, 16 evenly spaced windows per DROID episode."""
     import pyarrow.parquet as pq
 
@@ -141,6 +141,6 @@ def human_batches(codec, *, quick=False):
                         actions[i : i + HORIZON],
                     )
                 )
-            yield int(episode), name, batch(examples)
+            yield int(episode), name, batch(examples, droid=droid)
             if quick:
                 return
