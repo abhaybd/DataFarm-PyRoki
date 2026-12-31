@@ -121,6 +121,53 @@ successful demonstrations. The pool required 1,009 block attempts and
 
 ![Distribution of action likelihood for microwave opening](results/franka_selection/open_microwave/separation.png)
 
+### Representative demonstrations
+
+Low NLL is on the left and high NLL on the right. Both are successful
+training demonstrations replayed from the saved simulation states.
+Each preview shows the first pair at 3× speed from an extra camera
+that lets us see the elbow. The two policies saw the same camera rig
+for each scene. The wide view was only used for visualization.
+
+**Block onto disc, scene 30**
+
+![Block placement with two different grasp orientations](results/franka_selection/block/demo.gif)
+
+**Microwave opening, scene 38**
+
+![Two arm configurations reaching the same handle](results/franka_selection/open_microwave/demo.gif)
+
+The microwave grippers reach nearly the same position at the first
+close command, even though the arms take different routes. Across all
+50 microwave scenes, joint 7 was positive at that command in 38 low-NLL
+demonstrations and zero high-NLL demonstrations. This is a descriptive
+observation about the selected motions. We have not isolated its effect
+on learning.
+
+For each camera side, we chose the shared scene closest to both groups'
+medians in per-token NLL and duration. We divided each deviation by
+its group's standard deviation and minimized the sum of the four
+squared deviations. The full videos include both camera sides at
+real speed. Each pair starts together and holds the shorter trajectory
+at its last pose.
+
+| Task | Scene | Low candidate | High candidate | Low NLL | High NLL |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Block | 30 | 6 | 7 | 5.598 | 6.630 |
+| Block | 21 | 15 | 5 | 5.699 | 6.732 |
+| Microwave | 38 | 11 | 4 | 4.737 | 5.778 |
+| Microwave | 29 | 0 | 1 | 4.790 | 5.763 |
+
+With the candidate traces and assets in place, run the following for
+the exterior and wrist views and the whole-arm view respectively.
+The MP4s go to `work/selection/videos/`.
+
+```bash
+export PYTHONPATH=examples:examples/franka_fast:src
+python examples/franka_fast/selection_video.py
+python examples/franka_fast/selection_video.py --wide
+```
+
 ### What else changed with the selection?
 
 The columns give mean nats per FAST action token, mean codes per chunk,
