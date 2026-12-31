@@ -39,3 +39,44 @@ def test_replay_covers_all_existing_lora_baselines():
     }
     assert len(RUNS) == len(expected) == 13
     assert {(*SETS[i], seed) for i, seed in RUNS} == expected
+
+
+def test_paired_deltas_and_combined_ranks():
+    from virtual_report import METRICS, changes, rank_costs
+
+    assert changes({"A": 2, "B": 5}, {"B": 6, "A": 0}) == {"A": -2, "B": 1}
+    with pytest.raises(ValueError):
+        changes({"A": 1}, {"B": 1})
+    rows = [
+        {**dict.fromkeys(METRICS, 0), "toys": t, "synthetic": s}
+        for t, s in [(0.1, -0.75), (0.2, -0.8), (-0.05, -1.0)]
+    ]
+    np.testing.assert_array_equal(rank_costs(rows)["combined"], [2.5, 2.5, 1])
+
+
+def test_reference_changes_use_actual_projection_and_episode_weight():
+    from virtual_report import measure
+
+    baseline = {
+        "synthetic": {str(i): 3.0 for i in range(50)},
+        "toys": {str(i): 2.0 for i in range(31)},
+        "droid": {
+            f"{task}-{i}": 4.0
+            for task in ("block", "bowl", "mug", "open_drawer", "open_microwave")
+            for i in range(17 if task == "mug" else 20)
+        },
+    }
+    after = {group: dict(values) for group, values in baseline.items()}
+    after["droid"]["bowl-3"] -= 0.5
+    result = dict(
+        probes={"0": baseline, "50": after},
+        updates={"1": {"toys": 0.1}, "50": dict(norm=0.4, synthetic=-0.1, toys=0.2, droid=-0.05)},
+        norms={"synthetic": 1.2},
+        cosine=dict(toys=0.7, droid=0.5),
+    )
+    stats = measure(result, 50)
+    assert stats["droid"] == pytest.approx(-0.5 / 97)
+    assert stats["droid_bowl"] == pytest.approx(-0.5 / 20)
+    assert stats["neg_cosine_toys"] == -0.7
+    assert stats["linear_toys"] == 0.2 and stats["toys"] == 0
+    assert stats["synthetic_lo"] == stats["synthetic_hi"] == 0

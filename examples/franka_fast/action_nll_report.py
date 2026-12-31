@@ -273,7 +273,7 @@ def associations(results):
     return rows
 
 
-def evaluation_intervals(results, draws=10000):
+def evaluation_intervals(results, draws=10000, metrics=METRICS):
     """Hold the five datasets and policies fixed, resample evaluation scenes within task."""
     trials = defaultdict(dict)
     for cohort, folder in [("original", "original"), ("constant", "regularization")]:
@@ -317,7 +317,7 @@ def evaluation_intervals(results, draws=10000):
         samples["pooled"] = samples["bowl"] + samples["tabletop"]
         for outcome, wins in samples.items():
             y = unit_ranks(wins)
-            scores = {m: y @ unit_ranks(-np.array([r[m] for r in data])) for m in METRICS}
+            scores = {m: y @ unit_ranks(-np.array([r[m] for r in data])) for m in metrics}
             for m, s in scores.items():
                 lo, hi = np.nanquantile(s[1:], (0.025, 0.975))
                 delta = scores["token"] - s
