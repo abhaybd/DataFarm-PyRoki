@@ -6,6 +6,9 @@ the new task was learned.** At 750 updates the pattern reversed. These are
 retrospective comparisons, with just five generators and one common
 training seed.
 
+The [short LoRA replay](franka_virtual.md) tests whether initial gradient
+alignment and changes in human action loss do better.
+
 ![Action NLL, microwave success and held-out placement with 95% intervals](results/franka_nll/comparison.png)
 
 ## Microwave opening
