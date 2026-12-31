@@ -50,6 +50,8 @@ def describe(root, task):
                     method=m,
                     **metrics,
                     phase_rmse_rad=np.sqrt(np.mean((q - ref) ** 2)),
+                    wrist_gap_at_close_rad=abs(q[-1, 101] - ref[-1, 101]),
+                    wrist_gap_at_release_rad=abs(q[-1, 202] - ref[-1, 202]),
                     approach_s=approach,
                     transport_s=transport,
                     retreat_s=retreat,

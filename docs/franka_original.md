@@ -91,6 +91,40 @@ conditional on the two fitted policies. Inspect the individual seed
 results for optimization variability. There is no equivalence margin or
 multiple-comparison correction.
 
+## How close are the demonstrations?
+
+We obtained 50 matched block scenes from 51 attempts. One upstream
+plan returned unretimed segments. On microwave, four joint-goal attempts
+failed to open the door, leaving 46 of the previous 50 training scenes.
+The next four scenes passed for all three methods. One successful joint-goal
+opening had a tracking flag. The initial block-on-table collision warning
+from cuTAMP did not prevent planning. We verified the executed trajectories
+in MuJoCo. The screens archive the attempts in selection order for
+[block](results/franka_retention/original/block_screen.csv) and
+[microwave](results/franka_retention/original/open_microwave_screen.csv).
+
+Medians over the 50 [executed replays](results/franka_retention/original/motion.csv)
+for each method show shorter demonstrations upstream. The two stacks use
+similar total arm travel, even when the configurations differ considerably.
+
+| Task and generator | Action duration (s) | Joint path length (rad) | Joint RMSE vs port (rad) | Wrist difference at release (rad) |
+| --- | ---: | ---: | ---: | ---: |
+| Block, JAX | 24.03 | 7.65 | — | — |
+| Block, upstream cuTAMP | 21.87 | 7.63 | 0.515 | 1.463 |
+| Microwave, JAX | 22.40 | 6.38 | — | — |
+| Microwave, upstream pose | 20.63 | 6.16 | 0.097 | 0.094 |
+| Microwave, upstream joint | 20.13 | 6.35 | 0.087 | 0.042 |
+
+We sample the measured seven-joint configuration at the 15 Hz label times.
+Path length sums the Euclidean increments. RMSE matches the three phases
+before grasp, while carrying or pulling, and after release using 101 points
+per phase. Wrist difference is the absolute difference in joint seven at the
+first release command. On block, that joint differed by only 0.123 rad at
+grasp. cuTAMP has freedom to choose the final yaw. On microwave, cuRobo's
+median per-scene leg interval was 0.048 s for pose goals and 0.049 s for
+joint goals before retiming. The high-level block wrapper exposes the
+retimed trajectories only.
+
 ## Reproduction
 
 Use a CUDA machine with Pixi, uv, Git and the shared Franka asset cache.
@@ -106,7 +140,7 @@ export PYTHONPATH=examples:examples/franka_fast:src
 script=examples/franka_fast/original_data.py
 python "$script" generate --mode datafarm --task block --target 65
 bash examples/franka_fast/original_generate.sh --task block --target 52
-bash examples/franka_fast/original_generate.sh --task open_microwave --target 53
+bash examples/franka_fast/original_generate.sh --task open_microwave --target 54
 bash examples/franka_fast/original_generate.sh --task open_microwave --mode original_js --target 53
 for task in block open_microwave; do
     python "$script" select --task "$task"
